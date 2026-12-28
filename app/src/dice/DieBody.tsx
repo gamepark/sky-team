@@ -114,6 +114,6 @@ const sequenceCss = css`
 const outlineCss = css`
   position: absolute;
   inset: -0.31em 0 0.08em;
-  border-radius: 0.26em;
+  border-radius: 0.36em;
   pointer-events: none;
 `
