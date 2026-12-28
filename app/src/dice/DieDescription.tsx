@@ -1,0 +1,131 @@
+import { css } from '@emotion/react'
+import { LocationType } from '@gamepark/sky-team/material/LocationType'
+import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
+import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
+import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
+import { CubicDiceDescription, ItemContext, ItemMenuButton, MaterialContentProps } from '@gamepark/react-game'
+import { isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { dieTopic, topicHelp } from '../help/HelpTopic'
+import { medallionCss } from '../medallions/medallion.css'
+import { CoffeeMedallion } from '../medallions/Medallions'
+import { AbilityButtons } from './AbilityButtons'
+import { DieBody } from './DieBody'
+import { DiePicture } from './DiePicture'
+import { dieSize } from './diePicture.css'
+import { dieRenders } from './dieRenders'
+import { getSelectedDie, isMoveWithChosenValue, isPlacing, selectDie, unselectDie } from './diceSelection'
+
+class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, LocationType, PlayerRole> {
+  // Without a height, the die has no surface to be dropped on a space
+  width = dieSize
+  height = dieSize
+
+  images = dieRenders
+
+  content = ({ itemId, itemIndex, highlight, preview, playDown = preview }: MaterialContentProps<PlayerRole, MaterialType>) =>
+    itemIndex === undefined ? (
+      <DiePicture id={itemId!} isPlayedDown={playDown} />
+    ) : (
+      <DieBody id={itemId!} index={itemIndex} isHighlighted={highlight} isPlayedDown={playDown} />
+    )
+
+  /** The volume of the die is in its pictures: nothing turns in 3D */
+  getRotations() {
+    return []
+  }
+
+  getItemExtraCss(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    // In bad visibility, the last dice are rolled later
+    if (item.location.type === LocationType.AsideDice) return asideCss
+    return this.isSelected(item, context) ? selectedCss : undefined
+  }
+
+  /** The selected die is larger, and out of the line of the others */
+  getItemTransform(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    const transform = super.getItemTransform(item, context)
+    return this.isSelected(item, context) ? [...transform, 'translateY(-0.4em)', 'scale(1.18)'] : transform
+  }
+
+  private isSelected(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, { index, rules }: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    if (item.location.rotation === undefined) return false
+    if (item.location.type !== LocationType.PlayerDice && item.location.type !== LocationType.TrafficDieSpot) return false
+    return isPlacing(item, rules.game.rule?.id) ? getSelectedDie(rules.game)?.index === index : !!item.selected
+  }
+
+  protected canDragToMove(move: MaterialMove<PlayerRole, MaterialType, LocationType>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    return isMoveWithChosenValue(move, context.index, context.rules.game)
+  }
+
+  canLongClick() {
+    return false
+  }
+
+  getShortClickLocalMove({ rules, index, player }: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    const item = rules.material(MaterialType.Die).getItem<PlayerRole>(index)
+    if (!isPlacing(item, rules.game.rule?.id) || item.location.rotation === undefined) return
+    // The traffic die is for the copilot
+    if ((item.location.player ?? PlayerRole.Copilot) !== player) return
+    return getSelectedDie(rules.game)?.index === index ? unselectDie : selectDie(index, item.location.rotation)
+  }
+
+  /** With a click, or a long click on a die that a click selects */
+  displayHelp(_item: MaterialItem<PlayerRole, LocationType, PlayerRole>, { index }: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    return topicHelp(dieTopic(index))
+  }
+
+  isMenuAlwaysVisible() {
+    return true
+  }
+
+  /** On the selected die, + and - change its value for one coffee each, and the abilities are above */
+  getItemMenu(
+    item: MaterialItem<PlayerRole, LocationType, PlayerRole>,
+    { rules, index, screen }: ItemContext<PlayerRole, MaterialType, LocationType>,
+    legalMoves: MaterialMove<PlayerRole, MaterialType, LocationType>[]
+  ) {
+    const selected = getSelectedDie(rules.game)
+    if (selected?.index !== index || !isPlacing(item, rules.game.rule?.id)) return
+    const canPlace = legalMoves.some(
+      (move) => isMoveItemType(MaterialType.Die)(move) && move.itemIndex === index && move.location.type === LocationType.DiceSpace
+    )
+    const coffees = canPlace ? new FlightHelper(rules.game).coffees.getQuantity() : 0
+    const canChoose = (value: number) => value >= 1 && value <= 6 && coffees > 0 && Math.abs(value - item.location.rotation!) <= coffees
+    const { value } = selected
+    const isPortrait = screen.orientation === 'portrait'
+    // Under the corners of the die on a vertical screen: beside it, the edge of the screen would cut them
+    const [valueX, valueY] = isPortrait ? [0.85, 0.85] : [1.2, 0]
+    // The last dice are near the edge of a vertical screen
+    const labelPosition = isPortrait && item.location.x! >= 2 ? 'left' : 'right'
+    return (
+      <>
+        <AbilityButtons index={index} legalMoves={legalMoves} labelPosition={labelPosition} />
+        {canChoose(value - 1) && (
+          <ItemMenuButton x={-valueX} y={valueY} move={selectDie(index, value - 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+            <CoffeeMedallion change={-1} />
+          </ItemMenuButton>
+        )}
+        {canChoose(value + 1) && (
+          <ItemMenuButton x={valueX} y={valueY} move={selectDie(index, value + 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+            <CoffeeMedallion change={1} />
+          </ItemMenuButton>
+        )}
+      </>
+    )
+  }
+}
+
+const asideCss = css`
+  opacity: 0.4;
+`
+
+const selectedCss = css`
+  [data-outline] {
+    box-shadow: 0 0 0 0.09em #ffe27a;
+  }
+`
+
+const valueButtonCss = css`
+  font-size: 1.2em;
+`
+
+export const dieDescription = new DieDescription()

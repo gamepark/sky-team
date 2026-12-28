@@ -1,0 +1,51 @@
+import { css } from '@emotion/react'
+import { RulesDialog, ThemeButton, usePlayerId, useRules } from '@gamepark/react-game'
+import { RuleId } from '@gamepark/sky-team/rules/RuleId'
+import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
+import { FC, ReactNode, useState } from 'react'
+import { Trans } from 'react-i18next'
+import { ScenarioHelp } from '../help/ScenarioHelps'
+import { useFlight } from '../help/useFlight'
+
+/** Before the first dice, the story of the flight and its extra rules. What the player has to choose waits until they close it. */
+export const FlightIntro: FC<{ children: ReactNode }> = ({ children }) => {
+  const rules = useRules<SkyTeamRules>()!
+  const player = usePlayerId()
+  const { altitude, firstAltitude } = useFlight()
+  const ruleId = rules.game.rule?.id
+  const isBeforeFlight = ruleId === RuleId.ChooseAbilities || (ruleId === RuleId.Briefing && altitude === firstAltitude)
+  // Once the flight has begun, it never opens: the page of the scenario tells the same
+  const [isClosed, setClosed] = useState(!isBeforeFlight)
+  const isOpen = !isClosed && isBeforeFlight && player !== undefined && !rules.game.tutorial
+  const close = () => setClosed(true)
+  return (
+    <>
+      <RulesDialog open={isOpen} close={close}>
+        <div css={contentCss}>
+          <ScenarioHelp />
+          <ThemeButton onClick={close} css={buttonCss}>
+            <Trans i18nKey="intro.start" defaults="Prepare the flight" />
+          </ThemeButton>
+        </div>
+      </RulesDialog>
+      {!isOpen && children}
+    </>
+  )
+}
+
+/** Only the page scrolls: the button stays in sight, on the metal */
+const contentCss = css`
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  font-size: calc(2.4em * var(--gp-scale));
+`
+
+const buttonCss = css`
+  flex: none;
+  align-self: center;
+  margin: 0.7em 0 0.1em;
+  padding: 0.45em 1.2em;
+  font-size: 1.15em;
+`
