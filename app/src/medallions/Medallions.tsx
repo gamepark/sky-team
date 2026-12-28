@@ -85,3 +85,12 @@ export const CoffeeMedallion: FC<{ change: 1 | -1 }> = ({ change }) => (
     </text>
   </Medallion>
 )
+
+/** There is more to see */
+export const ZoomMedallion = () => (
+  <Medallion>
+    <path d="M57 57L77 77" stroke="#ffffff" strokeWidth={11} strokeLinecap="round" />
+    <circle cx={43} cy={43} r={20} fill="none" stroke="#ffffff" strokeWidth={8} />
+    <path d="M43 34V52M34 43H52" stroke="#ffd400" strokeWidth={6} strokeLinecap="round" />
+  </Medallion>
+)
