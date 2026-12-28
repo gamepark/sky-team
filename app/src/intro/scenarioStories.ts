@@ -73,7 +73,7 @@ export const scenarioStories: Partial<Record<Scenario, string>> = {
   [Scenario.TurbulenceSxmYellow]:
     'You promised your intern an interesting landing, and he won’t be disappointed. This is the famous airport whose landing strip starts at the edge of a beach full of people. You’ll have to handle the turbulence carefully on the way down, you wouldn’t want to ruin someone’s day at the beach!',
   [Scenario.TurbulenceDusYellow]:
-    'You’re coming in to D�sseldorf on fumes. You’ve got a fuel leak and there are storms throughout the Rhineland region, meaning your visibility is going to be patchy at best on the way down. Keep focused and you’ll be fine.',
+    'You’re coming in to Düsseldorf on fumes. You’ve got a fuel leak and there are storms throughout the Rhineland region, meaning your visibility is going to be patchy at best on the way down. Keep focused and you’ll be fine.',
   [Scenario.TurbulenceMadYellow]:
     'You’ve passed over the Portuguese Serra da Estrela mountain range and turn south at Salamanca. You get word that there is heavy traffic over the Spanish capital. You descend slowly, turning north-east over Toledo, and at 5,000 feet you get clearance to land. You’ll have to work quickly!',
   [Scenario.TurbulenceWawYellow]:

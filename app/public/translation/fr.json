@@ -254,7 +254,6 @@
   "help.reroll.when": "N'importe quel joueur peut dépenser un jeton Relance à tout moment pendant la pose des dés.",
   "help.scenario.difficulty": "Difficulté {level} sur {max} :",
   "help.scenario.first": "Aucune : c'est le premier vol, avec les règles de base.",
-  "help.scenario.goal": "Le vol de cette partie : un aéroport à atteindre, avec sa difficulté et ses règles en plus.",
   "help.scenario.modules": "Les règles en plus de ce vol",
   "help.speed.one": "il avance d'1 case",
   "help.speed.stay": "l'avion n'avance pas",
