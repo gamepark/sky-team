@@ -1,4 +1,4 @@
-import { getEnumValues } from '@gamepark/rules-api'
+import { getEnumValues, resolveOptions } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
 import { airportNames } from '../material/Airport'
 import { AltitudeTrack, AltitudeTracks } from '../material/AltitudeTrack'
@@ -19,7 +19,7 @@ describe('Scenarios', () => {
     }
   })
 
-  it.each(scenarios.map((scenario) => [Scenario[scenario], Scenarios[scenario]] as const))(
+  it.each(scenarios.map((scenario) => [scenario, Scenarios[scenario]] as const))(
     '%s is complete',
     (_, { airport, approach, modules, altitude, abilities, box, difficulty }) => {
       expect(airportNames[airport]).toBeTruthy()
@@ -53,9 +53,14 @@ describe('Descriptions', () => {
     windModifiers.forEach((value, notch) => expect(windModifiers[(20 - notch) % 20]).toBe(value))
   })
 
-  it('offers each scenario in its own box', () => {
+  it('offers the flights of Turbulence with the expansion only', () => {
     const { scenario } = SkyTeamOptionsSpecV2.options as any
     expect(scenario.values).toHaveLength(61)
+    const isOffered = (scenario: Scenario, turbulence: boolean) => !resolveOptions(SkyTeamOptionsSpecV2, { turbulence, scenario }, 2).issues.length
+    for (const scenario of getEnumValues(Scenario)) {
+      const isTurbulence = Scenarios[scenario].box === Box.Turbulence
+      expect([scenario, isOffered(scenario, true), isOffered(scenario, false)]).toEqual([scenario, isTurbulence, !isTurbulence])
+    }
     expect(JSON.parse(JSON.stringify(SkyTeamOptionsSpecV2))).toEqual(SkyTeamOptionsSpecV2)
   })
 })

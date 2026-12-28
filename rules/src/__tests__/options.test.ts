@@ -55,6 +55,11 @@ describe('Options', () => {
     expect(Object.keys(texts).filter((key) => !required.includes(key) && !optional.includes(key))).toEqual([])
   })
 
+  it.each(readdirSync(folder).filter((file) => /^[a-z]{2}\.json$/.test(file)))('%s names each scenario differently', (file) => {
+    const names = Object.entries(readJson(file)).flatMap(([key, text]) => (/^option\.scenario\.[a-z-]+$/.test(key) ? [text] : []))
+    expect(new Set(names).size).toBe(names.length)
+  })
+
   it('images.json: known keys, existing files, real sizes, every identity', () => {
     const images: Record<string, { src: string; width: number; height: number }> = readJson('images.json')
     expect(Object.keys(images).filter((key) => !illustrated.includes(key))).toEqual([])

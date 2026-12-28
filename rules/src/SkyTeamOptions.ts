@@ -6,7 +6,8 @@ type PlayerOptions = { id: PlayerRole }
 
 export type SkyTeamOptions = {
   players: PlayerOptions[]
-  box?: Box
+  /** Only there to filter the scenarios: the flight is all the game needs */
+  turbulence?: boolean
   scenario?: Scenario
 }
 
@@ -15,10 +16,13 @@ export const SkyTeamOptionsSpecV2: OptionsSpecV2 = {
   players: { min: 2, max: 2 },
   identities: { values: getEnumValues(PlayerRole) },
   options: {
-    box: { kind: 'enum', values: getEnumValues(Box) },
+    turbulence: { kind: 'boolean' },
     scenario: {
       kind: 'enum',
-      values: getEnumValues(Scenario).map((value) => ({ value, requires: [{ option: 'box', values: [Scenarios[value].box] }] }))
+      values: getEnumValues(Scenario).map((value) => ({
+        value,
+        requires: [{ option: 'turbulence', values: [Scenarios[value].box === Box.Turbulence] }]
+      }))
     }
   }
 }

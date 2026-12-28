@@ -35,7 +35,7 @@ const fly = (scenario: Scenario, games: number) => {
 }
 
 describe('Bot', { timeout: 60_000 }, () => {
-  it.each(getEnumValues(Scenario).map((scenario) => [Scenario[scenario], scenario] as const))('%s: plays legal moves until the end', (_, scenario) => {
+  it.each(getEnumValues(Scenario))('%s: plays legal moves until the end', (scenario) => {
     fly(scenario, 1)
   })
 
@@ -45,12 +45,9 @@ describe('Bot', { timeout: 60_000 }, () => {
     expect(landed).toBeGreaterThan(0.3)
   })
 
-  it.each([Scenario.TurbulenceTerYellow, Scenario.TurbulenceTerBlack].map((scenario) => [Scenario[scenario], scenario] as const))(
-    '%s: takes the turns without engines',
-    (_, scenario) => {
-      expect(fly(scenario, 20).round).toBeGreaterThan(3)
-    }
-  )
+  it.each([Scenario.TurbulenceTerYellow, Scenario.TurbulenceTerBlack])('%s: takes the turns without engines', (scenario) => {
+    expect(fly(scenario, 20).round).toBeGreaterThan(3)
+  })
 
   it('does not look at the dice of the other player', () => {
     const rules = newGame()

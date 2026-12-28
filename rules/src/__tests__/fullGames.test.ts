@@ -110,9 +110,9 @@ describe('Full games', { timeout: 30_000 }, () => {
     expect(new Set(games.map(({ result }) => result)).size).toBeGreaterThan(2)
   })
 
-  it.each(getEnumValues(Scenario).map((scenario) => [Scenario[scenario], scenario] as const))(
+  it.each(getEnumValues(Scenario))(
     '%s: always end, with the same state on every screen',
-    (_, scenario) => {
+    (scenario) => {
       for (let i = 0; i < 6; i++) playGame(random, scenario)
       for (let i = 0; i < 6; i++) playGame(careful, scenario)
     }
