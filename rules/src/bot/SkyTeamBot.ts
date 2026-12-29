@@ -41,7 +41,7 @@ export class SkyTeamBot extends RandomBot<Game, Move, PlayerRole> {
 
   override run(game: Game): Move[] {
     const rules = new SkyTeamRules(new SkyTeamRules(game).getView(this.player) as Game)
-    const legalMoves = (rules.getLegalMoves(this.player) as Move[]).filter((move) => !isCustomMoveType(CustomMoveType.TimeUp)(move))
+    const legalMoves = rules.getLegalMoves(this.player) as Move[]
     if (rules.game.rule?.id === RuleId.ChooseAbilities) return this.chooseAbilities(rules, legalMoves)
     if (legalMoves.length < 2) return legalMoves
     switch (rules.game.rule?.id) {

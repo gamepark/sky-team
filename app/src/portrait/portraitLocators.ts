@@ -18,7 +18,7 @@ type Context = MaterialContext<PlayerRole, MaterialType, LocationType>
 type TableLocation = Location<PlayerRole, LocationType>
 
 const layoutOf = ({ rules, screen, player }: Context) => {
-  if (screen.orientation !== 'portrait') throw new Error('The screen is horizontal')
+  if (screen?.orientation !== 'portrait') throw new Error('The screen is horizontal')
   return getPortraitLayout(screen, new FlightHelper(rules.game), getTableView(rules as SkyTeamRules), player)
 }
 

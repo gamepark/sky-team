@@ -1,4 +1,5 @@
 import { getEnumValues, OptionsSpecV2 } from '@gamepark/rules-api'
+import { Module } from './material/Module'
 import { Box, Scenario, Scenarios } from './material/Scenario'
 import { PlayerRole } from './PlayerRole'
 
@@ -21,7 +22,9 @@ export const SkyTeamOptionsSpecV2: OptionsSpecV2 = {
       kind: 'enum',
       values: getEnumValues(Scenario).map((value) => ({
         value,
-        requires: [{ option: 'turbulence', values: [Scenarios[value].box === Box.Turbulence] }]
+        requires: [{ option: 'turbulence', values: [Scenarios[value].box === Box.Turbulence] }],
+        // The rounds of these scenarios last 60 seconds: the players must play at the same time
+        ...(Scenarios[value].modules?.includes(Module.RealTime) && { realTimeOnly: true })
       }))
     }
   }

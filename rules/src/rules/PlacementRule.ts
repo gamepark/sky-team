@@ -1,14 +1,12 @@
-import { CustomMove, isCustomMoveType, isMoveItemType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api'
+import { isMoveItemType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api'
 import { Ability } from '../material/Ability'
 import { trafficDie } from '../material/constants'
 import { DiceSpace, DiceSpaces, PanelAction } from '../material/DiceSpace'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { PlayerRole } from '../PlayerRole'
-import { CustomMoveType } from './CustomMoveType'
 import { ActionResolver } from './helpers/ActionResolver'
 import { FlightHelper } from './helpers/FlightHelper'
-import { getTimeUpMoves } from './helpers/realTime'
 import { Memory } from './Memory'
 import { RuleId } from './RuleId'
 
@@ -19,12 +17,8 @@ export abstract class PlacementRule extends PlayerTurnRule<PlayerRole, MaterialT
   flight = new FlightHelper(this.game)
   resolver = new ActionResolver(this.game)
 
-  getLegalMoves(player: PlayerRole): MaterialMove[] {
-    return [...super.getLegalMoves(player), ...getTimeUpMoves(this.game)]
-  }
-
-  onCustomMove(move: CustomMove): MaterialMove[] {
-    return isCustomMoveType(CustomMoveType.TimeUp)(move) ? [this.startRule(RuleId.RoundEnd)] : []
+  onTimeUp(): MaterialMove[] {
+    return [this.startRule(RuleId.RoundEnd)]
   }
 
   /** The spaces where something can be placed. The traffic die ignores their color. */

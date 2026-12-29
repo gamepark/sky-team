@@ -7,6 +7,7 @@ import {
   isMoveItemType,
   isRollItemType,
   isStartRule,
+  isTimeUp,
   MaterialGame,
   MaterialMove
 } from '@gamepark/rules-api'
@@ -46,7 +47,7 @@ export class SkyTeamLogs implements LogDescription<MaterialMove, PlayerRole, Mat
   /** What a die changes is told with the die: see EffectLines */
   private getRow(move: MaterialMove, { game, action }: MoveComponentContext<MaterialMove, PlayerRole, MaterialGame>): MovePlayedLogDescription['Component'] | undefined {
     if (isCustomMoveType(CustomMoveType.ChooseAbility)(move) || isCustomMoveType(CustomMoveType.RemoveAbility)(move)) return AbilityLog
-    if (isCustomMoveType(CustomMoveType.TimeUp)(move)) return TimeUpLog
+    if (isTimeUp(move)) return TimeUpLog
     if (isCustomMoveType(CustomMoveType.Anticipate)(move)) return AnticipationLog
     if (isRollItemType(MaterialType.Die)(move)) return isTrafficDie(move.itemIndex, game) ? TrafficLog : undefined
     if (isMoveItemType(MaterialType.RerollToken)(move)) return RerollGainedLog

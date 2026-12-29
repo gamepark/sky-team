@@ -28,7 +28,7 @@ export class RoundEndRule extends MaterialRulesPart<PlayerRole, MaterialType, Lo
     if (!this.events.hasEnded && this.flight.isLastRound) moves.push(...this.events.end(this.landing))
     if (!this.events.hasEnded && this.flight.hasModule(Module.Gliding)) moves.push(...this.events.advance(1))
     if (this.events.hasEnded) return moves
-    return [...moves, this.flight.altitudeTrack.moveItem({ type: LocationType.AltitudeSlot, x: this.flight.altitude + 1 })]
+    return [...moves, ...this.events.stopChronometers(), this.flight.altitudeTrack.moveItem({ type: LocationType.AltitudeSlot, x: this.flight.altitude + 1 })]
   }
 
   get isMandatoryDieMissing() {

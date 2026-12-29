@@ -1,4 +1,4 @@
-import { GameView, getGameView, getScreen } from '@gamepark/react-game'
+import { GameViews, getGameView, getScreen } from '@gamepark/react-game'
 import { RuleId } from '@gamepark/sky-team/rules/RuleId'
 import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
 
@@ -14,11 +14,26 @@ const briefingRules = [RuleId.ChooseAbilities, RuleId.Briefing]
 
 const getView = ({ game }: SkyTeamRules) => (game.rule && briefingRules.includes(game.rule.id) ? TableView.Briefing : TableView.Dice)
 
-/** The horizontal table always shows everything: nothing moves, so nothing waits */
-export const tableViews = (rules: SkyTeamRules): GameView<TableView> => {
-  const view = getView(rules)
-  return getScreen().orientation === 'landscape' ? { view, hold: 0, transition: 0 } : { view, hold: 400 }
+class TableViews extends GameViews<TableView, SkyTeamRules> {
+  hold = 400
+
+  getView(rules: SkyTeamRules) {
+    return getView(rules)
+  }
+
+  /** The horizontal table always shows everything: nothing moves, so nothing waits */
+  getHold() {
+    return isLandscape() ? 0 : this.hold
+  }
+
+  getTransition() {
+    return isLandscape() ? 0 : this.transition
+  }
 }
+
+const isLandscape = () => getScreen().orientation === 'landscape'
+
+export const tableViews = new TableViews()
 
 /** A game that is just loaded has no view until its first move */
 export const getTableView = (rules: SkyTeamRules): TableView => getGameView<TableView>(rules) ?? getView(rules)

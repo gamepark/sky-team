@@ -1,10 +1,9 @@
-import { getEnumValues, isCustomMoveType, isMoveItemType, MaterialMove } from '@gamepark/rules-api'
+import { getEnumValues, isMoveItemType, MaterialMove } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
 import { DiceSpace } from '../material/DiceSpace'
 import { MaterialType } from '../material/MaterialType'
 import { Scenario } from '../material/Scenario'
 import { PlayerRole } from '../PlayerRole'
-import { CustomMoveType } from '../rules/CustomMoveType'
 import { RuleId } from '../rules/RuleId'
 import { SkyTeamRules } from '../SkyTeamRules'
 import { Copilot, flightOf, newGame, Pilot, setCoffee, startRound } from './testUtils'
@@ -45,7 +44,7 @@ describe('Full games', { timeout: 30_000 }, () => {
     let rounds = 0
     while (table.rules.game.rule) {
       const active = players.filter((player) => table.rules.isTurnToPlay(player))
-      const legalMoves = (player: PlayerRole) => table.rules.getLegalMoves(player).filter((move) => !isCustomMoveType(CustomMoveType.TimeUp)(move))
+      const legalMoves = (player: PlayerRole) => table.rules.getLegalMoves(player)
       expect(active.length).toBeGreaterThan(0)
       for (const player of active) expect(legalMoves(player).length).toBeGreaterThan(0)
       const movers = players.filter((player) => legalMoves(player).length)

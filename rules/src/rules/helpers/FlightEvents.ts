@@ -13,7 +13,12 @@ export class FlightEvents extends MaterialRulesPart<PlayerRole, MaterialType, Lo
 
   end(result: GameResult): MaterialMove[] {
     this.memorize(Memory.Result, result)
-    return [this.endGame()]
+    return [...this.stopChronometers(), this.endGame()]
+  }
+
+  /** Real time: the round, or the game, ends before the time is up */
+  stopChronometers(): MaterialMove[] {
+    return this.game.chronometers?.length ? [this.stopChronometer()] : []
   }
 
   get hasEnded() {

@@ -1,8 +1,9 @@
 import { isRollItemType, ItemMove, MaterialMove, MaterialRulesPart } from '@gamepark/rules-api'
 import { range } from 'es-toolkit'
-import { trafficDie } from '../material/constants'
+import { realTime, trafficDie } from '../material/constants'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
+import { Module } from '../material/Module'
 import { PlayerRole } from '../PlayerRole'
 import { FlightHelper } from './helpers/FlightHelper'
 import { Memory } from './Memory'
@@ -29,6 +30,7 @@ export class RoundStartRule extends MaterialRulesPart<PlayerRole, MaterialType, 
         .limit(alarms)
         .moveItems(({ location }) => ({ ...location, rotation: true })),
       ...this.game.players.flatMap((player) => this.rollDice(player)),
+      ...(this.flight.hasModule(Module.RealTime) ? [this.startChronometer(realTime)] : []),
       this.startPlayerTurn(RuleId.PlaceDice, this.flight.firstPlayer)
     ]
   }

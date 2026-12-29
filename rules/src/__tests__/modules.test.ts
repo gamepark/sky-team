@@ -1,4 +1,4 @@
-import { MaterialMove } from '@gamepark/rules-api'
+import { MaterialMove, MaterialMoveBuilder } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
 import { GameResult } from '../GameResult'
 import { trafficDie } from '../material/constants'
@@ -6,7 +6,6 @@ import { DiceSpace } from '../material/DiceSpace'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { Scenario } from '../material/Scenario'
-import { timeUp } from '../rules/helpers/realTime'
 import { RuleId } from '../rules/RuleId'
 import { SkyTeamRules } from '../SkyTeamRules'
 import { chooseAbilities, Copilot, flightOf, itemOf, newGame, Pilot, place, placeAll, placements, play, startRound } from './testUtils'
@@ -210,10 +209,15 @@ describe('Ice brakes', () => {
 })
 
 describe('Real time', () => {
+  const timeUp = MaterialMoveBuilder.timeUp()
+
+  it('starts the chronometer once the dice are rolled', () => {
+    expect(start(Scenario.PbhRed).game.chronometers).toEqual([{ duration: 60 }])
+  })
+
   it('ends the round for both players', () => {
     const rules = start(Scenario.PbhRed)
     place(rules, S.PilotAxis, 3)
-    expect(rules.getLegalMoves(Pilot)).toContainEqual(timeUp)
     play(rules, timeUp)
     expect(rules.result).toBe(GameResult.MissingMandatoryDice)
   })
@@ -233,8 +237,18 @@ describe('Real time', () => {
     }
   })
 
+  it('stops the chronometer when the round ends before the time is up', () => {
+    const rules = start(Scenario.PbhRed)
+    while (flightOf(rules).altitude === 0 && rules.game.rule) {
+      const player = [Pilot, Copilot].find((player) => rules.isTurnToPlay(player))!
+      play(rules, rules.getLegalMoves(player)[0])
+    }
+    expect(rules.game.rule?.id ?? RuleId.Briefing).toBe(RuleId.Briefing)
+    expect(rules.game.chronometers).toBeUndefined()
+  })
+
   it('does not exist in the other scenarios', () => {
-    expect(start(Scenario.OslGreen).getLegalMoves(Pilot)).not.toContainEqual(timeUp)
+    expect(start(Scenario.OslGreen).game.chronometers).toBeUndefined()
   })
 })
 

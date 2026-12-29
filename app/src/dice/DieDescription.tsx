@@ -91,7 +91,7 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     const coffees = canPlace ? new FlightHelper(rules.game).coffees.getQuantity() : 0
     const canChoose = (value: number) => value >= 1 && value <= 6 && coffees > 0 && Math.abs(value - item.location.rotation!) <= coffees
     const { value } = selected
-    const isPortrait = screen.orientation === 'portrait'
+    const isPortrait = screen?.orientation === 'portrait'
     // Under the corners of the die on a vertical screen: beside it, the edge of the screen would cut them
     const [valueX, valueY] = isPortrait ? [0.85, 0.85] : [1.2, 0]
     // The last dice are near the edge of a vertical screen

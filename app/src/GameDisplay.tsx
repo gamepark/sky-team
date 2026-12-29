@@ -1,6 +1,6 @@
 import { css } from '@emotion/react'
 import { DevToolsHub, GameTable, GameTableNavigation } from '@gamepark/react-game'
-import { RoundClock } from './clock/RoundClock'
+import { Clock } from './clock/Clock'
 import { TestStates } from './dev/TestStates'
 import { useFlight } from './help/useFlight'
 import { getTable } from './locators/ModuleLayout'
@@ -28,7 +28,7 @@ export function GameDisplay() {
       {/* Two fingers zoom the table on a phone, and there is no room left for buttons */}
       {!isPortrait && <GameTableNavigation css={navigationCss} />}
       <PlayerPanels />
-      <RoundClock />
+      <Clock />
       <LiveLog />
       {process.env.NODE_ENV === 'development' && (
         <DevToolsHub fabBottom="calc(5em)">
