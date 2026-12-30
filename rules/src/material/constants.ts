@@ -35,3 +35,9 @@ export const windModifiers = [3, 3, 2, 2, 1, 0, -1, -2, -2, -3, -3, -3, -2, -2, 
 
 /** Duration of a round in real time, in seconds */
 export const realTime = 60
+
+/**
+ * The time runs as soon as the dice are rolled, but the players only see them once they stop on their screen: these seconds are added
+ * to the round, once for the dice of the players and once per roll of the traffic die. See the durations in GameAnimations.
+ */
+export const diceRollTime = 2

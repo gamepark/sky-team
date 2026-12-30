@@ -211,8 +211,14 @@ describe('Ice brakes', () => {
 describe('Real time', () => {
   const timeUp = MaterialMoveBuilder.timeUp()
 
-  it('starts the chronometer once the dice are rolled', () => {
-    expect(start(Scenario.PbhRed).game.chronometers).toEqual([{ duration: 60 }])
+  it('starts the chronometer with the time to see the dice roll', () => {
+    const rules = start(Scenario.PbhRed, [3, 1, 3, 3], [3, 1, 3, 3])
+    // 3 rolls of the traffic die, then the dice of the players
+    expect(rules.game.chronometers).toEqual([{ duration: 68 }])
+    placeAll(rules, [S.PilotAxis, 3], [S.CopilotAxis, 3], [S.PilotEngine, 1], [S.CopilotEngine, 1])
+    play(rules, timeUp)
+    for (const player of [Pilot, Copilot]) play(rules, rules.getLegalMoves(player)[0])
+    expect(rules.game.chronometers).toEqual([{ duration: 60 + 2 * (1 + (flightOf(rules).approachSpace.traffic ?? 0)) }])
   })
 
   it('ends the round for both players', () => {

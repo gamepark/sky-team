@@ -5,6 +5,7 @@ import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { getDieHome } from '@gamepark/sky-team/rules/RoundEndRule'
 import { MaterialGameAnimations } from '@gamepark/react-game'
 import { isMoveItem, isMoveItemTypeAtOnce, isRoll, isRollItemType } from '@gamepark/rules-api'
+import { getDiceTogether, hasMovedWithPrevious } from './diceTogether'
 
 class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType, LocationType> {
   /**
@@ -28,10 +29,14 @@ class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType,
     if (isMoveItemTypeAtOnce(MaterialType.Die)(move) && context.type === MaterialType.Die) {
       return this.getDiceReturnAnimation(context, animation, action, boundaries)
     }
-    if (!isRollItemType(MaterialType.Die)(move)) return super.getItemAnimation(context, animation, action, boundaries)
-    if (context.type !== MaterialType.Die || context.index !== move.itemIndex) return
+    const dieMove = context.type === MaterialType.Die ? getDiceTogether(move, action).find(({ itemIndex }) => itemIndex === context.index) : undefined
+    if (!isRollItemType(MaterialType.Die)(move)) {
+      return super.getItemAnimation(context, dieMove ? { ...animation, move: dieMove } : animation, action, boundaries)
+    }
+    const roll = dieMove ?? move
+    if (context.type !== MaterialType.Die || context.index !== roll.itemIndex) return
     return css`
-      animation: ${bounces[(context.index + (move.location.rotation ?? 0)) % bounces.length]} ${animation.duration}s ease-out;
+      animation: ${bounces[(context.index + (roll.location.rotation ?? 0)) % bounces.length]} ${animation.duration}s ease-out;
     `
   }
 }
@@ -57,7 +62,13 @@ gameAnimations
   .move((move) => isRollItemType(MaterialType.Die)(move) && move.location.rotation === undefined)
   .none()
 
-// The dice are rolled one after the other every round: slow enough to be read, without waiting too long
+// The dice of a hand are rolled, or put aside, all together
+gameAnimations
+  .when()
+  .move((move, { action }) => hasMovedWithPrevious(move, action))
+  .none()
+
+// Slow enough to be read, without waiting too long: the traffic die can be rolled 3 times in a row
 gameAnimations
   .when()
   .move((move) => isRoll(move))

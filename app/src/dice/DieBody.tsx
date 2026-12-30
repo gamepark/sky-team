@@ -5,6 +5,7 @@ import { LocationType } from '@gamepark/sky-team/material/LocationType'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FC, useState } from 'react'
+import { getDiceTogether } from '../animations/diceTogether'
 import { getDisplayedValue } from './diceSelection'
 import { DiePicture } from './DiePicture'
 import { DieShine } from './DieShine'
@@ -16,9 +17,11 @@ export const DieBody: FC<{ id: PlayerRole; index: number; isHighlighted?: boolea
   const { rules } = useMaterialContext<PlayerRole, MaterialType, LocationType>()
   const item = rules.material(MaterialType.Die).getItem<PlayerRole>(index)
   const animation = useAnimation<MaterialMove<PlayerRole, MaterialType, LocationType>>(
-    ({ move }) => (isRollItemType(MaterialType.Die)(move) || isMoveItemType(MaterialType.Die)(move)) && move.itemIndex === index
+    ({ move, action }) =>
+      ((isRollItemType(MaterialType.Die)(move) || isMoveItemType(MaterialType.Die)(move)) && move.itemIndex === index) ||
+      getDiceTogether(move, action).some(({ itemIndex }) => itemIndex === index)
   )
-  const move = animation?.move
+  const move = animation && (getDiceTogether(animation.move, animation.action).find(({ itemIndex }) => itemIndex === index) ?? animation.move)
   const isPlaced = move !== undefined && isMoveItemType(MaterialType.Die)(move) && move.location.type === LocationType.DiceSpace
   // A die of my teammate shows its value as soon as it leaves for its space
   const value = isPlaced ? move.location.rotation : getDisplayedValue(item, index, rules.game)

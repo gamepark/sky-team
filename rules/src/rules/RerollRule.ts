@@ -21,10 +21,7 @@ export class RerollRule extends SimultaneousRule<PlayerRole, MaterialType, Locat
 
   onPlayerTurnEnd(move: EndPlayerTurn<PlayerRole>): MaterialMove[] {
     const dice = this.flight.getPlayerDice(move.player).filter((die) => !!die.selected)
-    return dice.getIndexes().flatMap((index) => {
-      const die = this.material(MaterialType.Die).index(index)
-      return [die.unselectItem(), die.rollItem()]
-    })
+    return [...dice.unselectItems(), ...dice.rollItems()]
   }
 
   getMovesAfterPlayersDone(): MaterialMove[] {

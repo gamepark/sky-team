@@ -1,6 +1,6 @@
 import { isRollItemType, ItemMove, MaterialMove, MaterialRulesPart } from '@gamepark/rules-api'
 import { range } from 'es-toolkit'
-import { realTime, trafficDie } from '../material/constants'
+import { diceRollTime, realTime, trafficDie } from '../material/constants'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { Module } from '../material/Module'
@@ -29,18 +29,23 @@ export class RoundStartRule extends MaterialRulesPart<PlayerRole, MaterialType, 
         .sort((token) => token.location.x!)
         .limit(alarms)
         .moveItems(({ location }) => ({ ...location, rotation: true })),
-      ...this.game.players.flatMap((player) => this.rollDice(player)),
-      ...(this.flight.hasModule(Module.RealTime) ? [this.startChronometer(realTime)] : []),
+      ...this.rollDice(),
+      ...(this.flight.hasModule(Module.RealTime) ? [this.startChronometer(realTime + diceRollTime * (traffic + 1))] : []),
       this.startPlayerTurn(RuleId.PlaceDice, this.flight.firstPlayer)
     ]
   }
 
-  rollDice(player: PlayerRole): MaterialMove[] {
-    const dice = this.flight.getPlayerDice(player)
-    if (!this.flight.altitudeSpace.badVisibility) return dice.rollItems()
-    const rolled = dice.limit(diceInTheFog)
-    const indexes = rolled.getIndexes()
-    return [...rolled.rollItems(), ...dice.index((index) => !indexes.includes(index)).moveItems({ type: LocationType.AsideDice, player })]
+  rollDice(): MaterialMove[] {
+    const hands = this.game.players.map((player) => this.flight.getPlayerDice(player))
+    if (!this.flight.altitudeSpace.badVisibility) return hands.flatMap((dice) => dice.rollItems())
+    const rolled = hands.map((dice) => dice.limit(diceInTheFog))
+    const indexes = rolled.flatMap((dice) => dice.getIndexes())
+    return [
+      ...rolled.flatMap((dice) => dice.rollItems()),
+      ...hands.flatMap((dice) =>
+        dice.index((index) => !indexes.includes(index)).moveItems(({ location }) => ({ type: LocationType.AsideDice, player: location.player }))
+      )
+    ]
   }
 
   /** The traffic die adds an airplane, at this distance. Beyond the airport, it is added at the airport. */

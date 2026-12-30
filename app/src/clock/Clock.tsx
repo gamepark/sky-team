@@ -8,7 +8,7 @@ import { clockPosition, getTable } from '../locators/ModuleLayout'
 import { usePortraitLayout } from '../portrait/usePortraitLayout'
 import { glow, night, numerals, red } from '../theme/colors'
 
-/** In real time, each round lasts 60 seconds from the roll of the dice: the rules run a chronometer, the platform counts the time */
+/** In real time, each round lasts 60 seconds once the dice are rolled: the rules run a chronometer, the platform counts the time */
 export const Clock = () => {
   const isOver = !useRules<SkyTeamRules>()!.game.rule
   const flight = useFlight()
@@ -18,8 +18,8 @@ export const Clock = () => {
   const { xMin, yMin } = getTable(flight)
   const place = clockPosition(flight)
   const { x, y, scale } = portrait ? { ...portrait.to, scale: portrait.scale } : { x: place.x - xMin, y: place.y - yMin, scale: 1 }
-  // Between two rounds, the clock waits with the full time
-  const seconds = timeLeft === undefined ? realTime : Math.ceil(timeLeft / 1000)
+  // Between two rounds, and while the dice are rolling, the clock waits with the full time
+  const seconds = timeLeft === undefined ? realTime : Math.min(realTime, Math.ceil(timeLeft / 1000))
   const isUrgent = timeLeft !== undefined && seconds <= 10
   return (
     <div css={[clockCss, isUrgent && urgentCss]} style={{ left: `${x / scale}em`, top: `${y / scale}em`, fontSize: `${scale}em` }}>
