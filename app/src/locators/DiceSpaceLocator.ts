@@ -30,6 +30,10 @@ class DiceSpaceDescription extends DropAreaDescription {
   }
 
   getExtraCss(location: Location, context: LocationContext) {
+    return [touchCss, this.getStateCss(location, context)]
+  }
+
+  private getStateCss(location: Location, context: LocationContext) {
     const { rules, player } = context
     const flight = new FlightHelper(rules.game)
     if (flight.visibleClosedSpaces.includes(location.id)) return closedCss
@@ -39,6 +43,15 @@ class DiceSpaceDescription extends DropAreaDescription {
     return flight.isAlarmed(location.id) ? alarmedCss : undefined
   }
 }
+
+/** Larger than the printed space, for a finger */
+const touchCss = css`
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.2em;
+  }
+`
 
 /** The scenario puts the space out of order: the back of an intern token stands on it, as in the rulebook */
 const closedCss = css`

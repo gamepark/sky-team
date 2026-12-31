@@ -124,11 +124,13 @@ class RerollTokenDescription extends RoundTokenDescription {
   }
 
   /** One button for the whole reserve, on its first token. It stands on the top edge of the control panel, above the window of the approach track. */
-  getItemMenu(_item: MaterialItem, { index, displayIndex }: ItemContext, legalMoves: MaterialMove[]) {
+  getItemMenu(_item: MaterialItem, { index, displayIndex, screen }: ItemContext, legalMoves: MaterialMove[]) {
     const reroll = legalMoves.find(isDeleteItemType(MaterialType.RerollToken))
     if (reroll?.itemIndex !== index || displayIndex > 0) return
+    // The players are just above on a vertical screen: the button takes the place of the token, and its label the edge of the panel
+    const isPortrait = screen?.orientation === 'portrait'
     return (
-      <ItemMenuButton x={0} y={-1.34} move={reroll} labelPosition="right" label={<Trans i18nKey="reroll" defaults="Reroll" />} css={[medallionCss, rerollButtonCss]}>
+      <ItemMenuButton x={0} y={isPortrait ? 0 : -1.34} move={reroll} labelPosition="right" label={<Trans i18nKey="reroll" defaults="Reroll" />} css={[medallionCss, isPortrait ? portraitRerollButtonCss : rerollButtonCss]}>
         <RerollMedallion />
       </ItemMenuButton>
     )
@@ -149,6 +151,19 @@ const darkWindowsCss = css`
 
 const rerollButtonCss = css`
   font-size: 1.4em;
+`
+
+const portraitRerollButtonCss = css`
+  font-size: 2.05em;
+
+  > span {
+    top: -0.55em;
+    right: auto;
+    left: -0.2em;
+    padding: 0 0.3em;
+    font-size: 0.36em;
+    transform: none;
+  }
 `
 
 class AxisDialDescription extends TokenDescription {

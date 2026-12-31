@@ -71,6 +71,10 @@ const ringCss = css`
     border-radius: 50%;
     background: linear-gradient(to bottom, var(--gp-ring-color-1), var(--gp-ring-color-2));
     animation: ${turn} 1.5s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 `
 

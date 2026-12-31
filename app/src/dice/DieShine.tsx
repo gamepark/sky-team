@@ -19,4 +19,8 @@ const facesCss = css`
   position: absolute;
   inset: 17.5% 21.4%;
   border-radius: 0.26em;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
 `

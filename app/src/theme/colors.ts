@@ -8,7 +8,7 @@ export const orange = '#f9a91a'
 export const orangeDeep = '#e08a00'
 export const red = '#d2232a'
 export const green = '#8cc63f'
-export const greenDeep = '#4c8a12'
+export const greenDeep = '#417a0e'
 export const paper = '#ffffff'
 export const paperBlue = '#eaf1fa'
 

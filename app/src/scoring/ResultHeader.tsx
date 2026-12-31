@@ -1,4 +1,4 @@
-import { useRules } from '@gamepark/react-game'
+import { useResultText, useRules } from '@gamepark/react-game'
 import { GameResult } from '@gamepark/sky-team/GameResult'
 import { LandingCondition, LandingHelper } from '@gamepark/sky-team/rules/helpers/LandingHelper'
 import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
@@ -29,8 +29,10 @@ const missingDefaults: Partial<Record<LandingCondition, string>> = {
 
 export const ResultHeader = () => {
   const rules = useRules<SkyTeamRules>()
+  const resultText = useResultText()
   const result = rules?.result
-  if (result === undefined) return null
+  // The flight was stopped before its end
+  if (result === undefined) return <>{resultText}</>
   const landing = new LandingHelper(rules!.game)
   if (result === GameResult.Collision && landing.flight.scenario.penguins) {
     return <Trans i18nKey="result.3.penguins" defaults="Defeat: collision with a penguin" />

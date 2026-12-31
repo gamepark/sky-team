@@ -37,6 +37,10 @@ class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType,
     if (context.type !== MaterialType.Die || context.index !== roll.itemIndex) return
     return css`
       animation: ${bounces[(context.index + (roll.location.rotation ?? 0)) % bounces.length]} ${animation.duration}s ease-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     `
   }
 }

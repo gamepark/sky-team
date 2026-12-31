@@ -60,6 +60,12 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     return false
   }
 
+  /** The dice can be selected during the turn of the teammate, to think ahead: they only shine when they have to be played */
+  highlight(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, { rules, player }: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    const isWaiting = player !== undefined && isPlacing(item, rules.game.rule?.id) && !rules.isTurnToPlay(player)
+    return isWaiting ? false : undefined
+  }
+
   getShortClickLocalMove({ rules, index, player }: ItemContext<PlayerRole, MaterialType, LocationType>) {
     const item = rules.material(MaterialType.Die).getItem<PlayerRole>(index)
     if (!isPlacing(item, rules.game.rule?.id) || item.location.rotation === undefined) return
@@ -94,11 +100,9 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     const isPortrait = screen?.orientation === 'portrait'
     // Under the corners of the die on a vertical screen: beside it, the edge of the screen would cut them
     const [valueX, valueY] = isPortrait ? [0.85, 0.85] : [1.2, 0]
-    // The last dice are near the edge of a vertical screen
-    const labelPosition = isPortrait && item.location.x! >= 2 ? 'left' : 'right'
     return (
       <>
-        <AbilityButtons index={index} legalMoves={legalMoves} labelPosition={labelPosition} />
+        <AbilityButtons index={index} legalMoves={legalMoves} portraitSlot={isPortrait ? item.location.x : undefined} />
         {canChoose(value - 1) && (
           <ItemMenuButton x={-valueX} y={valueY} move={selectDie(index, value - 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
             <CoffeeMedallion change={-1} />

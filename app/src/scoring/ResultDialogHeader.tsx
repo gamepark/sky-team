@@ -18,7 +18,13 @@ const landingResults = [GameResult.Landed, GameResult.TooFast, GameResult.Landin
 export const ResultDialogHeader = () => {
   const rules = useRules<SkyTeamRules>()!
   const { result } = rules
-  if (result === undefined) return null
+  if (result === undefined) {
+    return (
+      <span css={[titleCss, aloneCss]}>
+        <ResultHeader />
+      </span>
+    )
+  }
   const landing = new LandingHelper(rules.game)
   const { flight } = landing
   return (
@@ -51,6 +57,13 @@ const titleCss = css`
   margin: 0 auto 0.6em;
   font-size: 1.2em;
   line-height: 1.2;
+`
+
+/** Nothing else gives its width to the window */
+const aloneCss = css`
+  max-width: none;
+  margin: 0 3.3em 0.6em;
+  white-space: nowrap;
 `
 
 const detailCss = css`

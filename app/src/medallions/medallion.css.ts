@@ -20,6 +20,14 @@ export const medallionCss = css`
     background: #26368a;
   }
 
+  &:active {
+    background: #0d1436;
+    box-shadow:
+      0 0 0 0.05em #0a0e2c,
+      inset 0 0 0 0.035em ${glow},
+      inset 0 0.05em 0.2em 0.04em rgba(0, 0, 0, 0.9);
+  }
+
   &:focus-visible {
     outline: 0.06em solid #ffd400;
     outline-offset: 0.07em;
