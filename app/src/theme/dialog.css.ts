@@ -43,6 +43,13 @@ export const messageDialogCss = css`
     padding: 2.2em 4em 3.4em;
     font-weight: 600;
   }
+
+  /* Narrow: the content passes between the screws of the top and the ones of the bottom */
+  @media (max-aspect-ratio: 1/1) {
+    && {
+      padding: 2.9em 1.4em 3.1em;
+    }
+  }
 `
 
 /** The framework leaves room for its own frame around the helps: the metal is already there */

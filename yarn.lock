@@ -405,9 +405,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gamepark/react-client@npm:^7.11.0":
-  version: 7.11.0
-  resolution: "@gamepark/react-client@npm:7.11.0"
+"@gamepark/react-client@npm:^7.11.1":
+  version: 7.11.1
+  resolution: "@gamepark/react-client@npm:7.11.1"
   dependencies:
     "@gamepark/api-types": "npm:^1.0.6"
     "@reduxjs/toolkit": "npm:^2.17.0"
@@ -425,18 +425,18 @@ __metadata:
     es-toolkit: ^1.44.0
     react: ^19.2.4
     react-redux: ^9.2.0
-  checksum: 10c0/e77f03ffc809546fb06adab3c0e94aae739b4c65fcdc74fffce3cb687683197a8a9c2be38d3c141019e8ddd889c3e2190c59f52e065ee72cfe1477924b73b9cc
+  checksum: 10c0/1eaef19da0e04d6395c55822517f26416a7c799d22c9e2f9e9a5ff459d6c3643aa465743273a9cab6097fa6051a6899abbf4d277e7af8533c3609220abfc3800
   languageName: node
   linkType: hard
 
-"@gamepark/react-game@npm:~7.11.0":
-  version: 7.11.0
-  resolution: "@gamepark/react-game@npm:7.11.0"
+"@gamepark/react-game@npm:~7.11.3":
+  version: 7.11.3
+  resolution: "@gamepark/react-game@npm:7.11.3"
   dependencies:
     "@datadog/browser-logs": "npm:^7.22.0"
     "@dnd-kit/modifiers": "npm:^9.0.0"
     "@gamepark/avataaars": "npm:^3.0.0"
-    "@gamepark/react-client": "npm:^7.11.0"
+    "@gamepark/react-client": "npm:^7.11.1"
     "@trpc/client": "npm:^11.37.2"
     "@trpc/server": "npm:^11.37.2"
     dayjs: "npm:^1.11.23"
@@ -465,7 +465,7 @@ __metadata:
     react-i18next: 18.x
     react-redux: 9.x
     typescript: ">=5.7.2"
-  checksum: 10c0/ec6d71ca0e98ade58a0ef6e7ce6b69ef698d33b7c3b3c452c8b4acc33b7dc47ceb460020ac5e3411f97cd86b09910e22325b95f1112fd1f5cd90790c29f0a772
+  checksum: 10c0/8a37b22d4a678baf415a882e5f44e7da0e6c3222374940e4aa1f463923a7a0e69c04f07a7baf0c9575f4c02a76f6aa1dd236caebf2407fcd5657c268ded1a2c4
   languageName: node
   linkType: hard
 
@@ -488,7 +488,7 @@ __metadata:
     "@fortawesome/free-regular-svg-icons": "npm:^7.3.1"
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
-    "@gamepark/react-game": "npm:~7.11.0"
+    "@gamepark/react-game": "npm:~7.11.3"
     "@gamepark/rules-api": "npm:~7.11.0"
     "@types/node": "npm:^26.6.12"
     "@types/react": "npm:^19.3.4"
