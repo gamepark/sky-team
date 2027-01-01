@@ -6,20 +6,19 @@ import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import Copilot from '../images/panels/Copilot.jpg'
 import Pilot from '../images/panels/Pilot.jpg'
-import { playerPanel } from '../locators/TableLayout'
+import { SeatPlace } from '../portrait/PortraitLayout'
 import { condensed, copilotBadge, copilotBorder, pilotBadge, pilotBorder, white } from '../theme/colors'
 
 /** The panels show the screens of the players: the blue sky of the pilot, the orange runway of the copilot */
 const screens: Record<PlayerRole, string> = { [PlayerRole.Pilot]: Pilot, [PlayerRole.Copilot]: Copilot }
 
-/** From the top left corner of the table */
-type Props = { player: ReturnType<typeof usePlayers<PlayerRole>>[number]; place: { x: number; y: number; scale: number } }
+type Props = { player: ReturnType<typeof usePlayers<PlayerRole>>[number]; place: SeatPlace }
 
-export const SeatPanel: FC<Props> = ({ player, place: { x, y, scale } }) => {
+export const SeatPanel: FC<Props> = ({ player, place: { x, y, scale, width } }) => {
   const isPlaying = useRules<SkyTeamRules>()!.isTurnToPlay(player.id)
   const isPilot = player.id === PlayerRole.Pilot
   return (
-    <div css={seatCss} style={{ left: `${x / scale}em`, top: `${y / scale}em`, fontSize: `${scale}em` }}>
+    <div css={seatCss} style={{ left: `${x / scale}em`, top: `${y / scale}em`, width: `${width}em`, fontSize: `${scale}em` }}>
       <StyledPlayerPanel player={player} backgroundImage={screens[player.id]} css={[panelCss, isPilot ? pilotCss : copilotCss, isPlaying && ringCss]} />
       <div css={[roleCss, isPilot ? pilotRoleCss : copilotRoleCss]}>
         {isPilot ? <Trans i18nKey="role.1" defaults="Pilot" /> : <Trans i18nKey="role.2" defaults="Copilot" />}
@@ -30,20 +29,16 @@ export const SeatPanel: FC<Props> = ({ player, place: { x, y, scale } }) => {
 
 const seatCss = css`
   position: absolute;
-  width: ${playerPanel.width}em;
 `
 
-/** The first child is the avatar, in the top left corner, with its hair inside the circle */
 const panelCss = css`
   position: relative;
   width: 100%;
   border: 0.35em solid;
   border-radius: 1.5em;
 
-  > div:first-of-type {
-    > svg {
-      clip-path: circle(3em at 50% 57.15%);
-    }
+  > h2 {
+    max-width: 7.2em;
   }
 `
 
@@ -82,7 +77,7 @@ const ringCss = css`
 const roleCss = css`
   position: absolute;
   bottom: 0.45em;
-  left: 4.1em;
+  left: 3.2em;
   padding: 0.05em 0.5em 0.1em;
   border-radius: 0.25em;
   color: ${white};

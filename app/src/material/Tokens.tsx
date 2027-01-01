@@ -24,12 +24,18 @@ import { medallionCss } from '../medallions/medallion.css'
 import { RerollMedallion } from '../medallions/Medallions'
 import { altitudeTracks, approachTracks } from './trackImages'
 import { panelBack } from '../theme/colors'
+import { getScreenImages } from './screenImages'
 
 class ControlPanelDescription extends BoardDescription {
   width = panelSize.width
   height = panelSize.height
   image = ControlPanel
   staticItem = { location: { type: LocationType.ControlPanelSpot } }
+
+  /** The control panel is in every game: it also gives the images of the screen around the table */
+  getImages(game?: MaterialGame) {
+    return [...super.getImages(), ...getScreenImages(game)]
+  }
 
   /** The tracks are beside the control panel: its two windows are dark, behind what they show of the tracks */
   getItemExtraCss() {

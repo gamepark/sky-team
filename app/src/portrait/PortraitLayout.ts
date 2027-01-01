@@ -34,6 +34,9 @@ import { TableView } from './TableView'
 /** Something of the horizontal table, with all that lies on it: its center goes from a place to another, at another size */
 export type Place = { from: XYCoordinates; to: XYCoordinates; scale: number; rotateZ?: number; z?: number }
 
+/** The panel of a player, from the top left corner of the table. The width is in em of the panel. */
+export type SeatPlace = { x: number; y: number; scale: number; width: number }
+
 export type PortraitLayout = {
   height: number
   panel: Place
@@ -49,7 +52,7 @@ export type PortraitLayout = {
   spentDice: Place
   clock: Place
   dice: Record<PlayerRole, Place>
-  seats: Record<PlayerRole, { x: number; y: number; scale: number }>
+  seats: Record<PlayerRole, SeatPlace>
 }
 
 /** In em, that are no longer centimeters: the control panel nearly has the width of the screen */
@@ -60,7 +63,10 @@ const width = portraitWidth - 2 * edge
 const gap = 0.25
 
 /** The panels of the players, with the dice of my teammate between them */
-const seat = { width: 6.1, height: 1.95, scale: 0.218 }
+const seatScale = 0.273
+/** Narrower than on the horizontal table, to be larger: only the picture loses some width */
+const seatWidth = 24
+const seat = { width: seatWidth * seatScale, height: 2.4 }
 const diceScale = 1.28
 const diceHeight = 2.4
 
@@ -184,7 +190,7 @@ const computeLayout = (height: number, flight: FlightHelper, view: TableView, pl
     const from = { x: seatX[role], y: seatDiceY }
     // A spectator has no dice: the ones of both players take their place
     if (player === undefined) return { from, to: { x: edge + width * (isPilot ? 0.25 : 0.75), y: diceY }, scale: 0.95 }
-    return { from, to: { x: center, y: edge + seat.height / 2 }, scale: 0.6 }
+    return { from, to: { x: center, y: edge + seat.height / 2 }, scale: 0.48 }
   }
 
   return {
@@ -215,8 +221,8 @@ const computeLayout = (height: number, flight: FlightHelper, view: TableView, pl
     clock: { from: clockPosition(flight), to: block('clock'), scale: block('clock').scale },
     dice: { [PlayerRole.Pilot]: dicePlace(PlayerRole.Pilot), [PlayerRole.Copilot]: dicePlace(PlayerRole.Copilot) },
     seats: {
-      [PlayerRole.Pilot]: { x: edge, y: edge, scale: seat.scale },
-      [PlayerRole.Copilot]: { x: edge + width - seat.width, y: edge, scale: seat.scale }
+      [PlayerRole.Pilot]: { x: edge, y: edge, scale: seatScale, width: seatWidth },
+      [PlayerRole.Copilot]: { x: edge + width - seat.width, y: edge, scale: seatScale, width: seatWidth }
     }
   }
 }

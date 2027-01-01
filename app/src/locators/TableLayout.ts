@@ -127,6 +127,9 @@ export const seatX: Record<PlayerRole, number> = { [PlayerRole.Pilot]: -19.8, [P
 /** Panels of the players, drawn at a third of the size of the texts of the table */
 export const playerPanel = { scale: 0.31, width: 28, y: -14.2 }
 
+/** On a phone held horizontally, they take the whole width beside the tracks */
+export const shortPlayerPanel = { scale: 0.36, width: 27, y: -14.4 }
+
 /** The dice I cannot read are under the panel of their player */
 export const seatDiceY = -9.3
 
