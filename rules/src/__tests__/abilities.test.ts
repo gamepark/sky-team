@@ -163,6 +163,24 @@ describe('Working together', () => {
     expect(swaps(rules, Pilot)).toHaveLength(0)
   })
 
+  it('takes the last die of the other player without asking', () => {
+    const rules = start(Ability.WorkingTogether, [1, 3, 3, 3], [6, 4, 4, 4])
+    rules
+      .material(MaterialType.Die)
+      .location(LocationType.PlayerDice)
+      .player(Pilot)
+      .filter((die) => die.location.rotation !== 1)
+      .getItems()
+      .forEach((die) => (die.location = { type: LocationType.SpentDice }))
+    play(
+      rules,
+      swaps(rules, Copilot).find((move: any) => move.location.rotation === 6)!
+    )
+    expect(rules.game.rule?.id).toBe(RuleId.PlaceDice)
+    expect(values(rules, Pilot)).toEqual([6])
+    expect(values(rules, Copilot).sort()).toEqual([1, 4, 4, 4])
+  })
+
   it('needs a die on both sides', () => {
     const rules = start(Ability.WorkingTogether)
     for (const die of flightOf(rules).getPlayerDice(Copilot).getItems()) die.location = { type: LocationType.SpentDice }

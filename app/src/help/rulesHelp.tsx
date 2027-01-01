@@ -13,8 +13,10 @@ import { AlarmsHelp, IceBrakesHelp, InternHelp, KeroseneHelp, RealTimeHelp, Scen
 import { AltitudeRules, ApproachRules } from './TrackHelps'
 import { AltitudeHelp, ApproachHelp } from './TracksSheet'
 
+type HelpProps = { close: () => void }
+
 /** The pages of help. The ones of a rule open from the header. */
-export const rulesHelp: Record<HelpTopic, FC> & Partial<Record<RuleId, FC>> = {
+export const rulesHelp: Record<HelpTopic, FC<HelpProps>> & Partial<Record<RuleId, FC<HelpProps>>> = {
   [RuleId.ChooseAbilities]: AbilitiesHelp,
   [RuleId.Briefing]: BriefingHelp,
   [RuleId.PlaceDice]: DiceHelp,

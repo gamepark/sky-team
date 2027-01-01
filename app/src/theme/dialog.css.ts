@@ -1,9 +1,33 @@
 import { css } from '@emotion/react'
 import { condensed, deepShade, dialDark, glow, night, steel, white } from './colors'
+import { shortScreen } from './buttons'
 import { metalEdge, screenCss, screwedMetalCss } from './textures'
 
 /** On a sheet that needs the whole screen of a phone: see dialogContainerCss */
 export const fullScreenClass = 'full-screen-sheet'
+
+/** The helps and the introduction of the flight */
+export const sheetClass = 'sheet'
+
+/** The size of the texts comes from the height of the screen: on a phone held horizontally, they would be too small to be read */
+const shortSheetCss = css`
+  --key: 4.6em;
+
+  max-width: 94dvw;
+  max-height: 96dvh;
+  padding: 1.6em 2.2em 2.6em;
+  font-size: 1.5em;
+`
+
+/** The window of the result has no sheet: a little smaller, to be seen whole */
+export const resultContainerCss = css`
+  ${shortScreen} {
+    && {
+      ${shortSheetCss};
+      font-size: 1.25em;
+    }
+  }
+`
 
 /** Every window: a sheet of the control panel, screwed on the table. Only what is inside scrolls, never the metal. */
 export const dialogContainerCss = css`
@@ -23,6 +47,12 @@ export const dialogContainerCss = css`
       0 1.2em 3em ${deepShade(0.75)};
     color: ${night};
     font-family: ${condensed};
+  }
+
+  ${shortScreen} {
+    &&:has(.${sheetClass}) {
+      ${shortSheetCss};
+    }
   }
 
   @media (max-aspect-ratio: 1/1) {

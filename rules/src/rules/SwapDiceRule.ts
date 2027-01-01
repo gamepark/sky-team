@@ -10,6 +10,14 @@ import { RuleId } from './RuleId'
 export class SwapDiceRule extends PlayerTurnRule<PlayerRole, MaterialType, LocationType> {
   flight = new FlightHelper(this.game)
 
+  /** A player with a single die left has nothing to choose */
+  onRuleStart(): MaterialMove[] {
+    // The dice of the other player are hidden: only the server and this player know their values
+    if (this.flight.getPlayerDice(this.player).getItems().some((die) => die.location.rotation === undefined)) return []
+    const moves = this.getPlayerMoves()
+    return moves.length === 1 ? moves : []
+  }
+
   getPlayerMoves(): MaterialMove[] {
     return this.flight
       .getPlayerDice(this.player)

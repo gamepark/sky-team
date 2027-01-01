@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { FC, ReactNode } from 'react'
 import LightOn from '../images/theme/LightOn.webp'
 import { glow, greenDeep, ledLight, ledOff, lit, litText, night, orange, red, shine, white } from '../theme/colors'
+import { sheetClass } from '../theme/dialog.css'
 import { blackFrameCss, screenCss } from '../theme/textures'
 import { HelpText } from './HelpText'
 import { sheetCss, titleCss } from './sheet.css'
@@ -15,7 +16,7 @@ export const HelpSheet: FC<{ title: ReactNode; mandatory?: boolean; picture?: Re
   picture,
   children
 }) => (
-  <div css={sheetCss}>
+  <div css={sheetCss} className={sheetClass}>
     <h2 css={titleCss}>
       {title}
       {mandatory && <FontAwesomeIcon icon={faTriangleExclamation} css={mandatoryCss} />}

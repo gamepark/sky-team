@@ -149,6 +149,17 @@ describe('Intern', () => {
     expect(flightOf(rules).getInternToken(S.CopilotIntern).getItem()?.id).toBe(6)
   })
 
+  it('places the token by itself when a single space takes it', () => {
+    const rules = ready([2, 3, 3, 3], [5, 1, 2, 3, 4, 6])
+    // Every space is taken, except the last landing gear
+    const taken = [S.PilotAxis, S.PilotEngine, S.PilotRadio, S.LandingGear1, S.LandingGear2, S.Brakes1, S.Brakes2, S.Brakes3]
+    const dice = rules.material(MaterialType.Die).player(Copilot).getItem()!
+    taken.forEach((id) => rules.game.items[MaterialType.Die]!.push({ id: dice.id, location: { type: LocationType.DiceSpace, id, rotation: 1 } }))
+    place(rules, S.PilotIntern, 2)
+    expect(rules.game.rule?.id).not.toBe(RuleId.PlaceInternToken)
+    expect(flightOf(rules).isDeployed(S.LandingGear3)).toBe(true)
+  })
+
   it('refuses a die with the value of the token', () => {
     expect(placements(ready([2, 3, 3, 3], [2, 1, 5, 3, 4, 6]), Pilot, S.PilotIntern, 2)).toHaveLength(0)
   })

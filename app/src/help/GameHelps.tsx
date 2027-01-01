@@ -1,5 +1,11 @@
+import { css } from '@emotion/react'
+import { PlayMoveButton, useLegalMove } from '@gamepark/react-game'
+import { isDeleteItemType } from '@gamepark/rules-api'
 import { PanelAction } from '@gamepark/sky-team/material/DiceSpace'
+import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { Module } from '@gamepark/sky-team/material/Module'
+import { FC } from 'react'
+import { Trans } from 'react-i18next'
 import RerollToken from '../images/tokens/RerollToken.jpg'
 import { panelSize } from '../locators/TableLayout'
 import { Attention, Check, Defeat, Goal, HelpSheet, Now, Rules } from './HelpSheet'
@@ -180,8 +186,9 @@ export const BriefingHelp = () => (
   </HelpSheet>
 )
 
-export const RerollHelp = () => {
+export const RerollHelp: FC<{ close?: () => void }> = ({ close }) => {
   const flight = useFlight()
+  const reroll = useLegalMove(isDeleteItemType(MaterialType.RerollToken))
   return (
     <HelpSheet title={<HelpText k="reroll.token" en="Reroll token" />} picture={<img src={RerollToken} alt="" css={[tokenCss, { borderRadius: '50%' }]} />}>
       <Goal>
@@ -201,6 +208,17 @@ export const RerollHelp = () => {
       <Now>
         <HelpText k="reroll.now" en="Rerolls available: {count}" values={{ count: flight.rerollTokens.getQuantity() }} />
       </Now>
+      {reroll && (
+        <PlayMoveButton move={reroll} onPlay={close} css={rerollCss}>
+          <Trans i18nKey="reroll.spend" defaults="Spend the token" />
+        </PlayMoveButton>
+      )}
     </HelpSheet>
   )
 }
+
+const rerollCss = css`
+  align-self: center;
+  margin: 0.2em 0 0.7em;
+  padding: 0.5em 1.1em;
+`

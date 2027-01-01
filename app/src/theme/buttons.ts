@@ -3,7 +3,8 @@ import { condensed, disabledKey, disabledText, lit, red, redActive, redHover, sh
 import { blueKeyCss, orangeKeyCss } from './textures'
 
 /** A phone held horizontally: the interface is small */
-export const shortTouchScreen = '@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse)'
+export const shortScreen = '@media (orientation: landscape) and (max-height: 500px)'
+export const shortTouchScreen = `${shortScreen} and (pointer: coarse)`
 
 /** There, the finger can miss a button a little. Only for a button without any other just above or below. */
 export const touchAreaCss = css`

@@ -4,7 +4,7 @@ import Runway from '../images/table/Runway.jpg'
 import { actionButtonCss, dangerButtonCss, dialogButtonCss, dialogFooterCss } from './buttons'
 import { blue, condensed, deepShade, disabledKey, glow, indigo, ink, litGlow, metal, night, numerals, orange, paper, paperActive, paperBlue, red, redActive, redHover, tableShade } from './colors'
 import { chatBarCss, historyEntryCss, journalPanelCss, logButtonCss, mainButtonCss, menuEntryCss, panelCss, tabCss, tabSelectedCss } from './menus'
-import { dialogContainerCss, dialogFieldsCss, dialogTextCss, helpContentCss, helpLayoutCss, messageDialogCss } from './dialog.css'
+import { dialogContainerCss, dialogFieldsCss, dialogTextCss, helpContentCss, helpLayoutCss, messageDialogCss, resultContainerCss } from './dialog.css'
 import { DialogBackButton, DialogCloseButton } from './DialogKeys'
 import { plaqueCss } from './plaque'
 
@@ -129,6 +129,7 @@ export const theme: Partial<GameTheme> = {
   result: {
     border: orange,
     icon: orange,
+    container: resultContainerCss,
     header: css`
       && {
         margin: 0;
