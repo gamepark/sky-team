@@ -3,6 +3,7 @@ import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { RuleId } from '@gamepark/sky-team/rules/RuleId'
 import { isMoveItemType, MaterialGame, MaterialItem, MaterialMove, MaterialMoveBuilder } from '@gamepark/rules-api'
+import { isAbilityView } from './abilityInUse'
 
 /**
  * The die the player is about to place, and the value they want to give it with coffee.
@@ -28,7 +29,7 @@ export const getDisplayedValue = (item: MaterialItem, index: number, game: Mater
 
 export function getSelectedDie(game: MaterialGame): SelectedDie | undefined {
   // Below 10, it is the view of the table: see TableView
-  if (!game.view || game.view < 10) return
+  if (!game.view || game.view < 10 || isAbilityView(game.view)) return
   const index = Math.floor(game.view / 10) - 1
   const value = game.view % 10
   const flight = new FlightHelper(game)

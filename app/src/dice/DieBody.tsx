@@ -10,6 +10,7 @@ import { getDisplayedValue } from './diceSelection'
 import { DiePicture } from './DiePicture'
 import { DieShine } from './DieShine'
 import { dieFrameCss, playedDownCss } from './diePicture.css'
+import { getRollMotion, getRollMotionCss } from './rollMotion'
 import { flipFrames, getFlipRender, getRollEndRender, getRollStartRender, getStillRender, rollEndFrames, rollStartFrames } from './dieRenders'
 
 /** A die of the table: it rolls, and turns when its value is modified */
@@ -28,18 +29,21 @@ export const DieBody: FC<{ id: PlayerRole; index: number; isHighlighted?: boolea
   const nextValue = move && (isRollItemType(MaterialType.Die)(move) || isMoveItemType(MaterialType.Die)(move)) ? move.location.rotation : undefined
   const isRolling = move !== undefined && !isPlaced && (isRollItemType(MaterialType.Die)(move) || (nextValue !== undefined && nextValue !== value))
   const [shownValue, finishFlip] = useShownValue(value, item.location.rotation, isRolling || isPlaced)
+  const roll = getRollMotion(item.location.type === LocationType.PlayerDice ? index : undefined)
+  const rollStart = roll.start * (animation?.duration ?? 0)
+  const rollDuration = (roll.end - roll.start) * (animation?.duration ?? 0)
   return (
     <>
       <div data-outline css={outlineCss} />
       {isRolling ? (
-        <div css={[dieFrameCss, isPlayedDown && playedDownCss]}>
-          <Sequence key="start" image={getRollStartRender(id, value)} frames={rollStartFrames} duration={animation!.duration / 3} />
+        <div css={[dieFrameCss, isPlayedDown && playedDownCss, getRollMotionCss(roll, animation!.duration)]}>
+          <Sequence key="start" image={getRollStartRender(id, value)} frames={rollStartFrames} delay={rollStart} duration={rollDuration / 3} isFirst />
           <Sequence
             key="end"
             image={getRollEndRender(id, nextValue)}
             frames={rollEndFrames}
-            delay={animation!.duration / 3}
-            duration={(animation!.duration * 2) / 3}
+            delay={rollStart + rollDuration / 3}
+            duration={(rollDuration * 2) / 3}
             isLast
           />
         </div>
@@ -73,10 +77,10 @@ const useShownValue = (value: number | undefined, rolledValue: number | undefine
   return [mustReset ? value : shown.value, (value: number) => setShown({ value, rolledValue })] as const
 }
 
-type SequenceProps = { image: string; frames: number; duration: number; delay?: number; isLast?: boolean; isReversed?: boolean; onEnd?: () => void }
+type SequenceProps = { image: string; frames: number; duration: number; delay?: number; isFirst?: boolean; isLast?: boolean; isReversed?: boolean; onEnd?: () => void }
 
-/** Images side by side, shown one after the other. The last sequence stays on its last image, the others make room for the next one. */
-const Sequence: FC<SequenceProps> = ({ image, frames, duration, delay = 0, isLast, isReversed, onEnd }) => (
+/** Images side by side, shown one after the other. The first sequence shows its first image until it starts. The last sequence stays on its last image, the others make room for the next one. */
+const Sequence: FC<SequenceProps> = ({ image, frames, duration, delay = 0, isFirst, isLast, isReversed, onEnd }) => (
   <img
     src={image}
     alt=""
@@ -87,7 +91,7 @@ const Sequence: FC<SequenceProps> = ({ image, frames, duration, delay = 0, isLas
       sequenceCss,
       css`
         animation: ${isLast ? slideToLast(frames) : slideOut} ${duration}s steps(${frames}, ${isLast ? 'jump-none' : 'end'}) ${delay}s
-          ${isReversed ? 'reverse' : 'normal'} forwards;
+          ${isReversed ? 'reverse' : 'normal'} ${isFirst ? 'both' : 'forwards'};
       `
     ]}
   />

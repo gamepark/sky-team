@@ -9,7 +9,8 @@ import { getButtonsOffset, hasDiceUnderPanel } from '../locators/PlayerDiceLocat
 import { dieTopic, topicHelp } from '../help/HelpTopic'
 import { medallionCss } from '../medallions/medallion.css'
 import { CoffeeMedallion } from '../medallions/Medallions'
-import { AbilityButtons } from './AbilityButtons'
+import { AbilityButton, AbilityButtons } from './AbilityButtons'
+import { getAbilityDie, getAbilityInUse, isAbilityView } from './abilityInUse'
 import { DieBody } from './DieBody'
 import { DiePicture } from './DiePicture'
 import { dieSize } from './diePicture.css'
@@ -58,6 +59,16 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     return isMoveWithChosenValue(move, context.index, context.rules.game)
   }
 
+  /** Once an ability is chosen on its card, a click on a die uses it */
+  canShortClick(move: MaterialMove<PlayerRole, MaterialType, LocationType>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    const ability = this.getAbilityInUse(context)
+    return ability !== undefined && getAbilityDie(ability, move) === context.index
+  }
+
+  private getAbilityInUse({ rules, player }: ItemContext<PlayerRole, MaterialType, LocationType>) {
+    return player !== undefined && isAbilityView(rules.game.view ?? 0) ? getAbilityInUse(rules.game, rules.getLegalMoves(player)) : undefined
+  }
+
   canLongClick() {
     return false
   }
@@ -92,6 +103,11 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     legalMoves: MaterialMove<PlayerRole, MaterialType, LocationType>[]
   ) {
     const { rules, index, screen } = context
+    const ability = getAbilityInUse(rules.game, legalMoves)
+    if (ability) {
+      const move = legalMoves.find((move) => getAbilityDie(ability, move) === index)
+      return move && <AbilityButton ability={ability} move={move} />
+    }
     const selected = getSelectedDie(rules.game)
     if (selected?.index !== index || !isPlacing(item, rules.game.rule?.id)) return
     const canPlace = legalMoves.some(

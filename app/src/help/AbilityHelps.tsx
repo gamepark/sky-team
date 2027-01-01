@@ -1,8 +1,9 @@
 import { css } from '@emotion/react'
 import { getEnumValues } from '@gamepark/rules-api'
 import { Ability } from '@gamepark/sky-team/material/Ability'
+import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FC } from 'react'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { AbilityFace } from '../material/AbilityFace'
 import { abilityImages, abilityTexts } from '../material/abilityTexts'
 import { abilityCardSize } from '../locators/ModuleLayout'
@@ -67,6 +68,8 @@ export const AbilityHelp: FC<{ ability: Ability }> = ({ ability }) => {
   const Detail = Details[ability]
   const flight = useFlight()
   const isUsed = flight.isUsed(ability)
+  const { t } = useTranslation()
+  const adapted = ability === Ability.Adaptation ? [PlayerRole.Pilot, PlayerRole.Copilot].filter((role) => flight.hasAdapted(role)) : []
   return (
     <HelpSheet
       title={<Trans i18nKey={`ability.${ability}`} defaults={abilityTexts[ability].name} />}
@@ -85,6 +88,11 @@ export const AbilityHelp: FC<{ ability: Ability }> = ({ ability }) => {
       {isUsed && (
         <Now>
           <HelpText k="ability.used" en="Already used during this round." />
+        </Now>
+      )}
+      {adapted.length > 0 && (
+        <Now>
+          <HelpText k="ability.used.by" en="Already used by: {names}." values={{ names: adapted.map((role) => t(`role.${role}`, PlayerRole[role])).join(', ') }} />
         </Now>
       )}
     </HelpSheet>

@@ -207,15 +207,28 @@ const cardCss = css`
   color: inherit;
   font-size: 1em;
   font-weight: inherit;
-  transition: box-shadow 0.15s;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
 
   &:hover,
   &:active {
     background: none;
   }
 
-  &:hover {
-    box-shadow: 0 0 0 0.14em ${blue};
+  /* The card comes off the metal under the mouse: a finger has no hover, it would stay on the last card touched */
+  @media (hover: hover) {
+    &:hover:enabled {
+      z-index: 1;
+      box-shadow:
+        0 0 0 0.2em var(--ring, ${blue}),
+        0 0.5em 0.9em 0.1em ${inkShade(0.6)};
+      transform: translateY(-0.15em) scale(1.04);
+    }
+
+    &:active:enabled {
+      transform: scale(1);
+    }
   }
 
   &:focus-visible {
@@ -232,6 +245,8 @@ const cardCss = css`
 `
 
 const chosenCss = css`
+  --ring: ${green};
+
   &,
   &:hover,
   &:active {

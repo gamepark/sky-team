@@ -82,7 +82,7 @@ export const clockPosition = (flight: FlightHelper): XYCoordinates => ({ x: left
 /** The ability cards are printed large, and shown smaller once they are chosen */
 export const abilityCardSize = { width: 8.79, height: 5.8 }
 export const chosenAbilityScale = 0.62
-const chosenAbilityGap = 3.9
+const chosenAbilityGap = 4.1
 /** Under the dice of the pilot */
 const abilitiesY = -5.4
 

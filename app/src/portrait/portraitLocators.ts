@@ -1,16 +1,16 @@
 import { ItemContext, LocationContext, Locator, MaterialContext } from '@gamepark/react-game'
-import { Coordinates, Location } from '@gamepark/rules-api'
+import { Coordinates, Location, MaterialItem } from '@gamepark/rules-api'
 import { DiceSpace } from '@gamepark/sky-team/material/DiceSpace'
 import { LocationType } from '@gamepark/sky-team/material/LocationType'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
-import { swapSpaceLocator } from '../locators/AbilityLocators'
+import { abilitySlotLocator, swapSpaceLocator } from '../locators/AbilityLocators'
 import { Locators } from '../locators/Locators'
 import { alarmBoard, alarmPlace, isAlarmSpace } from '../locators/ModuleLayout'
 import { alarmGridDescription } from './AlarmGridDescription'
-import { getPortraitLayout, Place, PortraitLayout } from './PortraitLayout'
+import { getPortraitLayout, Place, PortraitLayout, portraitWidth } from './PortraitLayout'
 import { getTableView } from './TableView'
 
 type TableLocator = Locator<PlayerRole, MaterialType, LocationType>
@@ -97,10 +97,17 @@ const toPortrait = (locator: TableLocator, changes: Partial<TableLocator> = {}):
     ...changes
   })
 
-const changes: Partial<Record<LocationType, Partial<TableLocator>>> = {
+const changes: Partial<Record<LocationType, Partial<TableLocator & Pick<typeof abilitySlotLocator, 'getHoverSide'>>>> = {
   [LocationType.AlarmBoard]: { locationDescription: alarmGridDescription },
   // The cards are side by side: they do not share a frame
-  [LocationType.AbilitySlot]: { getLocations: () => [] }
+  [LocationType.AbilitySlot]: {
+    getLocations: () => [],
+    // At the bottom of the screen
+    getHoverSide: (item: MaterialItem, context: ItemContext) => ({
+      x: layoutOf(context).abilities[item.location.x ?? 0].to.x < portraitWidth / 2 ? 1 : -1,
+      y: -1
+    })
+  }
 }
 
 export const portraitLocators = Object.fromEntries(

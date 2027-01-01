@@ -1,6 +1,7 @@
 import { css } from '@emotion/react'
 import { ItemMenuButton } from '@gamepark/react-game'
 import { isCustomMoveType, isMoveItemType, MaterialMove } from '@gamepark/rules-api'
+import { Ability } from '@gamepark/sky-team/material/Ability'
 import { LocationType } from '@gamepark/sky-team/material/LocationType'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { CustomMoveType } from '@gamepark/sky-team/rules/CustomMoveType'
@@ -40,6 +41,19 @@ const getPlaces = (count: number, portraitSlot?: number, offset = 0): ButtonPlac
   const isOnEdge = portraitSlot === 0 || portraitSlot === 3
   return [first, isOnEdge ? { x: 5.95 * side, y, labelPosition } : { x: -0.87 * side, y, labelPosition: isOnRight ? 'right' : 'left' }]
 }
+
+/** Above each die, what the ability chosen on its card does to it: no label fits between the dice */
+export const AbilityButton: FC<{ ability: Ability; move: MaterialMove }> = ({ ability, move }) => (
+  <ItemMenuButton x={0} y={-1.25} move={move} css={[medallionCss, buttonCss]}>
+    {ability === Ability.Anticipation ? (
+      <RerollDieMedallion />
+    ) : ability === Ability.WorkingTogether ? (
+      <SwapDiceMedallion />
+    ) : (
+      <TurnDieMedallion value={isMoveItemType(MaterialType.Die)(move) ? move.location.rotation : undefined} />
+    )}
+  </ItemMenuButton>
+)
 
 /** What the abilities allow with the selected die */
 export const AbilityButtons: FC<Props> = ({ index, legalMoves, portraitSlot, offset }) => {

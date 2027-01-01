@@ -1,4 +1,3 @@
-import { css, keyframes } from '@emotion/react'
 import { LocationType } from '@gamepark/sky-team/material/LocationType'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
@@ -22,7 +21,7 @@ class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType,
     return super.getItemAnimation(context, { ...animation, move }, action, boundaries)
   }
 
-  /** The pictures of a die roll by themselves, see DieBody: the framework would turn them flat. Each die only bounces its own way. */
+  /** The pictures of a die roll by themselves, see DieBody: the framework would turn them flat */
   getItemAnimation(
     ...[context, animation, action, boundaries]: Parameters<MaterialGameAnimations<PlayerRole, MaterialType, LocationType>['getItemAnimation']>
   ) {
@@ -37,25 +36,9 @@ class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType,
     if (!isRollItemType(MaterialType.Die)(move)) {
       return super.getItemAnimation(context, dieMove ? { ...animation, move: dieMove } : animation, action, boundaries)
     }
-    const roll = dieMove ?? move
-    if (context.type !== MaterialType.Die || context.index !== roll.itemIndex) return
-    return css`
-      animation: ${bounces[(context.index + (roll.location.rotation ?? 0)) % bounces.length]} ${animation.duration}s ease-out;
-
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    `
+    return
   }
 }
-
-const bounces = [-0.4, 0.25, -0.15, 0.4, 0.1].map(
-  (x, index) => keyframes`
-    40% {
-      translate: ${x}em ${-0.2 - 0.07 * index}em;
-    }
-  `
-)
 
 export const gameAnimations = new SkyTeamAnimations()
 
@@ -75,6 +58,12 @@ gameAnimations
   .when()
   .move((move, { action }) => hasMovedWithPrevious(move, action))
   .none()
+
+// Thrown together, the dice of a hand need the time to fly and to stop one after the other
+gameAnimations
+  .when()
+  .move((move, { action }) => isRoll(move) && getDiceTogether(move, action).length > 0)
+  .duration(0.95)
 
 // Slow enough to be read, without waiting too long: the traffic die can be rolled 3 times in a row
 gameAnimations

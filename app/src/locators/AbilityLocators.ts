@@ -1,11 +1,12 @@
 import { css } from '@emotion/react'
 import { DropAreaDescription, ItemContext, Locator, MaterialContext } from '@gamepark/react-game'
-import { Location, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { Location, MaterialItem, MaterialMove, XYCoordinates } from '@gamepark/rules-api'
 import { Ability } from '@gamepark/sky-team/material/Ability'
 import { LocationType } from '@gamepark/sky-team/material/LocationType'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
+import { isAbilityView } from '../dice/abilityInUse'
 import { getSelectedDie, isMoveWithChosenValue } from '../dice/diceSelection'
 import { HelpTopic, topicHelp } from '../help/HelpTopic'
 import { playableCss } from './playable.css'
@@ -24,6 +25,8 @@ class AbilitySlotDescription extends DropAreaDescription {
     return topicHelp(HelpTopic.Abilities)
   }
 }
+
+const hoverScale = 2.5
 
 class AbilitySlotLocator extends Locator {
   locationDescription = new AbilitySlotDescription({
@@ -46,6 +49,22 @@ class AbilitySlotLocator extends Locator {
 
   getItemCoordinates(item: MaterialItem, context: ItemContext) {
     return { ...abilitySlotPosition(item.location.x!, flightOf(context)), z: 0.1 }
+  }
+
+  /** Large enough to be read under the mouse */
+  getHoverTransform(item: MaterialItem, context: ItemContext) {
+    // A die is on its way to the squares of this card: they must stay in sight
+    if (item.id === Ability.WorkingTogether && getSelectedDie(context.rules.game)) return []
+    // The player is choosing a die for an ability
+    if (isAbilityView(context.rules.game.view ?? 0)) return []
+    const { x, y } = this.getHoverSide(item, context)
+    const shift = (hoverScale - 1) * 50
+    return ['translateZ(10em)', `translate(${x * shift}%, ${y * shift}%)`, `scale(${hoverScale})`]
+  }
+
+  /** Where the card grows to stay on the screen: to the right, as it is at the left of the table */
+  getHoverSide(_item: MaterialItem, _context: ItemContext): XYCoordinates {
+    return { x: 1, y: 0 }
   }
 }
 
