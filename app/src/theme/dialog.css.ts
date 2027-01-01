@@ -1,5 +1,5 @@
 import { css } from '@emotion/react'
-import { condensed, deepShade, ink, night } from './colors'
+import { condensed, deepShade, night } from './colors'
 import { metalEdge, screwedMetalCss } from './textures'
 
 /** On a sheet that needs the whole screen of a phone: see dialogContainerCss */
@@ -48,7 +48,7 @@ export const messageDialogCss = css`
   }
 
   textarea::placeholder {
-    color: ${ink};
+    color: ${night};
     opacity: 1;
   }
 
