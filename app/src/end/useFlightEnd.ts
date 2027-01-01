@@ -4,11 +4,15 @@ import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
 import { useCallback, useEffect, useState } from 'react'
 
 /** The time to see how the flight ends, then the window of the result opens: in milliseconds */
-export const endDuration = 4000
+const victoryDuration = 4000
+/** What failed must be found on the table, then the cause must be read */
+const defeatDuration = 6500
 
 export type FlightEnd = {
   isVictory: boolean
   isDefeat: boolean
+  /** Before the window of the result */
+  duration: number
   /** The player does not want to wait for the window */
   isSkipped: boolean
   skip: () => void
@@ -28,12 +32,13 @@ export const useFlightEnd = (): FlightEnd => {
     setSkipped(false)
     setDone(false)
   }
+  const duration = result === GameResult.Landed ? victoryDuration : defeatDuration
   const isShown = isOver === true && wasPlaying && !isDone && !isSkipped && result !== undefined
   useEffect(() => {
     if (!isShown) return
-    const timeout = setTimeout(() => setDone(true), endDuration)
+    const timeout = setTimeout(() => setDone(true), duration)
     return () => clearTimeout(timeout)
-  }, [isShown])
+  }, [isShown, duration])
   const skip = useCallback(() => setSkipped(true), [])
-  return { isVictory: isShown && result === GameResult.Landed, isDefeat: isShown && result !== GameResult.Landed, isSkipped, skip }
+  return { isVictory: isShown && result === GameResult.Landed, isDefeat: isShown && result !== GameResult.Landed, duration, isSkipped, skip }
 }

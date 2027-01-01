@@ -56,7 +56,7 @@ const alarmCss = css`
   pointer-events: none;
   /* Above the lines of the journal */
   transform: translateZ(8em);
-  animation: ${appear} 0.35s;
+  animation: ${appear} 0.7s ease-out;
 `
 
 const veilCss = css`
@@ -78,7 +78,7 @@ const areaCss = css`
     border: 0.25em solid ${alarm};
     border-radius: 0.5em;
     box-shadow: 0 0 1.2em 0.4em ${alarmGlow(0.9)};
-    animation: ${blink} 0.8s ease-in-out infinite;
+    animation: ${blink} 1.6s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {

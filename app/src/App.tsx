@@ -6,7 +6,7 @@ import { AbilitiesDialogContext } from './abilities/AbilitiesDialogContext'
 import { DefeatPlate } from './end/DefeatPlate'
 import { SkipEnd } from './end/SkipEnd'
 import { leavingCss } from './end/leaving.css'
-import { endDuration, useFlightEnd } from './end/useFlightEnd'
+import { useFlightEnd } from './end/useFlightEnd'
 import { VictoryView } from './end/VictoryView'
 import { getExtensionBoxes } from './extensionBoxes'
 import { GameDisplay } from './GameDisplay'
@@ -46,7 +46,7 @@ export function App() {
       <MaterialLoadingScreen extensionBoxes={getExtensionBoxes(game)} display={loading} onImagesLoad={onImagesLoad} />
       <MaterialHeader rulesStepsHeaders={Headers} loading={loading} css={leavingCss(end.isVictory, '-110%')} />
       <MaterialGameSounds />
-      <Menu resultDialogDelay={end.isSkipped ? 0 : endDuration} />
+      <Menu resultDialogDelay={end.isSkipped ? 0 : end.duration} />
       <FailuresDialog />
       <FullscreenDialog />
     </AbilitiesDialogContext>

@@ -13,7 +13,7 @@ import { getDefeatAreas } from './defeatAreas'
 /** Half the height of the plate and some air, out of the height of the table */
 const plateSpace = 0.15
 
-/** The defeat and its cause, where they do not hide the piece in red */
+/** After the piece in red: the defeat and its cause, where they do not hide the piece in red */
 export const DefeatPlate = () => {
   const { t } = useTranslation()
   const { result, game } = useRules<SkyTeamRules>()!
@@ -69,7 +69,7 @@ const plateCss = css`
   text-wrap: balance;
   pointer-events: none;
   translate: -50% -50%;
-  animation: ${pop} 0.4s 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  animation: ${pop} 0.5s 1.6s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
 
   @media (orientation: portrait) {
     min-width: 88vw;
