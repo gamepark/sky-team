@@ -46,6 +46,15 @@ export const dialogButtonCss = css`
   text-align: center;
 `
 
+/** In the middle of the window, like its picture and its text: the framework sends them to the edges, and a button alone to the right */
+export const dialogFooterCss = css`
+  justify-content: center;
+
+  > button:only-child {
+    margin: 0 auto;
+  }
+`
+
 export const dangerButtonCss = css`
   background: ${red};
   color: ${white};

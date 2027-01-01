@@ -29,7 +29,7 @@ export const scenarioStories: Partial<Record<Scenario, string>> = {
   [Scenario.AtlGreen]:
     'You fly over the Appalachians. Atlanta appears through the clouds. There are many domestic flights and the traffic is heavy. It’s time to train your intern in landing.',
   [Scenario.PrgGreen]:
-    'You are making progress. Use your new abilities to land safely in Prague, in the heart of Bohemia, a high place of European culture.',
+    'You are making progress. Use your new abilities to land safely in Prague, in the heart of Bohemia, a major center of European culture.',
   [Scenario.LhrYellow]:
     'Thick fog has filled the sky. Many planes are circling above the British capital, waiting their turn. Be alert from the very start of your approach!',
   [Scenario.TguYellow]:
@@ -67,7 +67,7 @@ export const scenarioStories: Partial<Record<Scenario, string>> = {
   [Scenario.TurbulencePekGreen]:
     'You’ve passed over the Yellow Sea, and now you see the Yanshan mountains bordering Mongolia in the distance as you head toward the north-east of Beijing. There’s a thick covering of cloud over the Chinese capital, with only a few breaks... You’re going to have to rely on your instruments for this one.',
   [Scenario.TurbulenceKbpYellow]:
-    'WHAM! you have ploughed headlong into a high-flying flock of geese!! You maintain control, but they’ve torn off some of the housing and cracked a panel in the cockpit. You should be able to land in the Ukrainian capital without any trouble, but noise and vibration caused by the strikes have made flight-deck communication impossible.',
+    'WHAM! You have ploughed headlong into a high-flying flock of geese!! You maintain control, but they’ve torn off some of the housing and cracked a panel in the cockpit. You should be able to land in the Ukrainian capital without any trouble, but noise and vibration caused by the strikes have made flight-deck communication impossible.',
   [Scenario.TurbulenceTerYellow]:
     'You need to make an emergency landing. Your plane has run out of fuel and your engines are down. Your only hope is a military base on an isolated island in the Azores. You will have to make multiple turns to slow the aircraft and activate a stronger braking system to successfully pull this off.',
   [Scenario.TurbulenceSxmYellow]:
@@ -83,7 +83,7 @@ export const scenarioStories: Partial<Record<Scenario, string>> = {
   [Scenario.TurbulenceSydRed]:
     'You’ll remember this 10-hour flight from Tokyo for a while. Near-constant turbulence as you flew over storm after storm. Sydney will offer you more of the same, it seems. You’ll have to descend through thick cloud and driving rain. Visibility will be low, and it will be a bumpy ride. The electronics have just started to act up as well. Hang on tight!',
   [Scenario.TurbulenceWawRed]:
-    'The landing gear is stuck. You’re going to have to perform a belly landing in a gale. Now as you start your descent, an alarm sounds. Looks like the landing gear wasn’t the only issue. A bead of sweat trickles down your brow as you turn to your co-pilot. Time to land.',
+    'The landing gear is stuck. You’re going to have to perform a belly landing in a gale. Now as you start your descent, an alarm sounds. Looks like the landing gear wasn’t the only issue. A bead of sweat trickles down your brow as you turn to your copilot. Time to land.',
   [Scenario.TurbulenceDusRed]:
     'An alarm goes off. The fuel level of your starboard tank has dropped drastically. On top of this, it’s early July, peak tourist season in the Northern Rhineland region of Germany, and the sky is full of planes. You’ll have some maneuvering to do on your way in... But you need to land. Now.',
   [Scenario.TurbulenceNzirRed]:
@@ -105,13 +105,13 @@ export const scenarioStories: Partial<Record<Scenario, string>> = {
   [Scenario.PromoLgaYellow]:
     'A cold front has the Eastern Seaboard in its icy grip. Weather conditions are less than ideal and the runway is frozen. Brooklyn and Manhattan are glistening pillars of frost. It’s up to you now.',
   [Scenario.PromoCdgYellow]:
-    'It’s time to test your skills and land your plane at the Paris-Charles de Gaulle airport... But be careful, the conditions are difficult today. Powerful winds are sweeping the French capital, and air traffic is very dense. A bit of a baptism by fire for the Intern who will be joining you on this flight. Are you up to the challenge?',
+    'It’s time to test your skills and land your plane at the Paris-Charles de Gaulle airport... But be careful, the conditions are difficult today. Powerful winds are sweeping the French capital, and air traffic is very dense. A bit of a baptism by fire for the intern who will be joining you on this flight. Are you up to the challenge?',
   [Scenario.PromoDusYellow]:
     'A computer problem paralyses Amsterdam airport and some flights, including yours, have been diverted to Düsseldorf. It’s early October, and the skies are already full. What can be going on...?',
   [Scenario.PromoBudYellow]:
     'You are flying over the immense Lake Balaton, approaching the Hungarian capital from the south-west. The wind is pushing hard behind you. Control your approach and line yourself up with the runway.',
   [Scenario.PromoKbpYellow]:
-    'WHAM! you have ploughed headlong into a high-flying flock of geese!! You maintain control, but both wings are slightly damaged and one engine has failed. You should be able to land in the Ukrainian capital without any trouble, but noise and vibration caused by the strikes have made flight-deck communication impossible.',
+    'WHAM! You have ploughed headlong into a high-flying flock of geese!! You maintain control, but both wings are slightly damaged and one engine has failed. You should be able to land in the Ukrainian capital without any trouble, but noise and vibration caused by the strikes have made flight-deck communication impossible.',
   [Scenario.PromoPekYellow]:
     'You’ve passed over the Yellow Sea, and now you see the Yanshan mountains bordering Mongolia in the distance as you head toward the south of Beijing. Through heavy air traffic, you see the majestic architecture of this ultramodern airport and its distinctive star-shaped terminal.',
   [Scenario.PromoMadYellow]:

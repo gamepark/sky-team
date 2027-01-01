@@ -1,8 +1,10 @@
+import { isCustomMoveType } from '@gamepark/rules-api'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { GameResult } from '../GameResult'
 import { DiceSpace } from '../material/DiceSpace'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
+import { CustomMoveType } from '../rules/CustomMoveType'
 import { LandingCondition, LandingHelper } from '../rules/helpers/LandingHelper'
 import { RuleId } from '../rules/RuleId'
 import { SkyTeamRules } from '../SkyTeamRules'
@@ -198,6 +200,20 @@ describe('Reroll', () => {
         .getItems()
         .map((die) => die.location.rotation)
     ).toEqual([1, 2, 3, 4])
+  })
+
+  it('can keep all the dice while some are selected', () => {
+    startRound(rules, [1, 2, 3, 4], [1, 2, 3, 4])
+    play(rules, rules.getLegalMoves(Copilot)[0])
+    const keepAll = () => rules.getLegalMoves(Pilot).find(isCustomMoveType(CustomMoveType.KeepAllDice))
+    expect(keepAll()).toBeUndefined()
+    for (let i = 0; i < 2; i++) play(rules, rules.getLegalMoves(Pilot)[0])
+    play(rules, keepAll()!)
+    expect(rules.isTurnToPlay(Pilot)).toBe(false)
+    expect(rules.isTurnToPlay(Copilot)).toBe(true)
+    const dice = flightOf(rules).getPlayerDice(Pilot).getItems()
+    expect(dice.map((die) => die.location.rotation)).toEqual([1, 2, 3, 4])
+    expect(dice.some((die) => die.selected)).toBe(false)
   })
 })
 

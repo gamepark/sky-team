@@ -1,7 +1,8 @@
-import { EndPlayerTurn, MaterialMove, SimultaneousRule } from '@gamepark/rules-api'
+import { CustomMove, EndPlayerTurn, isCustomMoveType, MaterialMove, SimultaneousRule } from '@gamepark/rules-api'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { PlayerRole } from '../PlayerRole'
+import { CustomMoveType } from './CustomMoveType'
 import { FlightHelper } from './helpers/FlightHelper'
 import { Memory } from './Memory'
 import { RuleId } from './RuleId'
@@ -16,7 +17,19 @@ export class RerollRule extends SimultaneousRule<PlayerRole, MaterialType, Locat
 
   getActivePlayerLegalMoves(player: PlayerRole): MaterialMove[] {
     const dice = this.flight.getPlayerDice(player)
-    return [...dice.filter((die) => !die.selected).selectItems(), ...dice.filter((die) => !!die.selected).unselectItems(), this.endPlayerTurn(player)]
+    const selected = dice.filter((die) => !!die.selected)
+    return [
+      ...dice.filter((die) => !die.selected).selectItems(),
+      ...selected.unselectItems(),
+      ...(selected.length ? [this.customMove(CustomMoveType.KeepAllDice, player)] : []),
+      this.endPlayerTurn(player)
+    ]
+  }
+
+  onCustomMove(move: CustomMove): MaterialMove[] {
+    if (!isCustomMoveType<CustomMoveType, PlayerRole>(CustomMoveType.KeepAllDice)(move)) return []
+    const selected = this.flight.getPlayerDice(move.data!).filter((die) => !!die.selected)
+    return [...selected.unselectItems(), this.endPlayerTurn(move.data!)]
   }
 
   onPlayerTurnEnd(move: EndPlayerTurn<PlayerRole>): MaterialMove[] {

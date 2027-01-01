@@ -1,7 +1,7 @@
 import { css } from '@emotion/react'
 import { defaultPalette, GameTheme } from '@gamepark/react-game'
 import Runway from '../images/table/Runway.jpg'
-import { actionButtonCss, dangerButtonCss, dialogButtonCss } from './buttons'
+import { actionButtonCss, dangerButtonCss, dialogButtonCss, dialogFooterCss } from './buttons'
 import { blue, condensed, deepShade, disabledKey, glow, indigo, ink, litGlow, metal, night, numerals, orange, paper, paperActive, paperBlue, red, redActive, redHover, tableShade } from './colors'
 import { chatBarCss, historyEntryCss, journalPanelCss, logButtonCss, mainButtonCss, menuEntryCss, panelCss, tabCss, tabSelectedCss } from './menus'
 import { dialogContainerCss, helpContentCss, helpLayoutCss, messageDialogCss } from './dialog.css'
@@ -39,8 +39,20 @@ export const theme: Partial<GameTheme> = {
       border-bottom: 0.35em solid ${orange};
       box-shadow: 0 0.3em 1em ${deepShade(0.6)};
       font-family: ${condensed};
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* The title cuts what goes beyond it: with this room, the rim of the buttons is whole */
+      > h1 {
+        min-width: 0;
+        margin: 0;
+        padding: 0.2em 0;
+      }
     `,
     buttons: css`
+      position: relative;
+      top: -0.06em;
       margin: 0 0.25em;
       font-size: 0.85em;
     `
@@ -71,6 +83,7 @@ export const theme: Partial<GameTheme> = {
       font-size: 1.3em;
     `,
     buttons: dialogButtonCss,
+    footer: dialogFooterCss,
     dangerButtons: dangerButtonCss
   },
   menu: { panel: panelCss, button: menuEntryCss, mainButton: mainButtonCss, popButton: mainButtonCss },

@@ -26,7 +26,7 @@ export const abilityTexts: Record<Ability, { name: string; text: string }> = {
   },
   [Ability.WorkingTogether]: {
     name: 'Working together',
-    text: 'Once per round, at any time, a player may place an available die on this card. The other player must do the same. The values are exchanged, and the dice come back.'
+    text: 'Once per round, at any time, a player may place an available die on this card. The other player must do the same if they can. The values are exchanged, and the dice come back.'
   },
   [Ability.Control]: { name: 'Control', text: 'Two dice of the same value on the AXIS: gain a coffee token at once.' }
 }

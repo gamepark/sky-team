@@ -3,5 +3,7 @@ export enum CustomMoveType {
   Anticipate = 1,
   /** Before the flight: the data is the ability */
   ChooseAbility,
-  RemoveAbility
+  RemoveAbility,
+  /** Reroll: no die is rolled again, even those already selected. The data is the player */
+  KeepAllDice
 }

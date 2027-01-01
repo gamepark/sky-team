@@ -47,7 +47,7 @@
   "header.place-die.player": "{player} doit placer un dé, en silence",
   "header.place-die.selected": "Choisissez une case pour ce dé",
   "header.place-die.you": "Placez un dé sur le tableau de bord, en silence",
-  "header.reroll": "Choisissez les dés à relancer. <confirm>Relancer ({count})</confirm>",
+  "header.reroll": "Choisissez les dés à relancer. <confirm>Relancer ({count})</confirm> <keep>Tout garder</keep>",
   "header.reroll.none": "Choisissez les dés à relancer. <confirm>Tout garder</confirm>",
   "header.reroll.wait": "Les joueurs choisissent les dés qu'ils relancent",
   "header.round-end": "Fin de la manche : l'avion descend",

@@ -57,7 +57,7 @@ export const CoffeeSpentLog: FC<MaterialLogProps<DeleteItem>> = ({ move }) => (
   <>
     <img src={CoffeeToken} alt="" css={iconCss} />
     <span>
-      <Trans i18nKey="log.coffee.spent" defaults="{count, plural, other {# coffee spent}}" count={move.quantity ?? 1} values={{ count: move.quantity ?? 1 }} />
+      <Trans i18nKey="log.coffee.spent" defaults="{count, plural, one {# coffee spent} other {# coffees spent}}" count={move.quantity ?? 1} values={{ count: move.quantity ?? 1 }} />
     </span>
   </>
 )

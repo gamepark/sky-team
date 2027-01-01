@@ -74,10 +74,11 @@ export const AlarmLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {
   const revealed = (move.reveal as { id?: Alarm } | undefined)?.id
   const alarm = revealed ?? flightBefore(context.game).material(MaterialType.AlarmToken).getItem<Alarm>(move.itemIndex).id
   if (alarm === undefined) return null
+  // In Russian, the case is not the one of a die that is placed: it has texts of its own
   const { action } = Alarms[alarm]
   return (
     <LogRow piece={<img src={alarmImages[alarm]} alt="" css={alarmCss} />}>
-      <Trans i18nKey="log.alarm.on" defaults="An alarm goes off <space/>" components={{ space: <Trans i18nKey={`action.${action}`} defaults={actionNames[action]} /> }} />
+      <Trans i18nKey="log.alarm.on" defaults="An alarm goes off <space/>" components={{ space: <Trans i18nKey={[`action.${action}.alarm`, `action.${action}`]} defaults={actionNames[action]} /> }} />
     </LogRow>
   )
 }
