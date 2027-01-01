@@ -1,6 +1,6 @@
 import { css } from '@emotion/react'
-import { condensed, deepShade, night } from './colors'
-import { metalEdge, screwedMetalCss } from './textures'
+import { condensed, deepShade, dialDark, glow, night, steel, white } from './colors'
+import { metalEdge, screenCss, screwedMetalCss } from './textures'
 
 /** On a sheet that needs the whole screen of a phone: see dialogContainerCss */
 export const fullScreenClass = 'full-screen-sheet'
@@ -47,9 +47,15 @@ export const messageDialogCss = css`
     font-weight: 600;
   }
 
-  textarea::placeholder {
-    color: ${night};
-    opacity: 1;
+  /* The text scrolls, so it cuts what goes beyond it: room for the rim of the buttons and of the fields */
+  && > div {
+    margin: 0 -0.3em;
+    padding: 0.2em 0.3em 0.3em;
+  }
+
+  /* A button in a sentence */
+  && p > button {
+    margin: 0.2em 0.3em;
   }
 
   /* Narrow: the content passes between the screws of the top and the ones of the bottom */
@@ -58,6 +64,33 @@ export const messageDialogCss = css`
       padding: 1.3em 1.3em 1.5em;
     }
   }
+`
+
+/** What the player fills in: dark screens in the metal, like the other screens of the cockpit */
+export const dialogFieldsCss = css`
+  ${screenCss};
+  border: 0;
+  color-scheme: dark;
+
+  &::placeholder {
+    color: ${steel};
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 0.12em solid ${glow};
+    outline-offset: 0.1em;
+  }
+
+  option {
+    background: ${dialDark};
+    color: ${white};
+  }
+`
+
+/** The framework fades some of its texts: too pale on the metal */
+export const dialogTextCss = css`
+  opacity: 1;
 `
 
 /** The framework leaves room for its own frame around the helps: the metal is already there */
