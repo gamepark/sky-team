@@ -3,15 +3,20 @@ import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { RuleId } from '@gamepark/sky-team/rules/RuleId'
 import { isMoveItemType, MaterialGame, MaterialItem, MaterialMove, MaterialMoveBuilder } from '@gamepark/rules-api'
-import { isAbilityView } from './abilityInUse'
-
 /**
  * The die the player is about to place, and the value they want to give it with coffee.
  * It only exists on their screen: it is stored in game.view, and the coffee is spent when the die is placed.
  */
 type SelectedDie = { index: number; value: number }
 
-export const selectDie = (index: number, value: number) => MaterialMoveBuilder.changeView((index + 1) * 10 + value)
+/** Digits after the first one: the round (its altitude), the die, its value when it was selected, and the value chosen */
+const firstView = 10000
+
+const getView = (index: number, value: number, flight: FlightHelper) =>
+  firstView + flight.altitude * 1000 + index * 100 + (flight.material(MaterialType.Die).getItem(index).location.rotation ?? 0) * 10 + value
+
+export const selectDie = (index: number, value: number, game: MaterialGame) =>
+  MaterialMoveBuilder.changeView(getView(index, value, new FlightHelper(game)))
 export const unselectDie = MaterialMoveBuilder.changeView(0)
 
 /** A die that waits to be placed: behind the screen of a player, or the traffic die given by Synchronization */
@@ -28,15 +33,16 @@ export const getDisplayedValue = (item: MaterialItem, index: number, game: Mater
   isPlacing(item, game.rule?.id) ? getChosenValue(index, game) : item.location.rotation
 
 export function getSelectedDie(game: MaterialGame): SelectedDie | undefined {
-  // Below 10, it is the view of the table: see TableView
-  if (!game.view || game.view < 10 || isAbilityView(game.view)) return
-  const index = Math.floor(game.view / 10) - 1
-  const value = game.view % 10
+  // Below, it is the view of the table or an ability: see TableView and abilityInUse
+  if (!game.view || game.view < firstView) return
+  const [altitude, index, rolled, value] = [1000, 100, 10, 1].map((digit) => Math.floor(game.view! / digit) % 10)
   const flight = new FlightHelper(game)
+  // The dice of the previous round were rolled again
+  if (altitude !== flight.altitude) return
   const die = flight.material(MaterialType.Die).getItem(index)
   if (!die || !isDieToPlace(die.location.type, game.rule?.id) || die.location.rotation === undefined) return
-  // The coffee may have been spent, or the die rolled again, since the choice was made
-  if (Math.abs(die.location.rotation - value) > flight.coffees.getQuantity()) return { index, value: die.location.rotation }
+  // The coffee may have been spent, or the die rolled again or turned, since the choice was made
+  if (die.location.rotation !== rolled || Math.abs(die.location.rotation - value) > flight.coffees.getQuantity()) return { index, value: die.location.rotation }
   return { index, value }
 }
 

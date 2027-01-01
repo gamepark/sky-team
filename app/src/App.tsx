@@ -3,6 +3,7 @@ import { MaterialGame } from '@gamepark/rules-api'
 import { useCallback, useEffect, useState } from 'react'
 import { AbilitiesChoice } from './abilities/AbilitiesChoice'
 import { AbilitiesDialogContext } from './abilities/AbilitiesDialogContext'
+import { DefeatGlow } from './end/DefeatGlow'
 import { DefeatPlate } from './end/DefeatPlate'
 import { SkipEnd } from './end/SkipEnd'
 import { leavingCss } from './end/leaving.css'
@@ -36,6 +37,7 @@ export function App() {
     <AbilitiesDialogContext value={{ isOpen, setIsOpen }}>
       <VictoryView isShown={end.isVictory} />
       {!!game && <GameDisplay end={end} />}
+      {end.isDefeat && <DefeatGlow />}
       {end.isDefeat && <DefeatPlate />}
       {(end.isVictory || end.isDefeat) && <SkipEnd onClick={end.skip} />}
       {!loading && (

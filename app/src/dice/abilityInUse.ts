@@ -16,7 +16,8 @@ const getView = (ability: Ability, game: MaterialGame) => firstView + new Flight
 
 export const startAbility = (ability: Ability, game: MaterialGame) => MaterialMoveBuilder.changeView(getView(ability, game))
 
-export const isAbilityView = (view: number) => view >= firstView
+/** From 10000, game.view tells the selected die */
+export const isAbilityView = (view: number) => view >= firstView && view < 10000
 
 /** The abilities a player uses on one of their dice. The others happen by themselves. */
 const abilitiesOnDice = [Ability.Anticipation, Ability.Adaptation, Ability.WorkingTogether]

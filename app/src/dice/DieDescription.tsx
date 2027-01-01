@@ -84,7 +84,7 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     if (!isPlacing(item, rules.game.rule?.id) || item.location.rotation === undefined) return
     // The traffic die is for the copilot
     if ((item.location.player ?? PlayerRole.Copilot) !== player) return
-    return getSelectedDie(rules.game)?.index === index ? unselectDie : selectDie(index, item.location.rotation)
+    return getSelectedDie(rules.game)?.index === index ? unselectDie : selectDie(index, item.location.rotation, rules.game)
   }
 
   /** With a click, or a long click on a die that a click selects */
@@ -128,12 +128,12 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
       <>
         <AbilityButtons index={index} legalMoves={legalMoves} portraitSlot={isPortrait ? item.location.x : undefined} offset={isUnderPanel ? offset : undefined} />
         {canChoose(value - 1) && (
-          <ItemMenuButton x={valueOffset - valueX} y={valueY} move={selectDie(index, value - 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+          <ItemMenuButton x={valueOffset - valueX} y={valueY} move={selectDie(index, value - 1, rules.game)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
             <CoffeeMedallion change={-1} />
           </ItemMenuButton>
         )}
         {canChoose(value + 1) && (
-          <ItemMenuButton x={valueOffset + valueX} y={valueY} move={selectDie(index, value + 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+          <ItemMenuButton x={valueOffset + valueX} y={valueY} move={selectDie(index, value + 1, rules.game)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
             <CoffeeMedallion change={1} />
           </ItemMenuButton>
         )}
