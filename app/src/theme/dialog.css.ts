@@ -24,7 +24,7 @@ export const resultContainerCss = css`
   ${shortScreen} {
     && {
       ${shortSheetCss};
-      font-size: 1.25em;
+      font-size: 1.12em;
     }
   }
 `
