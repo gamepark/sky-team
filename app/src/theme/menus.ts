@@ -1,5 +1,5 @@
 import { css } from '@emotion/react'
-import { keyRimCss } from './buttons'
+import { keyRimCss, shortTouchScreen } from './buttons'
 import { black, blueKey, condensed, deepShade, disabledKey, disabledText, glow, lit, night, screen, white } from './colors'
 import { plaqueCss } from './plaque'
 import { blueKeyCss, metalEdge, orangeKeyCss, screenCss, screwedMetalCss } from './textures'
@@ -106,6 +106,10 @@ export const menuEntryCss = css`
     color: ${glow};
     fill: ${glow};
     vertical-align: -0.15em;
+  }
+
+  ${shortTouchScreen} {
+    padding: 0.75em 0.6em;
   }
 `
 

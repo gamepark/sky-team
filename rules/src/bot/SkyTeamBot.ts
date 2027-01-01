@@ -39,10 +39,11 @@ export class SkyTeamBot extends RandomBot<Game, Move, PlayerRole> {
     super(SkyTeamRules, player)
   }
 
-  override run(game: Game): Move[] {
+  /** The choice of the abilities is left to a human crewmate: two bots decide by themselves */
+  override run(game: Game, isAloneWithBots = true): Move[] {
     const rules = new SkyTeamRules(new SkyTeamRules(game).getView(this.player) as Game)
     const legalMoves = rules.getLegalMoves(this.player) as Move[]
-    if (rules.game.rule?.id === RuleId.ChooseAbilities) return this.chooseAbilities(rules, legalMoves)
+    if (rules.game.rule?.id === RuleId.ChooseAbilities) return this.chooseAbilities(rules, legalMoves, isAloneWithBots)
     if (legalMoves.length < 2) return legalMoves
     switch (rules.game.rule?.id) {
       case RuleId.PlaceDice:
@@ -56,11 +57,11 @@ export class SkyTeamBot extends RandomBot<Game, Move, PlayerRole> {
     }
   }
 
-  /** Proposes abilities once, then lets the other player change them */
-  private chooseAbilities(rules: SkyTeamRules, legalMoves: Move[]): Move[] {
+  /** Agrees with the abilities once they are chosen. Between bots, proposes some once. */
+  private chooseAbilities(rules: SkyTeamRules, legalMoves: Move[], isAloneWithBots: boolean): Move[] {
     const confirm = legalMoves.filter((move) => isEndPlayerTurn(move))
     if (confirm.length) return confirm
-    if (this.hasProposedAbilities) return []
+    if (!isAloneWithBots || this.hasProposedAbilities) return []
     this.hasProposedAbilities = true
     const flight = new FlightHelper(rules.game)
     return favoriteAbilities

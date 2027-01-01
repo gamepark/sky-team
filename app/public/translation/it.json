@@ -1,6 +1,8 @@
 {
   "abilities.agree": "Sono d'accordo",
+  "abilities.chosen": "{count, plural, one {Scelta} other {Scelte}}: {names}",
   "abilities.count": "{count} su {total} scelte, insieme al tuo compagno",
+  "abilities.more": "Altre abilità",
   "abilities.open": "Scegli le abilità",
   "abilities.title": "Abilità del volo",
   "ability.1": "Anticipare",
@@ -336,6 +338,7 @@
   "landing.8": "Freni da ghiaccio: passo {count} di {total}",
   "log.ability": "<player/> sceglie <ability/>",
   "log.ability.removed": "<player/> rimuove <ability/>",
+  "log.ability.replaced": "<player/> sostituisce <replaced/> con <ability/>",
   "log.adapt": "<player/> gira un dado: <ability/>",
   "log.advance": "L'aereo avanza, l'aeroporto è a {count, plural, one {# spazio} other {# spazi}}",
   "log.advance.airport": "L'aereo arriva all'aeroporto",

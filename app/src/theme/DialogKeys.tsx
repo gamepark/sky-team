@@ -43,6 +43,13 @@ const keyCss = css`
   color: ${white};
   cursor: pointer;
 
+  /* A finger needs 44px */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, (var(--key) - 44px) / 2);
+  }
+
   > svg {
     font-size: calc(var(--key) * 0.5);
   }

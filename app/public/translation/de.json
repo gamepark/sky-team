@@ -1,6 +1,8 @@
 {
   "abilities.agree": "Einverstanden",
+  "abilities.chosen": "Gewählt: {names}",
   "abilities.count": "{count} von {total} gewählt, ihr entscheidet gemeinsam",
+  "abilities.more": "Weitere Fähigkeiten",
   "abilities.open": "Fähigkeiten wählen",
   "abilities.title": "Fähigkeiten des Flugs",
   "ability.1": "Vorausahnen",
@@ -336,6 +338,7 @@
   "landing.8": "Eisbremsen: Stufe {count} von {total}",
   "log.ability": "<player/> wählt <ability/>",
   "log.ability.removed": "<player/> legt <ability/> zurück",
+  "log.ability.replaced": "<player/> ersetzt <replaced/> durch <ability/>",
   "log.adapt": "<player/> dreht einen Würfel um: <ability/>",
   "log.advance": "Das Flugzeug rückt vor, noch {count, plural, one {# Feld} other {# Felder}} bis zum Flughafen",
   "log.advance.airport": "Das Flugzeug erreicht den Flughafen",

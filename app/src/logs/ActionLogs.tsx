@@ -98,10 +98,18 @@ const PlayerRow: FC<{ player: PlayerRole; children?: ReactNode }> = ({ player, c
 
 export const AbilityLog: FC<MaterialLogProps<CustomMove>> = ({ move, context }) => {
   const player = context.action.playerId as PlayerRole
+  const isChoice = isCustomMoveType(CustomMoveType.ChooseAbility)(move)
+  const replaced = isChoice ? flightBefore(context.game).replacedAbility : undefined
   const components = { player: <LogPlayer player={player} />, ability: <AbilityName ability={move.data} /> }
   return (
     <PlayerRow player={player}>
-      {isCustomMoveType(CustomMoveType.ChooseAbility)(move) ? (
+      {replaced !== undefined ? (
+        <Trans
+          i18nKey="log.ability.replaced"
+          defaults="<player/> replaces <replaced/> with <ability/>"
+          components={{ ...components, replaced: <AbilityName ability={replaced} /> }}
+        />
+      ) : isChoice ? (
         <Trans i18nKey="log.ability" defaults="<player/> chooses <ability/>" components={components} />
       ) : (
         <Trans i18nKey="log.ability.removed" defaults="<player/> puts back <ability/>" components={components} />

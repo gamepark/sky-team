@@ -14,16 +14,18 @@ export class ChooseAbilitiesRule extends SimultaneousRule<PlayerRole, MaterialTy
 
   getActivePlayerLegalMoves(player: PlayerRole): MaterialMove[] {
     const { chosenAbilities } = this.flight
-    const moves: MaterialMove[] = chosenAbilities.map((ability) => this.customMove(CustomMoveType.RemoveAbility, ability))
-    if (chosenAbilities.length === this.flight.scenario.abilities) return [...moves, this.endPlayerTurn(player)]
     const others = getEnumValues(Ability).filter((ability) => !chosenAbilities.includes(ability))
-    return [...moves, ...others.map((ability) => this.customMove(CustomMoveType.ChooseAbility, ability))]
+    return [
+      ...chosenAbilities.map((ability) => this.customMove(CustomMoveType.RemoveAbility, ability)),
+      ...others.map((ability) => this.customMove(CustomMoveType.ChooseAbility, ability)),
+      ...(chosenAbilities.length === this.flight.scenario.abilities ? [this.endPlayerTurn(player)] : [])
+    ]
   }
 
   onCustomMove(move: CustomMove): MaterialMove[] {
-    const { chosenAbilities } = this.flight
+    const { chosenAbilities, replacedAbility } = this.flight
     if (isCustomMoveType<CustomMoveType, Ability>(CustomMoveType.ChooseAbility)(move)) {
-      this.memorize(Memory.ChosenAbilities, [...chosenAbilities, move.data])
+      this.memorize(Memory.ChosenAbilities, [...chosenAbilities.filter((ability) => ability !== replacedAbility), move.data])
     } else if (isCustomMoveType<CustomMoveType, Ability>(CustomMoveType.RemoveAbility)(move)) {
       this.memorize(
         Memory.ChosenAbilities,

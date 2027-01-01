@@ -2,6 +2,22 @@ import { css } from '@emotion/react'
 import { condensed, disabledKey, disabledText, lit, red, redActive, redHover, shadow, white, rim } from './colors'
 import { orangeKeyCss } from './textures'
 
+/** A phone held horizontally: the interface is small */
+export const shortTouchScreen = '@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse)'
+
+/** There, the finger can miss a button a little. Only for a button without any other just above or below. */
+export const touchAreaCss = css`
+  ${shortTouchScreen} {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -0.75em -0.2em;
+    }
+  }
+`
+
 /** The black rim of every key of the cockpit */
 export const keyRimCss = css`
   border: 0;
@@ -40,6 +56,7 @@ export const actionButtonCss = css`
 
 /** The buttons at the bottom of a window, side by side: the keys of the menu, as wide as their text */
 export const dialogButtonCss = css`
+  ${touchAreaCss};
   width: auto;
   margin: 0;
   padding: 0.4em 0.9em;

@@ -1,5 +1,6 @@
 import { css } from '@emotion/react'
 import { faCheck } from '@fortawesome/free-solid-svg-icons/faCheck'
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons/faChevronDown'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { MaterialComponent, PlayMoveButton, RulesDialog, useLegalMove, useLegalMoves } from '@gamepark/react-game'
 import { CustomMove, getEnumValues, isCustomMoveType, isEndPlayerTurn } from '@gamepark/rules-api'
@@ -7,47 +8,67 @@ import { Ability } from '@gamepark/sky-team/material/Ability'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { CustomMoveType } from '@gamepark/sky-team/rules/CustomMoveType'
 import { FC } from 'react'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { abilityTexts } from '../material/abilityTexts'
 import { abilityCardSize } from '../locators/ModuleLayout'
 import { useFlight } from '../help/useFlight'
 import { blue, green, greenDeep, inkShade, white } from '../theme/colors'
+import { keyRimCss, touchAreaCss } from '../theme/buttons'
 import { plaqueCss } from '../theme/plaque'
+import { blueKeyCss } from '../theme/textures'
+import { useMoreBelow } from './useMoreBelow'
 
 type Props = { open: boolean; close: () => void }
 
-/** The six cards side by side: a click on a card chooses it, or puts it back */
+/** The six cards side by side: a click on a card chooses it, or puts it back. Once the choice is complete, it takes the place of the first one. */
 export const ChooseAbilitiesDialog: FC<Props> = ({ open, close }) => {
+  const { t } = useTranslation()
   const flight = useFlight()
   const total = flight.scenario.abilities
   const chosen = flight.chosenAbilities
   const count = chosen.length
+  const names = chosen.map((ability) => t(`ability.${ability}`, abilityTexts[ability].name)).join(', ')
   const moves = useLegalMoves<CustomMove>(
     (move) => isCustomMoveType(CustomMoveType.ChooseAbility)(move) || isCustomMoveType(CustomMoveType.RemoveAbility)(move)
   )
   const ready = useLegalMove(isEndPlayerTurn)
+  const { ref, hasMore, showMore } = useMoreBelow()
   return (
     <RulesDialog open={open} close={close} css={dialogCss}>
       <h2 css={titleCss}>
         <Trans i18nKey="abilities.title" defaults="Abilities of the flight" />
       </h2>
-      <div css={gridCss}>
-        {getEnumValues(Ability).map((ability) => {
-          const isChosen = chosen.includes(ability)
-          return (
-            <PlayMoveButton key={ability} move={moves.find((move) => move.data === ability)} css={[cardCss, isChosen && chosenCss]} aria-pressed={isChosen}>
-              <MaterialComponent type={MaterialType.AbilityCard} itemId={ability} />
-              {isChosen && (
-                <span css={badgeCss}>
-                  <FontAwesomeIcon icon={faCheck} />
-                </span>
-              )}
-            </PlayMoveButton>
-          )
-        })}
+      <div css={listCss}>
+        <div ref={ref} css={[gridCss, hasMore && fadeCss]}>
+          {getEnumValues(Ability).map((ability) => {
+            const isChosen = chosen.includes(ability)
+            return (
+              <PlayMoveButton key={ability} move={moves.find((move) => move.data === ability)} css={[cardCss, isChosen && chosenCss]} aria-pressed={isChosen}>
+                <MaterialComponent type={MaterialType.AbilityCard} itemId={ability} />
+                {isChosen && (
+                  <span css={badgeCss}>
+                    <FontAwesomeIcon icon={faCheck} />
+                  </span>
+                )}
+              </PlayMoveButton>
+            )
+          })}
+        </div>
+        {hasMore && (
+          <button css={moreCss} onClick={showMore}>
+            <Trans i18nKey="abilities.more" defaults="Other abilities" />
+            <FontAwesomeIcon icon={faChevronDown} />
+          </button>
+        )}
       </div>
       <div css={footerCss}>
         <span>
           <Trans i18nKey="abilities.count" defaults="{count} of {total} chosen, together with your teammate" count={count} values={{ count, total }} />
+          {count > 0 && (
+            <strong css={namesCss}>
+              <Trans i18nKey="abilities.chosen" defaults="Chosen: {names}" count={count} values={{ count, names }} />
+            </strong>
+          )}
         </span>
         <PlayMoveButton move={ready} css={confirmCss}>
           <Trans i18nKey="abilities.agree" defaults="I agree" />
@@ -56,6 +77,11 @@ export const ChooseAbilitiesDialog: FC<Props> = ({ open, close }) => {
     </RulesDialog>
   )
 }
+
+/** On a phone, the cards are large enough to be read, and only they scroll: one per line, or two when it is held horizontally */
+const verticalPhone = '@media (max-aspect-ratio: 1/1) and (max-width: 600px)'
+const horizontalPhone = '@media (orientation: landscape) and (max-height: 500px)'
+const phone = `${verticalPhone}, ${horizontalPhone.replace('@media ', '')}`
 
 /** Three cards wide, two cards high, or the opposite on a vertical screen: 1em is 1 cm of the printed cards */
 const dialogCss = css`
@@ -75,6 +101,14 @@ const dialogCss = css`
     font-size: min(4.5vw, 3.5vh);
   }
 
+  ${phone} {
+    && {
+      display: flex;
+      flex-direction: column;
+      padding: 0.8em 0 calc(1em + env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+  }
 `
 
 const titleCss = css`
@@ -83,15 +117,82 @@ const titleCss = css`
   max-width: calc(100% - 5em);
   margin: 0 0 0.7em;
   font-size: 1.2em;
+
+  ${phone} {
+    flex: none;
+    margin-bottom: 0.5em;
+  }
+`
+
+const listCss = css`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  ${phone} {
+    flex: 1 1 auto;
+  }
+`
+
+/** The last visible cards fade out: the list goes on */
+const fadeCss = css`
+  mask-image: linear-gradient(${white} calc(100% - 2em), transparent);
+`
+
+const moreCss = css`
+  ${blueKeyCss};
+  ${keyRimCss};
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 0.9em;
+  border-radius: 2em;
+  color: ${white};
+  font-size: 0.9em;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+
+  /* A finger needs 44px */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.5em 0;
+  }
 `
 
 const gridCss = css`
   display: grid;
+  justify-content: center;
   grid-template-columns: repeat(3, ${abilityCardSize.width}em);
   gap: 0.7em;
 
   @media (max-aspect-ratio: 1/1) {
     grid-template-columns: repeat(2, ${abilityCardSize.width}em);
+  }
+
+  ${phone} {
+    flex: 1 1 auto;
+    gap: 0.4em;
+    min-height: 0;
+    padding: 0.4em 0.6em;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  ${verticalPhone} {
+    grid-template-columns: ${abilityCardSize.width}em;
+    font-size: 10vw;
+  }
+
+  ${horizontalPhone} {
+    grid-template-columns: repeat(2, ${abilityCardSize.width}em);
+    font-size: min(4.6vw, 7.8vh, 36px);
   }
 `
 
@@ -154,6 +255,13 @@ const badgeCss = css`
   > svg {
     font-size: 0.75em;
   }
+
+  ${phone} {
+    top: -0.3em;
+    right: -0.3em;
+    width: 1em;
+    height: 1em;
+  }
 `
 
 const footerCss = css`
@@ -167,9 +275,39 @@ const footerCss = css`
     font-size: 0.85em;
     font-weight: 700;
   }
+
+  ${phone} {
+    flex: none;
+    padding: 0 1.4em;
+  }
+
+  ${verticalPhone} {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5em;
+    text-align: center;
+  }
+`
+
+/** The chosen card may be out of sight on a phone */
+const namesCss = css`
+  display: none;
+
+  ${phone} {
+    display: block;
+    font-size: 1.15em;
+  }
 `
 
 const confirmCss = css`
+  ${touchAreaCss};
+  flex: none;
   margin: 0;
   font-size: 0.85em;
+  white-space: nowrap;
+
+  ${verticalPhone} {
+    padding-block: 0.6em;
+    font-size: 1em;
+  }
 `

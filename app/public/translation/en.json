@@ -1,6 +1,8 @@
 {
   "abilities.agree": "I agree",
+  "abilities.chosen": "Chosen: {names}",
   "abilities.count": "{count} of {total} chosen, together with your teammate",
+  "abilities.more": "Other abilities",
   "abilities.open": "Choose the abilities",
   "abilities.title": "Abilities of the flight",
   "ability.1": "Anticipation",
@@ -336,6 +338,7 @@
   "landing.8": "Ice brakes deployed: {count} of {total}",
   "log.ability": "<player/> chooses <ability/>",
   "log.ability.removed": "<player/> puts back <ability/>",
+  "log.ability.replaced": "<player/> replaces <replaced/> with <ability/>",
   "log.adapt": "<player/> turns a die: <ability/>",
   "log.advance": "{count, plural, one {Advances, airport # space away} other {Advances, airport # spaces away}}",
   "log.advance.airport": "The plane arrives at the airport",

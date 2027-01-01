@@ -24,6 +24,11 @@ addStylesheetUrl(fontsUrl)
 /** Kept during the game: a bot only proposes its abilities once */
 const bots = { [PlayerRole.Pilot]: new SkyTeamBot(PlayerRole.Pilot), [PlayerRole.Copilot]: new SkyTeamBot(PlayerRole.Copilot) }
 
+/** In a local game watched as a spectator, the bots play both seats */
+const isAloneWithBots = new URLSearchParams(window.location.search).get('player') === 'spectator'
+
+const runBot = async (game: MaterialGame<PlayerRole>, player: PlayerRole) => bots[player].run(game, isAloneWithBots)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <GameProvider
@@ -39,7 +44,7 @@ createRoot(document.getElementById('root')!).render(
       scoring={new SkyTeamScoring()}
       logs={new SkyTeamLogs()}
       rulesHelp={rulesHelp}
-      ai={(game: MaterialGame<PlayerRole>, player: PlayerRole) => Promise.resolve(bots[player].run(game))}
+      ai={runBot}
       theme={theme}
     >
       <App />

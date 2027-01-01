@@ -49,12 +49,35 @@ export const theme: Partial<GameTheme> = {
         margin: 0;
         padding: 0.2em 0;
       }
+
+      /* A long text is still cut on the sides, but the touch area of the buttons goes beyond the bar */
+      @media (pointer: coarse) {
+        &,
+        > h1 {
+          overflow-x: clip;
+          overflow-y: visible;
+        }
+      }
     `,
     buttons: css`
       position: relative;
       top: -0.06em;
       margin: 0 0.25em;
       font-size: 0.85em;
+
+      @media (pointer: coarse) {
+        &::before {
+          content: '';
+          position: absolute;
+          inset: -1.05em -0.3em;
+        }
+      }
+
+      /* There is room for higher buttons on a vertical screen */
+      @media (max-aspect-ratio: 1/1) {
+        margin-top: 0.35em;
+        padding: 0.3em 0.8em;
+      }
     `
   },
   dialog: {

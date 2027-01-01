@@ -6,6 +6,7 @@ import { FC, ReactNode, useState } from 'react'
 import { Trans } from 'react-i18next'
 import { ScenarioHelp } from '../help/ScenarioHelps'
 import { useFlight } from '../help/useFlight'
+import { touchAreaCss } from '../theme/buttons'
 
 /** Before the first dice, the story of the flight and its extra rules. What the player has to choose waits until they close it. */
 export const FlightIntro: FC<{ children: ReactNode }> = ({ children }) => {
@@ -43,6 +44,7 @@ const contentCss = css`
 `
 
 const buttonCss = css`
+  ${touchAreaCss};
   flex: none;
   align-self: center;
   margin: 0.7em 0 0.1em;

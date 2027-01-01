@@ -290,6 +290,11 @@ export class FlightHelper extends MaterialRulesPart<PlayerRole, MaterialType, Lo
     return this.remind<Ability[] | undefined>(Memory.ChosenAbilities) ?? []
   }
 
+  /** The choice is complete: one more ability takes the place of the one chosen first */
+  get replacedAbility(): Ability | undefined {
+    return this.chosenAbilities.length < this.scenario.abilities ? undefined : this.chosenAbilities[0]
+  }
+
   hasAbility(ability: Ability) {
     return this.material(MaterialType.AbilityCard).location(LocationType.AbilitySlot).id(ability).length > 0
   }

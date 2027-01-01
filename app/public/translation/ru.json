@@ -1,6 +1,8 @@
 {
   "abilities.agree": "Согласен",
+  "abilities.chosen": "Выбрано: {names}",
   "abilities.count": "Выбрано {count} из {total}, решайте вместе с напарником",
+  "abilities.more": "Другие способности",
   "abilities.open": "Выбрать способности",
   "abilities.title": "Способности для полёта",
   "ability.1": "Предвидение",
@@ -341,6 +343,7 @@
   "landing.8": "Ледовые тормоза: этап {count} из {total}",
   "log.ability": "<player/> выбирает <ability/>",
   "log.ability.removed": "<player/> убирает <ability/>",
+  "log.ability.replaced": "<player/> меняет <replaced/> на <ability/>",
   "log.adapt": "<player/> переворачивает кубик: <ability/>",
   "log.advance": "Самолёт продвигается, до аэропорта {count, plural, one {# ячейка} few {# ячейки} other {# ячеек}}",
   "log.advance.airport": "Самолёт прибывает к аэропорту",

@@ -34,7 +34,11 @@ describe('Choice of the abilities', () => {
     play(rules, add(Pilot)!)
     expect(confirm(Pilot)).toBeUndefined()
     play(rules, add(Copilot)!)
-    expect(add(Pilot)).toBeUndefined()
+    const [first, second] = flightOf(rules).chosenAbilities
+    play(rules, add(Pilot)!)
+    expect(flightOf(rules).chosenAbilities).toHaveLength(2)
+    expect(flightOf(rules).chosenAbilities).not.toContain(first)
+    expect(flightOf(rules).chosenAbilities).toContain(second)
     play(rules, confirm(Pilot)!)
     expect(rules.isTurnToPlay(Pilot)).toBe(false)
     play(rules, rules.getLegalMoves(Copilot).find(isCustomMoveType(CustomMoveType.RemoveAbility))!)
