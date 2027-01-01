@@ -1,6 +1,7 @@
 import { css } from '@emotion/react'
 import { XYCoordinates } from '@gamepark/rules-api'
 import { DiceSpace, DiceSpaces, PanelAction, switchSpaces } from '@gamepark/sky-team/material/DiceSpace'
+import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { Module } from '@gamepark/sky-team/material/Module'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
@@ -31,9 +32,12 @@ import {
   panelSize,
   rerollReserve,
   speedGaugeAngle,
-  speedGaugePosition
+  speedGaugePosition,
+  trackWindows,
+  trackWindowSize
 } from '../locators/TableLayout'
 import { PlacedDie } from './PlacedDie'
+import { TrackWindow } from './TrackWindow'
 import { nightShade, panelBack } from '../theme/colors'
 
 /** A part of the control panel, in centimeters from its top left corner */
@@ -73,6 +77,11 @@ export const Instrument: FC<{ flight: FlightHelper; area: PanelArea; scale: numb
   return (
     <div css={frameCss} style={{ fontSize: `${scale}em`, width: `${area.width}em`, height: `${area.height}em` }}>
       <div css={panelCss} style={{ left: `${-area.x}em`, top: `${-area.y}em` }}>
+        {([MaterialType.ApproachTrack, MaterialType.AltitudeTrack] as const).map((track) => (
+          <div key={track} css={trackWindowCss} style={{ left: `${trackWindows[track].x}em`, top: `${trackWindows[track].y}em` }}>
+            <TrackWindow track={track} flight={flight} />
+          </div>
+        ))}
         <Piece image={AxisDial} at={axisCenter} width={6.07} height={6.07} angle={flight.tilt * tiltAngle} />
         {[PlayerRole.Pilot, PlayerRole.Copilot].map((player) => (
           <Piece
@@ -135,6 +144,14 @@ const panelCss = css`
   width: ${panelSize.width}em;
   height: ${panelSize.height}em;
   background: url(${ControlPanel}) center / 100% 100% no-repeat ${panelBack};
+`
+
+/** The current space of each track shows through its window, as on the table */
+const trackWindowCss = css`
+  position: absolute;
+  width: ${trackWindowSize.width}em;
+  height: ${trackWindowSize.height}em;
+  translate: -50% -50%;
 `
 
 const pieceCss = css`

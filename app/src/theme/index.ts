@@ -50,6 +50,19 @@ export const theme: Partial<GameTheme> = {
         padding: 0.2em 0;
       }
 
+      /* On a vertical screen, three lines fit in the bar. A sentence without buttons is larger: it goes on two lines rather than touching the keys beside it. */
+      @media (max-aspect-ratio: 1/1) {
+        > h1 {
+          font-size: min(3.6vw, 2.05vh);
+        }
+
+        > h1:not(:has(button)) {
+          padding: 0 0.4em;
+          font-size: min(4.1vw, 2.05vh);
+          line-height: 1.1;
+        }
+      }
+
       /* A long text is still cut on the sides, but the touch area of the buttons goes beyond the bar */
       @media (pointer: coarse) {
         &,

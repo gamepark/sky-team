@@ -8,7 +8,7 @@ import { InternPicture, KerosenePicture } from '../help/ModulePictures'
 import { greenDeep, red } from '../theme/colors'
 
 /** The parts of the control panel, in centimeters */
-const axis: PanelArea = { x: 3.05, y: 0.6, width: 11.4, height: 9.4 }
+const axis: PanelArea = { x: 2.9, y: 0, width: 11.7, height: 10 }
 const engines: PanelArea = { x: 4, y: 11, width: 9.5, height: 9.4 }
 const brakes: PanelArea = { x: 4.05, y: 11, width: 9.4, height: 9.2 }
 const iceBrakes: PanelArea = { x: 3, y: 14.4, width: 11.5, height: 6.6 }

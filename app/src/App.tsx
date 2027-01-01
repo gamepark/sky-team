@@ -3,6 +3,11 @@ import { MaterialGame } from '@gamepark/rules-api'
 import { useCallback, useEffect, useState } from 'react'
 import { AbilitiesChoice } from './abilities/AbilitiesChoice'
 import { AbilitiesDialogContext } from './abilities/AbilitiesDialogContext'
+import { DefeatPlate } from './end/DefeatPlate'
+import { SkipEnd } from './end/SkipEnd'
+import { leavingCss } from './end/leaving.css'
+import { endDuration, useFlightEnd } from './end/useFlightEnd'
+import { VictoryView } from './end/VictoryView'
 import { getExtensionBoxes } from './extensionBoxes'
 import { GameDisplay } from './GameDisplay'
 import { Headers } from './headers/Headers'
@@ -25,19 +30,23 @@ export function App() {
     ]
     return () => timeouts.forEach(clearTimeout)
   }, [])
+  const end = useFlightEnd()
   const loading = !game || isJustDisplayed || isImagesLoading
   return (
     <AbilitiesDialogContext value={{ isOpen, setIsOpen }}>
-      {!!game && <GameDisplay />}
+      <VictoryView isShown={end.isVictory} />
+      {!!game && <GameDisplay end={end} />}
+      {end.isDefeat && <DefeatPlate />}
+      {(end.isVictory || end.isDefeat) && <SkipEnd onClick={end.skip} />}
       {!loading && (
         <FlightIntro>
           <AbilitiesChoice />
         </FlightIntro>
       )}
       <MaterialLoadingScreen extensionBoxes={getExtensionBoxes(game)} display={loading} onImagesLoad={onImagesLoad} />
-      <MaterialHeader rulesStepsHeaders={Headers} loading={loading} />
+      <MaterialHeader rulesStepsHeaders={Headers} loading={loading} css={leavingCss(end.isVictory, '-110%')} />
       <MaterialGameSounds />
-      <Menu />
+      <Menu resultDialogDelay={end.isSkipped ? 0 : endDuration} />
       <FailuresDialog />
       <FullscreenDialog />
     </AbilitiesDialogContext>
