@@ -1,13 +1,12 @@
 import { css } from '@emotion/react'
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
-import { BoardDescription, ItemContext, ItemMenuButton, RoundTokenDescription, TokenDescription } from '@gamepark/react-game'
+import { BoardDescription, ItemContext, RoundTokenDescription, TokenDescription } from '@gamepark/react-game'
 import { isDeleteItemType, MaterialGame, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { AltitudeTrack } from '@gamepark/sky-team/material/AltitudeTrack'
 import { Scenario, Scenarios } from '@gamepark/sky-team/material/Scenario'
 import { LocationType } from '@gamepark/sky-team/material/LocationType'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
-import { Trans } from 'react-i18next'
 import { HelpTopic, spaceHelp, topicHelp } from '../help/HelpTopic'
 import ControlPanel from '../images/panel/ControlPanel.png'
 import AxisDial from '../images/tokens/AxisDial.png'
@@ -20,10 +19,9 @@ import RerollToken from '../images/tokens/RerollToken.jpg'
 import Switch from '../images/tokens/Switch.jpg'
 import PenguinToken from '../images/tokens/PenguinToken.png'
 import { coffeeTokenSize, getTrackHeight, panelSize, trackSize } from '../locators/TableLayout'
-import { medallionCss } from '../medallions/medallion.css'
-import { RerollMedallion } from '../medallions/Medallions'
 import { altitudeTracks, approachTracks } from './trackImages'
 import { panelBack } from '../theme/colors'
+import { RerollButton } from './RerollButton'
 import { getScreenImages } from './screenImages'
 
 class ControlPanelDescription extends BoardDescription {
@@ -136,11 +134,7 @@ class RerollTokenDescription extends RoundTokenDescription {
     if (reroll?.itemIndex !== index || displayIndex > 0) return
     // The players are just above on a vertical screen: the button takes the place of the token, and its label the edge of the panel
     const isPortrait = screen?.orientation === 'portrait'
-    return (
-      <ItemMenuButton x={0} y={isPortrait ? 0 : -1.34} move={reroll} labelPosition="right" label={<Trans i18nKey="reroll" defaults="Reroll" />} css={[medallionCss, isPortrait ? portraitRerollButtonCss : rerollButtonCss]}>
-        <RerollMedallion />
-      </ItemMenuButton>
-    )
+    return <RerollButton move={reroll} y={isPortrait ? 0 : -1.34} buttonCss={isPortrait ? portraitRerollButtonCss : rerollButtonCss} />
   }
 }
 

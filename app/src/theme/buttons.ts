@@ -1,6 +1,6 @@
 import { css } from '@emotion/react'
-import { condensed, disabledKey, disabledText, lit, red, redActive, redHover, shadow, white, rim } from './colors'
-import { orangeKeyCss } from './textures'
+import { condensed, disabledKey, disabledText, lit, red, redActive, redHover, shadow, shine, white, rim } from './colors'
+import { blueKeyCss, orangeKeyCss } from './textures'
 
 /** A phone held horizontally: the interface is small */
 export const shortTouchScreen = '@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse)'
@@ -52,6 +52,19 @@ export const actionButtonCss = css`
     color: ${disabledText};
     opacity: 1;
   }
+`
+
+/** Beside the main action: a blue key */
+export const secondaryButtonCss = css`
+  ${blueKeyCss};
+`
+
+/** The header is blue too: the key has a light edge */
+export const headerSecondaryButtonCss = css`
+  ${secondaryButtonCss};
+  box-shadow:
+    0 0 0 0.12em ${shine(0.75)},
+    0 0.12em 0.2em 0.16em ${shadow(0.45)};
 `
 
 /** The buttons at the bottom of a window, side by side: the keys of the menu, as wide as their text */

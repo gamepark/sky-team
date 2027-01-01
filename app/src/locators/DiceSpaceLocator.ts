@@ -41,7 +41,9 @@ class DiceSpaceDescription extends DropAreaDescription {
     const { rules, player } = context
     const flight = new FlightHelper(rules.game)
     if (flight.visibleClosedSpaces.includes(location.id)) return closedCss
-    if (player !== undefined && rules.getLegalMoves(player).some((move) => this.canShortClick(move, location, context))) {
+    const isPlayable =
+      context.canDrop || (player !== undefined && rules.getLegalMoves(player).some((move) => this.canShortClick(move, location, context)))
+    if (isPlayable) {
       return flight.isAlarmed(location.id) ? [alarmedCss, playableCss, ownShineCss] : [playableCss, ownShineCss]
     }
     return flight.isAlarmed(location.id) ? alarmedCss : undefined

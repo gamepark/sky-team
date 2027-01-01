@@ -4,7 +4,8 @@ import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { getDieHome } from '@gamepark/sky-team/rules/RoundEndRule'
 import { MaterialGameAnimations } from '@gamepark/react-game'
-import { isMoveItem, isMoveItemTypeAtOnce, isRoll, isRollItemType, MoveKind } from '@gamepark/rules-api'
+import { isCreateItem, isMoveItem, isMoveItemTypeAtOnce, isRoll, isRollItemType, MoveKind } from '@gamepark/rules-api'
+import { getCreationAnimation, givenPieces } from './creationOrigin'
 import { getDiceTogether, hasMovedWithPrevious } from './diceTogether'
 
 class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType, LocationType> {
@@ -29,6 +30,9 @@ class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType,
     if (isMoveItemTypeAtOnce(MaterialType.Die)(move) && context.type === MaterialType.Die) {
       return this.getDiceReturnAnimation(context, animation, action, boundaries)
     }
+    const standard = () => super.getItemAnimation(context, animation, action, boundaries)
+    // The framework knows which of the items is created: it does not animate the other ones
+    if (isCreateItem(move)) return standard() && (getCreationAnimation(context, animation, action) ?? standard())
     const dieMove = context.type === MaterialType.Die ? getDiceTogether(move, action).find(({ itemIndex }) => itemIndex === context.index) : undefined
     if (!isRollItemType(MaterialType.Die)(move)) {
       return super.getItemAnimation(context, dieMove ? { ...animation, move: dieMove } : animation, action, boundaries)
@@ -102,6 +106,12 @@ gameAnimations
 gameAnimations
   .when()
   .move((move) => move.kind === MoveKind.ItemMove && move.itemType === MaterialType.Die)
+  .duration(0.5)
+
+// From the die that gives it to its place
+gameAnimations
+  .when()
+  .move((move) => isCreateItem(move) && givenPieces.includes(move.itemType))
   .duration(0.5)
 
 gameAnimations

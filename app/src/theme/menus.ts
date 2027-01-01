@@ -1,6 +1,7 @@
 import { css } from '@emotion/react'
 import { keyRimCss, shortTouchScreen } from './buttons'
 import { black, blueKey, condensed, deepShade, disabledKey, disabledText, glow, lit, night, screen, white } from './colors'
+import { dialogFieldsCss } from './dialog.css'
 import { plaqueCss } from './plaque'
 import { blueKeyCss, metalEdge, orangeKeyCss, screenCss, screwedMetalCss } from './textures'
 
@@ -143,8 +144,7 @@ export const chatBarCss = css`
   background: ${screen};
 
   > input {
-    background: ${white};
-    color: ${night};
+    ${dialogFieldsCss};
     font-family: ${condensed};
   }
 
