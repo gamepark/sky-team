@@ -3,7 +3,7 @@ import { PlayMoveButton } from '@gamepark/react-game'
 import { FC, ReactNode } from 'react'
 import { getTrackHeight, trackSize } from '../locators/TableLayout'
 import { usePortraitLayout } from '../portrait/usePortraitLayout'
-import { numerals } from '../theme/colors'
+import { black, lit, numerals, screen, shine, white } from '../theme/colors'
 import { fullScreenClass } from '../theme/dialog.css'
 import { blackFrameCss } from '../theme/textures'
 import { FlightAltitude, FlightApproach } from './FlightTracks'
@@ -115,11 +115,11 @@ const factsCss = css`
   margin: 0.7em 0.2em 0;
   padding: 0.35em 0.3em 0.45em;
   border-radius: 0.5em;
-  background: #080b1c;
+  background: ${screen};
   box-shadow:
-    inset 0 0 0.6em #000000,
-    0 1px 0 rgba(255, 255, 255, 0.5);
-  color: #ffffff;
+    inset 0 0 0.6em ${black},
+    0 1px 0 ${shine(0.5)};
+  color: ${white};
 
   > div {
     flex: 1;
@@ -128,7 +128,7 @@ const factsCss = css`
 
   strong {
     display: block;
-    color: #ffd400;
+    color: ${lit};
     font-family: ${numerals};
     font-size: 1.5em;
     font-weight: 400;

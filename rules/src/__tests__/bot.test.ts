@@ -1,5 +1,6 @@
 import { getEnumValues, MaterialMove } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
+import * as rulesPackage from '..'
 import { SkyTeamBot } from '../bot/SkyTeamBot'
 import { GameResult } from '../GameResult'
 import { LocationType } from '../material/LocationType'
@@ -56,5 +57,19 @@ describe('Bot', { timeout: 60_000 }, () => {
     for (const die of other.material(MaterialType.Die).location(LocationType.PlayerDice).player(Copilot).getItems()) die.location.rotation = 6
     const [move] = new SkyTeamBot(Pilot).run(clone(rules.game))
     expect(new SkyTeamBot(Pilot).run(clone(other.game))).toEqual([move])
+  })
+})
+
+describe('Bot for the platform', () => {
+  it('is exported by the package, under the name the platform looks for', () => {
+    expect(rulesPackage.SkyTeamBot).toBe(SkyTeamBot)
+  })
+
+  it('never changes the real game', () => {
+    const rules = newGame()
+    startRound(rules, [1, 3, 4, 6], [2, 2, 5, 5])
+    const before = clone(rules.game)
+    new SkyTeamBot(Pilot).run(rules.game)
+    expect(rules.game).toEqual(before)
   })
 })

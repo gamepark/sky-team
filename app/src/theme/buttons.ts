@@ -1,14 +1,14 @@
 import { css } from '@emotion/react'
-import { condensed, red } from './colors'
-import { orangeKeyCss, rim } from './textures'
+import { condensed, disabledKey, disabledText, lit, red, redActive, redHover, shadow, white, rim } from './colors'
+import { orangeKeyCss } from './textures'
 
 /** The black rim of every key of the cockpit */
 export const keyRimCss = css`
   border: 0;
   box-shadow:
     0 0 0 0.16em ${rim},
-    0 0.12em 0.2em 0.16em rgba(0, 0, 0, 0.45),
-    inset 0 0 0.6em rgba(0, 0, 0, 0.35);
+    0 0.12em 0.2em 0.16em ${shadow(0.45)},
+    inset 0 0 0.6em ${shadow(0.35)};
 `
 
 /** Every action of the interface: an orange key of the control panel */
@@ -16,36 +16,50 @@ export const actionButtonCss = css`
   ${orangeKeyCss};
   ${keyRimCss};
   border-radius: 0.35em;
-  color: #ffffff;
+  color: ${white};
   font-family: ${condensed};
   font-weight: 700;
 
   &:focus-visible {
-    outline: 0.12em solid #ffd400;
+    outline: 0.12em solid ${lit};
     outline-offset: 0.18em;
   }
 
   &:active {
     box-shadow:
       0 0 0 0.16em ${rim},
-      inset 0 0.1em 0.5em rgba(0, 0, 0, 0.7);
+      inset 0 0.1em 0.5em ${shadow(0.7)};
   }
 
   &:disabled {
-    background: #4a5058;
-    color: #c3cad2;
+    background: ${disabledKey};
+    color: ${disabledText};
     opacity: 1;
   }
 `
 
+/** The buttons at the bottom of a window, side by side: the keys of the menu, as wide as their text */
+export const dialogButtonCss = css`
+  width: auto;
+  margin: 0;
+  padding: 0.4em 0.9em;
+  text-align: center;
+`
+
 export const dangerButtonCss = css`
   background: ${red};
+  color: ${white};
 
   &:hover {
-    background: #b3141b;
+    background: ${redHover};
   }
 
   &:active {
-    background: #951319;
+    background: ${redActive};
+  }
+
+  > svg {
+    color: ${white};
+    fill: ${white};
   }
 `

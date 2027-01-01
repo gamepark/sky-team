@@ -429,9 +429,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gamepark/react-game@npm:~7.11.3":
-  version: 7.11.3
-  resolution: "@gamepark/react-game@npm:7.11.3"
+"@gamepark/react-game@npm:~7.11.5":
+  version: 7.11.5
+  resolution: "@gamepark/react-game@npm:7.11.5"
   dependencies:
     "@datadog/browser-logs": "npm:^7.22.0"
     "@dnd-kit/modifiers": "npm:^9.0.0"
@@ -465,7 +465,7 @@ __metadata:
     react-i18next: 18.x
     react-redux: 9.x
     typescript: ">=5.7.2"
-  checksum: 10c0/8a37b22d4a678baf415a882e5f44e7da0e6c3222374940e4aa1f463923a7a0e69c04f07a7baf0c9575f4c02a76f6aa1dd236caebf2407fcd5657c268ded1a2c4
+  checksum: 10c0/3a19b41552f62ff4228553533991c4f21d7331fb4b476b2cbd8c87ab361f214c358ed7185095087a26e422a032c3bdb39fd8378747a29ce20fb38f82cdf7a109
   languageName: node
   linkType: hard
 
@@ -488,7 +488,7 @@ __metadata:
     "@fortawesome/free-regular-svg-icons": "npm:^7.3.1"
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
-    "@gamepark/react-game": "npm:~7.11.3"
+    "@gamepark/react-game": "npm:~7.11.5"
     "@gamepark/rules-api": "npm:~7.11.0"
     "@types/node": "npm:^26.6.12"
     "@types/react": "npm:^19.3.4"

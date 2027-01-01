@@ -3,7 +3,7 @@ import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons/faTrian
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { FC, ReactNode } from 'react'
 import LightOn from '../images/theme/LightOn.webp'
-import { glow, greenDeep, orange, red } from '../theme/colors'
+import { glow, greenDeep, ledLight, ledOff, lit, litText, night, orange, red, shine, white } from '../theme/colors'
 import { blackFrameCss, screenCss } from '../theme/textures'
 import { HelpText } from './HelpText'
 import { sheetCss, titleCss } from './sheet.css'
@@ -139,7 +139,7 @@ const goalCss = css`
 
 const mandatoryCss = css`
   margin-left: 0.4em;
-  color: #ffd400;
+  color: ${lit};
   font-size: 0.8em;
 `
 
@@ -172,9 +172,9 @@ const nowCss = css`
   order: -1;
   margin: 0 0 0.8em;
   padding: 0.4em 0.7em 0.5em;
-  border: 0.12em solid #ffd400;
+  border: 0.12em solid ${lit};
   border-radius: 0.35em;
-  color: #ffe98a;
+  color: ${litText};
 
   h3 {
     margin: 0;
@@ -208,23 +208,23 @@ const boxCss = css`
   }
 
   &&& button:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: ${shine(0.25)};
   }
 `
 
 const defeatCss = css`
   background: ${red};
-  color: #ffffff;
+  color: ${white};
 `
 
 const victoryCss = css`
   background: ${greenDeep};
-  color: #ffffff;
+  color: ${white};
 `
 
 const attentionCss = css`
   background: ${orange};
-  color: #1a1d4e;
+  color: ${night};
 `
 
 const checkCss = css`
@@ -250,5 +250,5 @@ const lightCss = css`
 `
 
 const offCss = css`
-  background: radial-gradient(circle at 74% 50%, #ff6b62 0, ${red} 0.42em, #1c1d1f 0.5em);
+  background: radial-gradient(circle at 74% 50%, ${ledLight} 0, ${red} 0.42em, ${ledOff} 0.5em);
 `

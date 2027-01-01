@@ -3,7 +3,7 @@ import { LiveLogContainer, useRules } from '@gamepark/react-game'
 import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
 import { FC } from 'react'
 import { usePortraitLayout } from '../portrait/usePortraitLayout'
-import { condensed, indigo } from '../theme/colors'
+import { condensed, glow, indigo, white } from '../theme/colors'
 
 /** The last actions, for a few seconds. A click on a line sends it away: around it, the clicks go to the table. */
 export const LiveLog: FC = () => {
@@ -25,12 +25,12 @@ const placeCss = css`
   justify-content: flex-end;
   pointer-events: none;
   transform: translateZ(7em);
-  color: #ffffff;
+  color: ${white};
   font-family: ${condensed};
   font-weight: 600;
 
   --log-background: ${indigo};
-  --log-line: 0.06em solid #7fdcff;
+  --log-line: 0.06em solid ${glow};
   --log-radius: 0.5em;
   --log-padding: 0.1em 0.7em 0.1em 0.3em;
   --log-bar-margin: 0;

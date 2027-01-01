@@ -10,6 +10,7 @@ import { getSelectedDie, isMoveWithChosenValue } from '../dice/diceSelection'
 import { HelpTopic, topicHelp } from '../help/HelpTopic'
 import { playableCss } from './playable.css'
 import { abilitySlotArea, abilitySlotPosition } from './ModuleLayout'
+import { deepShade, shine } from '../theme/colors'
 
 const flightOf = (context: MaterialContext) => new FlightHelper(context.rules.game)
 
@@ -28,8 +29,8 @@ class AbilitySlotLocator extends Locator {
   locationDescription = new AbilitySlotDescription({
     borderRadius: 0.5,
     extraCss: css`
-      border: 0.1em solid rgba(255, 255, 255, 0.45);
-      background: rgba(10, 14, 40, 0.45);
+      border: 0.1em solid ${shine(0.45)};
+      background: ${deepShade(0.45)};
     `
   })
 

@@ -23,6 +23,7 @@ import {
   windAngle,
   windBoard
 } from './ModuleLayout'
+import { deepShade, shine } from '../theme/colors'
 
 const flightOf = (context: MaterialContext) => new FlightHelper(context.rules.game)
 
@@ -112,8 +113,8 @@ class TrafficDieLocator extends Locator {
     height: 2.1,
     borderRadius: 0.4,
     extraCss: css`
-      border: 0.1em solid rgba(255, 255, 255, 0.45);
-      background: rgba(10, 14, 40, 0.45);
+      border: 0.1em solid ${shine(0.45)};
+      background: ${deepShade(0.45)};
       pointer-events: none;
     `
   })

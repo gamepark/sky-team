@@ -5,6 +5,7 @@ import { FC } from 'react'
 import { trackSpaceY, trackWindowSize } from '../locators/TableLayout'
 import { TrackType, useTrackPosition } from '../locators/useTrackPosition'
 import { FlightAltitude, FlightApproach } from './FlightTracks'
+import { deepShade, panelBack } from '../theme/colors'
 
 /** The current space of a track, in the window of the control panel where the printed track slides */
 export const TrackWindow: FC<{ track: TrackType; flight: FlightHelper }> = ({ track, flight }) => {
@@ -27,7 +28,7 @@ const windowCss = css`
   width: ${trackWindowSize.width}em;
   height: ${trackWindowSize.height}em;
   border-radius: 0 0 0.25em 0.25em;
-  background: #10142f;
+  background: ${panelBack};
 
   /* The track is under the control panel */
   &::after {
@@ -35,7 +36,7 @@ const windowCss = css`
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: inset 0 0 0.35em 0.05em rgba(5, 8, 25, 0.85);
+    box-shadow: inset 0 0 0.35em 0.05em ${deepShade(0.85)};
   }
 `
 

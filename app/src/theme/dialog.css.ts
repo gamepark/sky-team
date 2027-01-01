@@ -1,5 +1,5 @@
 import { css } from '@emotion/react'
-import { condensed, night } from './colors'
+import { condensed, deepShade, night } from './colors'
 import { metalEdge, screwedMetalCss } from './textures'
 
 /** On a sheet that needs the whole screen of a phone: see dialogContainerCss */
@@ -20,7 +20,7 @@ export const dialogContainerCss = css`
     border-radius: 1.6em;
     box-shadow:
       ${metalEdge},
-      0 1.2em 3em rgba(5, 7, 25, 0.75);
+      0 1.2em 3em ${deepShade(0.75)};
     color: ${night};
     font-family: ${condensed};
   }
@@ -36,18 +36,21 @@ export const dialogContainerCss = css`
   }
 `
 
-/** The windows of the framework lay their content on the metal, between the screws */
+/** The windows of the framework lay their content on the metal, between the screws. Their text is 3 times larger than in the helps: so the same screws and keys. */
 export const messageDialogCss = css`
+  --screw: 0.75em;
+  --screw-gap: 0.3em;
+  --key: 1.75em;
+
   && {
-    display: block;
-    padding: 2.2em 4em 3.4em;
+    padding: 1.2em 1.7em 1.4em;
     font-weight: 600;
   }
 
   /* Narrow: the content passes between the screws of the top and the ones of the bottom */
   @media (max-aspect-ratio: 1/1) {
     && {
-      padding: 2.9em 1.4em 3.1em;
+      padding: 1.3em 1.3em 1.5em;
     }
   }
 `

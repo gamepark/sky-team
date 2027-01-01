@@ -14,6 +14,7 @@ import { DiePicture } from './DiePicture'
 import { dieSize } from './diePicture.css'
 import { dieRenders } from './dieRenders'
 import { getSelectedDie, isMoveWithChosenValue, isPlacing, selectDie, unselectDie } from './diceSelection'
+import { litSoft } from '../theme/colors'
 
 class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, LocationType, PlayerRole> {
   // Without a height, the die has no surface to be dropped on a space
@@ -124,7 +125,7 @@ const asideCss = css`
 
 const selectedCss = css`
   [data-outline] {
-    box-shadow: 0 0 0 0.09em #ffe27a;
+    box-shadow: 0 0 0 0.09em ${litSoft};
   }
 `
 

@@ -34,6 +34,7 @@ import {
   speedGaugePosition
 } from '../locators/TableLayout'
 import { PlacedDie } from './PlacedDie'
+import { nightShade, panelBack } from '../theme/colors'
 
 /** A part of the control panel, in centimeters from its top left corner */
 export type PanelArea = { x: number; y: number; width: number; height: number }
@@ -126,14 +127,14 @@ const frameCss = css`
   flex: none;
   overflow: hidden;
   border-radius: 0.4em;
-  box-shadow: 0 0.1em 0.4em rgba(26, 29, 78, 0.5);
+  box-shadow: 0 0.1em 0.4em ${nightShade(0.5)};
 `
 
 const panelCss = css`
   position: absolute;
   width: ${panelSize.width}em;
   height: ${panelSize.height}em;
-  background: url(${ControlPanel}) center / 100% 100% no-repeat #10142f;
+  background: url(${ControlPanel}) center / 100% 100% no-repeat ${panelBack};
 `
 
 const pieceCss = css`

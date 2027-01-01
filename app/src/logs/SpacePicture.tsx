@@ -14,6 +14,7 @@ import { alarmDieOffset, alarmTokenSize, internBoard, internDieSpots, keroseneBo
 import { diceSpaces, iceBrakesBoard, panelSize } from '../locators/TableLayout'
 import { alarmImages } from '../material/ModulePieces'
 import { actionNames } from './logHelpers'
+import { panelBack } from '../theme/colors'
 
 type PrintedSpace = { image: string; size: { width: number; height: number }; at: XYCoordinates }
 
@@ -69,7 +70,7 @@ const spaceCss = css`
     padding: 0;
     border: 0;
     border-radius: 0.35em;
-    background-color: #10142f;
+    background-color: ${panelBack};
     background-repeat: no-repeat;
     font-size: 1em;
     cursor: pointer;

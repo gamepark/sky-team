@@ -34,7 +34,11 @@ export const RoundLog: FC<MaterialLogProps> = ({ context }) => {
   return (
     <div css={columnsCss}>
       <span>
-        <Trans i18nKey="log.round" defaults="Round {round}" values={{ round: flight.round }} />
+        {flight.isLastRound ? (
+          <Trans i18nKey="log.round.last" defaults="Last round" />
+        ) : (
+          <Trans i18nKey="log.round" defaults="Round {round}" values={{ round: flight.round }} />
+        )}
       </span>
       <span>
         <Trans i18nKey="log.altitude" defaults="{altitude} feet" values={{ altitude: altitudeOf(flight, flight.altitude).toLocaleString() }} />

@@ -6,7 +6,7 @@ import { SkyTeamRules } from '@gamepark/sky-team/SkyTeamRules'
 import { useFlight } from '../help/useFlight'
 import { clockPosition, getTable } from '../locators/ModuleLayout'
 import { usePortraitLayout } from '../portrait/usePortraitLayout'
-import { glow, night, numerals, red } from '../theme/colors'
+import { alarmGlow, alarmText, glow, indigo, night, numerals, red, shadow, steel } from '../theme/colors'
 
 /** In real time, each round lasts 60 seconds once the dice are rolled: the rules run a chronometer, the platform counts the time */
 export const Clock = () => {
@@ -35,10 +35,10 @@ const clockCss = css`
   justify-content: center;
   width: 4.4em;
   height: 4.4em;
-  border: 0.22em solid #9fb2bd;
+  border: 0.22em solid ${steel};
   border-radius: 50%;
-  background: radial-gradient(circle, #2b3594, ${night});
-  box-shadow: 0 0.1em 0.5em rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle, ${indigo}, ${night});
+  box-shadow: 0 0.1em 0.5em ${shadow(0.6)};
   color: ${glow};
   transform: translate(-50%, -50%);
 
@@ -50,13 +50,13 @@ const clockCss = css`
 
 const pulse = keyframes`
   50% {
-    box-shadow: 0 0 0.9em 0.3em rgba(255, 43, 43, 0.9);
+    box-shadow: 0 0 0.9em 0.3em ${alarmGlow(0.9)};
   }
 `
 
 const urgentCss = css`
   border-color: ${red};
-  color: #ff8a8a;
+  color: ${alarmText};
   animation: ${pulse} 1s ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {

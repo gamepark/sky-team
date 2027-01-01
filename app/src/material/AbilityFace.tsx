@@ -2,7 +2,7 @@ import { css } from '@emotion/react'
 import { Ability } from '@gamepark/sky-team/material/Ability'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { condensed, glow } from '../theme/colors'
+import { abilityInk, condensed, glow, glowHalo } from '../theme/colors'
 import { abilityTexts } from './abilityTexts'
 
 /** The name on the lit plate and the text on the sheet of paper, around the drawings of the card */
@@ -38,7 +38,7 @@ const nameCss = css`
   font-size: 0.8em;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-shadow: 0 0 0.35em rgba(127, 220, 255, 0.75);
+  text-shadow: 0 0 0.35em ${glowHalo(0.75)};
   white-space: nowrap;
 `
 
@@ -47,7 +47,7 @@ const textCss = css`
   top: 3.9em;
   left: 2.1em;
   width: 17.8em;
-  color: #2f3f92;
+  color: ${abilityInk};
   font-family: ${condensed};
   font-size: 0.4em;
   font-weight: 600;

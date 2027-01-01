@@ -28,6 +28,7 @@ import {
 } from '../locators/ModuleLayout'
 import { alarmImages } from '../material/ModulePieces'
 import { ClosedToken, Piece, PlacedInternToken } from './Instrument'
+import { nightShade } from '../theme/colors'
 
 const BoardPicture: FC<{ board: Board; image: string; angle?: number; scale: number; children?: ReactNode }> = ({
   board,
@@ -92,5 +93,5 @@ export const AlarmsPicture: FC<{ flight: FlightHelper }> = ({ flight }) => (
 const boardCss = css`
   position: relative;
   flex: none;
-  filter: drop-shadow(0 0.1em 0.2em rgba(26, 29, 78, 0.5));
+  filter: drop-shadow(0 0.1em 0.2em ${nightShade(0.5)});
 `

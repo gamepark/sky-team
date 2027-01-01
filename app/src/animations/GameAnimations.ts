@@ -4,7 +4,7 @@ import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { getDieHome } from '@gamepark/sky-team/rules/RoundEndRule'
 import { MaterialGameAnimations } from '@gamepark/react-game'
-import { isMoveItem, isMoveItemTypeAtOnce, isRoll, isRollItemType } from '@gamepark/rules-api'
+import { isMoveItem, isMoveItemTypeAtOnce, isRoll, isRollItemType, MoveKind } from '@gamepark/rules-api'
 import { getDiceTogether, hasMovedWithPrevious } from './diceTogether'
 
 class SkyTeamAnimations extends MaterialGameAnimations<PlayerRole, MaterialType, LocationType> {
@@ -78,10 +78,8 @@ gameAnimations
   .move((move) => isRoll(move))
   .duration(0.6)
 
-// These pieces slide on the control panel. The tracks stay in place, only the frame of their current space moves: lifted, they would pass over it.
+// These pieces slide on the control panel. Lifted, they would pass over it.
 const slidingPieces = [
-  MaterialType.ApproachTrack,
-  MaterialType.AltitudeTrack,
   MaterialType.AxisDial,
   MaterialType.AerodynamicsMarker,
   MaterialType.BrakeMarker,
@@ -89,4 +87,24 @@ const slidingPieces = [
   MaterialType.KeroseneMarker,
   MaterialType.WindPlane
 ]
-gameAnimations.configure((move) => isMoveItem(move) && slidingPieces.includes(move.itemType)).flat()
+gameAnimations
+  .configure((move) => isMoveItem(move) && slidingPieces.includes(move.itemType))
+  .flat()
+  .duration(350)
+
+// The flight goes on: the moments of the round to look at
+gameAnimations
+  .configure((move) => isMoveItem(move) && [MaterialType.ApproachTrack, MaterialType.AltitudeTrack].includes(move.itemType))
+  .flat()
+  .duration(700)
+
+// Everything a die changes moves one after the other, and the minute of a flight in real time runs meanwhile: each move is quick
+gameAnimations
+  .when()
+  .move((move) => move.kind === MoveKind.ItemMove && move.itemType === MaterialType.Die)
+  .duration(0.5)
+
+gameAnimations
+  .when()
+  .move((move) => move.kind === MoveKind.ItemMove)
+  .duration(0.3)

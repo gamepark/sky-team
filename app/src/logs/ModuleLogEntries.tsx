@@ -7,12 +7,14 @@ import { emptyTank, trafficDie, windModifiers } from '@gamepark/sky-team/materia
 import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { Module } from '@gamepark/sky-team/material/Module'
 import { RuleId } from '@gamepark/sky-team/rules/RuleId'
+import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FC, ReactNode } from 'react'
 import { Trans } from 'react-i18next'
 import { abilityTexts } from '../material/abilityTexts'
 import { alarmImages } from '../material/ModulePieces'
 import { LogDie } from './LogDie'
 import { actionNames, flightBefore } from './logHelpers'
+import { LogPlayer } from './LogPlayer'
 import { LogRow } from './LogRow'
 
 const TrafficRow: FC<{ value: number; children?: ReactNode }> = ({ value, children }) => (
@@ -27,7 +29,7 @@ export const TrafficLog: FC<MaterialLogProps<RollItem>> = ({ move, context }) =>
   if (context.game.rule?.id !== RuleId.RoundStart) {
     return (
       <TrafficRow value={value}>
-        <Trans i18nKey="log.traffic-die" defaults="The copilot rolls the traffic die" />
+        <Trans i18nKey="log.traffic-die" defaults="<player/> rolls the traffic die" components={{ player: <LogPlayer player={PlayerRole.Copilot} /> }} />
       </TrafficRow>
     )
   }

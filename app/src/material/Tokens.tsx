@@ -23,6 +23,7 @@ import { coffeeTokenSize, getTrackHeight, panelSize, trackSize } from '../locato
 import { medallionCss } from '../medallions/medallion.css'
 import { RerollMedallion } from '../medallions/Medallions'
 import { altitudeTracks, approachTracks } from './trackImages'
+import { panelBack } from '../theme/colors'
 
 class ControlPanelDescription extends BoardDescription {
   width = panelSize.width
@@ -145,7 +146,7 @@ const penguinCss = css`
 
 const darkWindowsCss = css`
   > * > div {
-    background-color: #10142f;
+    background-color: ${panelBack};
   }
 `
 

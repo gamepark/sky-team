@@ -6,6 +6,7 @@ import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keyRimCss } from './buttons'
 import { blueKeyCss, orangeKeyCss } from './textures'
+import { lit, white } from './colors'
 
 type DialogKeyProps = { onClick: () => void }
 
@@ -39,7 +40,7 @@ const keyCss = css`
   height: var(--key);
   padding: 0;
   border-radius: calc(var(--key) * 0.2);
-  color: #ffffff;
+  color: ${white};
   cursor: pointer;
 
   > svg {
@@ -47,7 +48,7 @@ const keyCss = css`
   }
 
   &:focus-visible {
-    outline: 0.3em solid #ffd400;
+    outline: 0.3em solid ${lit};
     outline-offset: 0.4em;
   }
 `

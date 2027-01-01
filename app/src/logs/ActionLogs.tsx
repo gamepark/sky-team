@@ -17,6 +17,7 @@ import { internTokenImages } from '../material/ModulePieces'
 import { EffectLines } from './EffectLines'
 import { actionNames, flightBefore } from './logHelpers'
 import { LogDie } from './LogDie'
+import { LogPlayer } from './LogPlayer'
 import { LogRow } from './LogRow'
 import { lineCss, roundTokenCss } from './logs.css'
 import { SpacePicture } from './SpacePicture'
@@ -38,23 +39,16 @@ export const DieLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {
 
 /** What the player does, as a sentence. What it changes comes below. */
 const PlacedSentence: FC<{ player: PlayerRole; action: PanelAction; value: number; isToken?: boolean }> = ({ player, action, value, isToken }) => {
-  const components = { space: <Trans i18nKey={`action.${action}`} defaults={actionNames[action]} /> }
-  const defaults = isToken ? tokenSentences[player] : dieSentences[player]
+  const components = { player: <LogPlayer player={player} />, space: <Trans i18nKey={`action.${action}`} defaults={actionNames[action]} /> }
   return (
     <div>
-      <Trans i18nKey={`log.${isToken ? 'token' : 'die'}.${player}`} defaults={defaults} values={{ value }} components={components} />
+      {isToken ? (
+        <Trans i18nKey="log.token" defaults="<player/> places the intern token {value} <space/>" values={{ value }} components={components} />
+      ) : (
+        <Trans i18nKey="log.die" defaults="<player/> places a {value} <space/>" values={{ value }} components={components} />
+      )}
     </div>
   )
-}
-
-const dieSentences: Record<PlayerRole, string> = {
-  [PlayerRole.Pilot]: 'The pilot places a {value} <space/>',
-  [PlayerRole.Copilot]: 'The copilot places a {value} <space/>'
-}
-
-const tokenSentences: Record<PlayerRole, string> = {
-  [PlayerRole.Pilot]: 'The pilot places the intern token {value} <space/>',
-  [PlayerRole.Copilot]: 'The copilot places the intern token {value} <space/>'
 }
 
 /** What a die or an intern token does: the speed with the second one on the engines, then each change */
@@ -104,13 +98,13 @@ const PlayerRow: FC<{ player: PlayerRole; children?: ReactNode }> = ({ player, c
 
 export const AbilityLog: FC<MaterialLogProps<CustomMove>> = ({ move, context }) => {
   const player = context.action.playerId as PlayerRole
-  const components = { ability: <AbilityName ability={move.data} /> }
+  const components = { player: <LogPlayer player={player} />, ability: <AbilityName ability={move.data} /> }
   return (
     <PlayerRow player={player}>
       {isCustomMoveType(CustomMoveType.ChooseAbility)(move) ? (
-        <Trans i18nKey="log.ability" defaults="{player, select, 1 {The pilot} other {The copilot}} chooses <ability/>" values={{ player }} components={components} />
+        <Trans i18nKey="log.ability" defaults="<player/> chooses <ability/>" components={components} />
       ) : (
-        <Trans i18nKey="log.ability.removed" defaults="{player, select, 1 {The pilot} other {The copilot}} puts back <ability/>" values={{ player }} components={components} />
+        <Trans i18nKey="log.ability.removed" defaults="<player/> puts back <ability/>" components={components} />
       )}
     </PlayerRow>
   )
@@ -130,9 +124,8 @@ export const AnticipationLog: FC<MaterialLogProps> = ({ context }) => (
   <DieAbilityRow context={context}>
     <Trans
       i18nKey="log.anticipate"
-      defaults="{player, select, 1 {The pilot} other {The copilot}} rerolls a die: <ability/>"
-      values={{ player: context.action.playerId }}
-      components={{ ability: <AbilityName ability={Ability.Anticipation} /> }}
+      defaults="<player/> rerolls a die: <ability/>"
+      components={{ player: <LogPlayer player={context.action.playerId} />, ability: <AbilityName ability={Ability.Anticipation} /> }}
     />
   </DieAbilityRow>
 )
@@ -141,9 +134,8 @@ export const AdaptationLog: FC<MaterialLogProps> = ({ context }) => (
   <DieAbilityRow context={context}>
     <Trans
       i18nKey="log.adapt"
-      defaults="{player, select, 1 {The pilot} other {The copilot}} turns a die: <ability/>"
-      values={{ player: context.action.playerId }}
-      components={{ ability: <AbilityName ability={Ability.Adaptation} /> }}
+      defaults="<player/> turns a die: <ability/>"
+      components={{ player: <LogPlayer player={context.action.playerId} />, ability: <AbilityName ability={Ability.Adaptation} /> }}
     />
   </DieAbilityRow>
 )
@@ -152,16 +144,15 @@ export const SwapLog: FC<MaterialLogProps> = ({ context }) => (
   <DieAbilityRow context={context}>
     <Trans
       i18nKey="log.swap"
-      defaults="{player, select, 1 {The pilot} other {The copilot}} exchanges a die: <ability/>"
-      values={{ player: context.action.playerId }}
-      components={{ ability: <AbilityName ability={Ability.WorkingTogether} /> }}
+      defaults="<player/> exchanges a die: <ability/>"
+      components={{ player: <LogPlayer player={context.action.playerId} />, ability: <AbilityName ability={Ability.WorkingTogether} /> }}
     />
   </DieAbilityRow>
 )
 
 export const RerollLog: FC<MaterialLogProps> = ({ context }) => (
   <LogRow piece={<img src={RerollToken} alt="" css={roundTokenCss} />}>
-    <Trans i18nKey="log.reroll" defaults="{player, select, 1 {The pilot} other {The copilot}} spends a reroll token" values={{ player: context.action.playerId }} />
+    <Trans i18nKey="log.reroll" defaults="<player/> spends a reroll token" components={{ player: <LogPlayer player={context.action.playerId} /> }} />
   </LogRow>
 )
 
@@ -175,12 +166,13 @@ export const RerolledDiceLog: FC<MaterialLogProps<EndPlayerTurn>> = ({ move, con
       {dice ? (
         <Trans
           i18nKey="log.rerolled"
-          defaults="{player, select, 1 {The pilot} other {The copilot}} rerolls {count, plural, one {# die} other {# dice}}"
+          defaults="<player/> rerolls {count, plural, one {# die} other {# dice}}"
           count={dice}
-          values={{ player, count: dice }}
+          values={{ count: dice }}
+          components={{ player: <LogPlayer player={player} /> }}
         />
       ) : (
-        <Trans i18nKey="log.rerolled.none" defaults="{player, select, 1 {The pilot} other {The copilot}} keeps all their dice" values={{ player }} />
+        <Trans i18nKey="log.rerolled.none" defaults="<player/> keeps all their dice" components={{ player: <LogPlayer player={player} /> }} />
       )}
     </LogRow>
   )

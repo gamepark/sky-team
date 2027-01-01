@@ -10,6 +10,7 @@ import { spaceHelp } from '../help/HelpTopic'
 import Closed from '../images/modules/InternTokenBack.png'
 import { playableCss } from './playable.css'
 import { diceSpacePosition, internTokenLift, internTokenSize, isAlarmShown, isAlarmSpace, onInternSpot } from './ModuleLayout'
+import { alarm, alarmGlow, deepShade, redShade } from '../theme/colors'
 
 /** Click a die, then a space: only the spaces that take its value are highlighted */
 class DiceSpaceDescription extends DropAreaDescription {
@@ -55,7 +56,7 @@ const touchCss = css`
 
 /** The scenario puts the space out of order: the back of an intern token stands on it, as in the rulebook */
 const closedCss = css`
-  background: rgba(10, 14, 40, 0.75);
+  background: ${deepShade(0.75)};
 
   &::before {
     content: '';
@@ -69,9 +70,9 @@ const closedCss = css`
 `
 
 const alarmedCss = css`
-  border: 0.14em solid #ff2b2b;
-  background: rgba(210, 35, 42, 0.45);
-  box-shadow: 0 0 0.5em 0.12em rgba(255, 43, 43, 0.85);
+  border: 0.14em solid ${alarm};
+  background: ${redShade(0.45)};
+  box-shadow: 0 0 0.5em 0.12em ${alarmGlow(0.85)};
 `
 
 class DiceSpaceLocator extends Locator {

@@ -7,7 +7,7 @@ import { Trans } from 'react-i18next'
 import Copilot from '../images/panels/Copilot.jpg'
 import Pilot from '../images/panels/Pilot.jpg'
 import { playerPanel } from '../locators/TableLayout'
-import { condensed } from '../theme/colors'
+import { condensed, copilotBadge, copilotBorder, pilotBadge, pilotBorder, white } from '../theme/colors'
 
 /** The panels show the screens of the players: the blue sky of the pilot, the orange runway of the copilot */
 const screens: Record<PlayerRole, string> = { [PlayerRole.Pilot]: Pilot, [PlayerRole.Copilot]: Copilot }
@@ -48,11 +48,11 @@ const panelCss = css`
 `
 
 const pilotCss = css`
-  border-color: #2f6fc4;
+  border-color: ${pilotBorder};
 `
 
 const copilotCss = css`
-  border-color: #f18a21;
+  border-color: ${copilotBorder};
 `
 
 const turn = keyframes`
@@ -85,7 +85,7 @@ const roleCss = css`
   left: 4.1em;
   padding: 0.05em 0.5em 0.1em;
   border-radius: 0.25em;
-  color: #ffffff;
+  color: ${white};
   font-family: ${condensed};
   font-size: 2.1em;
   font-weight: 700;
@@ -93,9 +93,9 @@ const roleCss = css`
 `
 
 const pilotRoleCss = css`
-  background: #2b4fa3;
+  background: ${pilotBadge};
 `
 
 const copilotRoleCss = css`
-  background: #c65300;
+  background: ${copilotBadge};
 `

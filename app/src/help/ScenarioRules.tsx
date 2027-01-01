@@ -6,7 +6,7 @@ import { Difficulty } from '@gamepark/sky-team/material/Scenario'
 import { Module } from '@gamepark/sky-team/material/Module'
 import { FC, ReactNode } from 'react'
 import { Trans } from 'react-i18next'
-import { green, orange, red } from '../theme/colors'
+import { difficultyBlack, green, orange, red } from '../theme/colors'
 import { HelpTopic, moduleTopics } from './HelpTopic'
 import { Now } from './HelpSheet'
 import { HelpText, TopicLink } from './HelpText'
@@ -40,7 +40,7 @@ const difficultyColors: Record<Difficulty, string> = {
   [Difficulty.Green]: green,
   [Difficulty.Yellow]: orange,
   [Difficulty.Red]: red,
-  [Difficulty.Black]: '#111111'
+  [Difficulty.Black]: difficultyBlack
 }
 
 export const DifficultyLabel: FC<{ difficulty: Difficulty }> = ({ difficulty }) => (

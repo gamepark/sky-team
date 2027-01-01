@@ -17,6 +17,7 @@ import {
   speedGaugeAngle,
   speedGaugePosition
 } from './TableLayout'
+import { shadow } from '../theme/colors'
 
 /** One notch of the attitude indicator */
 export const tiltAngle = 26
@@ -45,7 +46,7 @@ class IceBrakesDescription extends LocationDescription {
   borderRadius = 0.35
   image = IceBrakes
   extraCss = css`
-    box-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0.08em 0.25em ${shadow(0.6)};
 
     /* What the board does not cover of the normal brakes: the end of their lines and of their arrow */
     &::before {
@@ -56,7 +57,7 @@ class IceBrakesDescription extends LocationDescription {
       width: 7.85em;
       height: 0.36em;
       background:
-        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.12) 45%, transparent),
+        linear-gradient(${shadow(0.4)}, ${shadow(0.12)} 45%, transparent),
         url(${IceBrakesUnder}) center / 100% 100%;
     }
   `

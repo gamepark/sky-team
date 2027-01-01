@@ -10,6 +10,7 @@ import { Attention, HelpSheet, Now, Rules } from './HelpSheet'
 import { HelpText, TopicLink } from './HelpText'
 import { abilityTopic } from './HelpTopic'
 import { useFlight } from './useFlight'
+import { nightShade } from '../theme/colors'
 
 export const AbilitiesHelp = () => {
   const flight = useFlight()
@@ -96,7 +97,7 @@ const cardCss = css`
   height: ${abilityCardSize.height}em;
   border-radius: 0.55em;
   background-size: 100% 100%;
-  box-shadow: 0 0.1em 0.4em rgba(26, 29, 78, 0.5);
+  box-shadow: 0 0.1em 0.4em ${nightShade(0.5)};
   font-size: 1.5em;
 `
 

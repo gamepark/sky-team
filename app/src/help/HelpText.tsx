@@ -2,7 +2,7 @@ import { css } from '@emotion/react'
 import { PlayMoveButton } from '@gamepark/react-game'
 import { FC, ReactNode } from 'react'
 import { Trans } from 'react-i18next'
-import { glow } from '../theme/colors'
+import { glow, glowHalo } from '../theme/colors'
 import { HelpTopic, linkedTopicHelp } from './HelpTopic'
 
 /** A word of a help that opens the page it refers to */
@@ -64,7 +64,7 @@ const linkCss = css`
 
   &&&:hover,
   &&&:focus-visible {
-    background: rgba(127, 220, 255, 0.25);
+    background: ${glowHalo(0.25)};
   }
 `
 

@@ -5,6 +5,7 @@ import PlaneToken from '../images/tokens/PlaneToken.png'
 import PenguinToken from '../images/tokens/PenguinToken.png'
 import RerollToken from '../images/tokens/RerollToken.jpg'
 import { getTrackHeight, trackSize, trackSpaceSize, trackSpaceY } from '../locators/TableLayout'
+import { lit, nightShade } from '../theme/colors'
 
 type TrackPictureProps = {
   image: string
@@ -56,7 +57,7 @@ const trackCss = css`
   width: ${trackSize.width}em;
   border-radius: 0.35em;
   background-size: 100% 100%;
-  box-shadow: 0 0.1em 0.4em rgba(26, 29, 78, 0.5);
+  box-shadow: 0 0.1em 0.4em ${nightShade(0.5)};
 `
 
 const tokenCss = css`
@@ -70,6 +71,6 @@ const currentCss = css`
   box-sizing: border-box;
   width: ${trackSpaceSize.width}em;
   height: ${trackSpaceSize.height}em;
-  border: 0.16em solid #ffd400;
+  border: 0.16em solid ${lit};
   border-radius: 0.3em;
 `

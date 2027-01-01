@@ -1,21 +1,21 @@
 import { css } from '@emotion/react'
 import { keyRimCss } from './buttons'
-import { condensed, glow, night } from './colors'
+import { black, blueKey, condensed, deepShade, disabledKey, disabledText, glow, lit, night, screen, white } from './colors'
 import { plaqueCss } from './plaque'
 import { blueKeyCss, metalEdge, orangeKeyCss, screenCss, screwedMetalCss } from './textures'
 
 /** The floating buttons: the blue keys of the control panel */
 export const mainButtonCss = css`
   ${blueKeyCss};
-  color: #ffffff;
+  color: ${white};
 
   &:focus {
-    background-color: #171c58;
+    background-color: ${blueKey};
   }
 
   svg {
-    color: #ffffff;
-    fill: #ffffff;
+    color: ${white};
+    fill: ${white};
   }
 `
 
@@ -30,7 +30,7 @@ export const panelCss = css`
   padding: 0.7em 1.2em 1.2em;
   box-shadow:
     ${metalEdge},
-    0 0 1.5em rgba(5, 7, 25, 0.8);
+    0 0 1.5em ${deepShade(0.8)};
   color: ${night};
   font-family: ${condensed};
 
@@ -67,7 +67,7 @@ export const journalPanelCss = css`
 
 export const logButtonCss = css`
   ${orangeKeyCss};
-  color: #ffffff;
+  color: ${white};
 `
 
 /** A line of the menu: a wide key, with its icon lit */
@@ -78,7 +78,7 @@ export const menuEntryCss = css`
   margin-bottom: 0.5em;
   padding: 0.42em 0.6em;
   border-radius: 0.35em;
-  color: #ffffff;
+  color: ${white};
   font-family: ${condensed};
   font-size: 1em;
   font-weight: 700;
@@ -89,14 +89,14 @@ export const menuEntryCss = css`
   }
 
   &:focus-visible {
-    outline: 0.12em solid #ffd400;
+    outline: 0.12em solid ${lit};
     outline-offset: 0.18em;
   }
 
   &:disabled {
     ${keyRimCss};
-    background: #4a5058;
-    color: #c3cad2;
+    background: ${disabledKey};
+    color: ${disabledText};
   }
 
   > svg {
@@ -111,15 +111,15 @@ export const menuEntryCss = css`
 
 export const tabCss = css`
   ${blueKeyCss};
-  border: 0.06em solid #000000;
-  color: #ffffff;
+  border: 0.06em solid ${black};
+  color: ${white};
   font-family: ${condensed};
   font-weight: 700;
 `
 
 export const tabSelectedCss = css`
   ${orangeKeyCss};
-  color: #ffffff;
+  color: ${white};
 `
 
 export const historyEntryCss = css`
@@ -128,7 +128,7 @@ export const historyEntryCss = css`
   margin: 0 0.4em 0 0.1em;
   border-radius: 0;
   background: none;
-  color: #ffffff;
+  color: ${white};
   font-family: ${condensed};
   font-size: 1.35em;
   font-weight: 500;
@@ -136,10 +136,10 @@ export const historyEntryCss = css`
 `
 
 export const chatBarCss = css`
-  background: #080b1c;
+  background: ${screen};
 
   > input {
-    background: #ffffff;
+    background: ${white};
     color: ${night};
     font-family: ${condensed};
   }

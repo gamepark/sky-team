@@ -10,7 +10,7 @@ import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import { abilityCardSize } from '../locators/ModuleLayout'
 import { useFlight } from '../help/useFlight'
-import { blue, green, greenDeep } from '../theme/colors'
+import { blue, green, greenDeep, inkShade, white } from '../theme/colors'
 import { plaqueCss } from '../theme/plaque'
 
 type Props = { open: boolean; close: () => void }
@@ -102,7 +102,7 @@ const cardCss = css`
   border: 0;
   border-radius: 0.55em;
   background: none;
-  box-shadow: 0 0 0 0.05em rgba(31, 68, 120, 0.25);
+  box-shadow: 0 0 0 0.05em ${inkShade(0.25)};
   color: inherit;
   font-size: 1em;
   font-weight: inherit;
@@ -149,7 +149,7 @@ const badgeCss = css`
   height: 1.3em;
   border-radius: 50%;
   background: ${greenDeep};
-  color: #ffffff;
+  color: ${white};
 
   > svg {
     font-size: 0.75em;

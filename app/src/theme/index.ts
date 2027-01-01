@@ -1,8 +1,8 @@
 import { css } from '@emotion/react'
 import { defaultPalette, GameTheme } from '@gamepark/react-game'
 import Runway from '../images/table/Runway.jpg'
-import { actionButtonCss, dangerButtonCss } from './buttons'
-import { blue, condensed, glow, green, greenDeep, indigo, ink, night, numerals, orange, paper, paperBlue, red } from './colors'
+import { actionButtonCss, dangerButtonCss, dialogButtonCss } from './buttons'
+import { blue, condensed, deepShade, disabledKey, glow, indigo, ink, litGlow, metal, night, numerals, orange, paper, paperActive, paperBlue, red, redActive, redHover, tableShade } from './colors'
 import { chatBarCss, historyEntryCss, journalPanelCss, logButtonCss, mainButtonCss, menuEntryCss, panelCss, tabCss, tabSelectedCss } from './menus'
 import { dialogContainerCss, helpContentCss, helpLayoutCss, messageDialogCss } from './dialog.css'
 import { DialogBackButton, DialogCloseButton } from './DialogKeys'
@@ -13,7 +13,7 @@ export const theme: Partial<GameTheme> = {
   root: {
     // The framework puts this name between quotes: a single typeface
     fontFamily: 'Archivo Narrow',
-    background: { image: Runway, overlay: 'rgba(20, 24, 66, 0.76)' }
+    background: { image: Runway, overlay: tableShade(0.76) }
   },
   palette: {
     ...defaultPalette,
@@ -21,20 +21,23 @@ export const theme: Partial<GameTheme> = {
     primaryHover: indigo,
     primaryActive: night,
     primaryLight: paperBlue,
-    primaryLighter: '#d5e3f5',
+    primaryLighter: paperActive,
     surface: paper,
     onSurface: ink,
     onSurfaceFocus: paperBlue,
-    onSurfaceActive: '#d5e3f5',
-    danger: red
+    onSurfaceActive: paperActive,
+    danger: red,
+    dangerHover: redHover,
+    dangerActive: redActive,
+    disabled: disabledKey
   },
-  dropArea: { backgroundColor: 'rgba(255, 212, 0, 0.45)' },
+  dropArea: { backgroundColor: litGlow(0.45) },
   buttons: actionButtonCss,
   header: {
     bar: css`
       background: linear-gradient(180deg, ${indigo}, ${night});
       border-bottom: 0.35em solid ${orange};
-      box-shadow: 0 0.3em 1em rgba(10, 12, 40, 0.6);
+      box-shadow: 0 0.3em 1em ${deepShade(0.6)};
       font-family: ${condensed};
     `,
     buttons: css`
@@ -43,7 +46,7 @@ export const theme: Partial<GameTheme> = {
     `
   },
   dialog: {
-    backgroundColor: '#a5b9ba',
+    backgroundColor: metal,
     color: night,
     container: dialogContainerCss,
     message: messageDialogCss,
@@ -52,13 +55,22 @@ export const theme: Partial<GameTheme> = {
     closeButton: DialogCloseButton,
     backButton: DialogBackButton,
     backdrop: css`
-      background: rgba(12, 14, 44, 0.6);
+      background: ${deepShade(0.6)};
     `,
     title: css`
       ${plaqueCss};
-      margin: 0 3em 0.7em 0;
+
+      /* As wide as its text, beside the cross */
+      && {
+        align-self: flex-start;
+        box-sizing: border-box;
+        max-width: calc(100% - 1.5em);
+        margin: 0 0 0.5em;
+      }
+
       font-size: 1.3em;
     `,
+    buttons: dialogButtonCss,
     dangerButtons: dangerButtonCss
   },
   menu: { panel: panelCss, button: menuEntryCss, mainButton: mainButtonCss, popButton: mainButtonCss },
@@ -100,13 +112,13 @@ export const theme: Partial<GameTheme> = {
   playerPanel: {
     activeRingColors: [glow, orange],
     dataBadge: css`
-      background: rgba(20, 24, 66, 0.82);
+      background: ${tableShade(0.82)};
       border-radius: 0.25em;
       font-family: ${condensed};
       font-weight: 700;
     `
   },
-  timeStats: { thinkBackground: greenDeep, waitBackground: green },
+  timeStats: { thinkBackground: paperActive, waitBackground: paperBlue },
   tutorial: {
     container: css`
       font-family: ${condensed};

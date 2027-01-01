@@ -4,6 +4,7 @@ import { LandingCondition, LandingHelper } from '@gamepark/sky-team/rules/helper
 import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import { Check } from '../help/HelpSheet'
+import { missingText } from '../theme/colors'
 
 const defaults: Record<LandingCondition, string> = {
   [LandingCondition.Airport]: 'The plane is at the airport',
@@ -59,6 +60,6 @@ const listCss = css`
 `
 
 const missingCss = css`
-  color: #ffb0aa;
+  color: ${missingText};
   font-weight: 700;
 `
