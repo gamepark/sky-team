@@ -8,12 +8,15 @@ import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { getSelectedDie, isMoveWithChosenValue } from '../dice/diceSelection'
 import { spaceHelp } from '../help/HelpTopic'
 import Closed from '../images/modules/InternTokenBack.png'
-import { playableCss } from './playable.css'
+import { ownShineCss, playableCss } from './playable.css'
+import { SpaceShine } from './SpaceShine'
 import { diceSpacePosition, internTokenLift, internTokenSize, isAlarmShown, isAlarmSpace, onInternSpot } from './ModuleLayout'
 import { alarm, alarmGlow, deepShade, redShade } from '../theme/colors'
 
 /** Click a die, then a space: only the spaces that take its value are highlighted */
 class DiceSpaceDescription extends DropAreaDescription {
+  content = SpaceShine
+
   canShortClick(move: MaterialMove, location: Location, context: MaterialContext) {
     if (!this.isMoveToLocation(move, location, context)) return false
     // The intern has a single token to place: there is nothing to select
@@ -31,7 +34,7 @@ class DiceSpaceDescription extends DropAreaDescription {
   }
 
   getExtraCss(location: Location, context: LocationContext) {
-    return [touchCss, this.getStateCss(location, context)]
+    return [isAlarmSpace(location.id) ? alarmTouchCss : touchCss, this.getStateCss(location, context)]
   }
 
   private getStateCss(location: Location, context: LocationContext) {
@@ -39,18 +42,27 @@ class DiceSpaceDescription extends DropAreaDescription {
     const flight = new FlightHelper(rules.game)
     if (flight.visibleClosedSpaces.includes(location.id)) return closedCss
     if (player !== undefined && rules.getLegalMoves(player).some((move) => this.canShortClick(move, location, context))) {
-      return flight.isAlarmed(location.id) ? [alarmedCss, playableCss] : playableCss
+      return flight.isAlarmed(location.id) ? [alarmedCss, playableCss, ownShineCss] : [playableCss, ownShineCss]
     }
     return flight.isAlarmed(location.id) ? alarmedCss : undefined
   }
 }
 
-/** Larger than the printed space, for a finger */
+/** Larger than the printed space, for a finger. */
 const touchCss = css`
-  &::after {
+  &::before {
     content: '';
     position: absolute;
-    inset: -0.2em;
+    inset: -0.4em;
+  }
+`
+
+/** The whole token of the alarm, whose picture is on the left of the space */
+const alarmTouchCss = css`
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.27em -0.27em -0.27em -2.13em;
   }
 `
 

@@ -4,6 +4,7 @@ import { Module } from '@gamepark/sky-team/material/Module'
 import { DiceSpace } from '@gamepark/sky-team/material/DiceSpace'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
+import { isShortScreen } from '../views/shortScreen'
 import { approachSpacePosition, diceSpaces, onPanel, seatX } from './TableLayout'
 
 /** What the modules add around the control panel. Each board stands at its center on the table. */
@@ -76,7 +77,7 @@ const leftX = (flight: FlightHelper) => (flight.hasKerosene ? -21.4 : seatX[Play
 /** The traffic die waits beside the current approach space */
 export const trafficDiePosition = (flight: FlightHelper): XYCoordinates =>
   flight.hasKerosene ? { x: -21.4, y: 5.2 } : { x: -16.3, y: approachSpacePosition(0, flight).y + 0.8 }
-export const clockPosition = (flight: FlightHelper): XYCoordinates => ({ x: leftX(flight), y: 9.6 })
+export const clockPosition = (flight: FlightHelper): XYCoordinates => ({ x: leftX(flight), y: isShortScreen() ? 8.9 : 9.6 })
 
 /** The ability cards are printed large, and shown smaller once they are chosen */
 export const abilityCardSize = { width: 8.79, height: 5.8 }
@@ -99,11 +100,17 @@ export const abilitySlotArea = (flight: FlightHelper): Board => {
 /** My dice go down when the board of the intern is under the control panel */
 export const myDiceY = (flight: FlightHelper) => (flight.hasModule(Module.Intern) ? 14.9 : 12)
 
+/** Without my dice under it, the table ends with the control panel, or with what is lower */
+const getShortTableBottom = (flight: FlightHelper) => {
+  if (flight.hasModule(Module.Intern)) return 13.2
+  return flight.hasKerosene || flight.hasModule(Module.RealTime) ? 11.3 : 10.1
+}
+
 /** One column per player around the control panel, and one more for the alarms */
 export const getTable = (flight: FlightHelper) => ({
   xMin: -24.7,
   xMax: flight.hasModule(Module.Alarms) ? 30 : 24.7,
   /** Above the control panel: the reroll button stands on its edge */
   yMin: -15.8,
-  yMax: myDiceY(flight) + 2
+  yMax: isShortScreen() ? getShortTableBottom(flight) : myDiceY(flight) + 2
 })

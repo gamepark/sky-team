@@ -5,6 +5,7 @@ import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { CubicDiceDescription, ItemContext, ItemMenuButton, MaterialContentProps } from '@gamepark/react-game'
 import { isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { getButtonsOffset, hasDiceUnderPanel } from '../locators/PlayerDiceLocator'
 import { dieTopic, topicHelp } from '../help/HelpTopic'
 import { medallionCss } from '../medallions/medallion.css'
 import { CoffeeMedallion } from '../medallions/Medallions'
@@ -38,13 +39,13 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
   getItemExtraCss(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
     // In bad visibility, the last dice are rolled later
     if (item.location.type === LocationType.AsideDice) return asideCss
-    return this.isSelected(item, context) ? selectedCss : undefined
+    return [hasDiceUnderPanel(item, context) && touchCss, this.isSelected(item, context) && selectedCss]
   }
 
   /** The selected die is larger, and out of the line of the others */
   getItemTransform(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
     const transform = super.getItemTransform(item, context)
-    return this.isSelected(item, context) ? [...transform, 'translateY(-0.4em)', 'scale(1.18)'] : transform
+    return this.isSelected(item, context) ? [...transform, 'translateY(-0.4em)', `scale(${selectedScale})`] : transform
   }
 
   private isSelected(item: MaterialItem<PlayerRole, LocationType, PlayerRole>, { index, rules }: ItemContext<PlayerRole, MaterialType, LocationType>) {
@@ -87,9 +88,10 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
   /** On the selected die, + and - change its value for one coffee each, and the abilities are above */
   getItemMenu(
     item: MaterialItem<PlayerRole, LocationType, PlayerRole>,
-    { rules, index, screen }: ItemContext<PlayerRole, MaterialType, LocationType>,
+    context: ItemContext<PlayerRole, MaterialType, LocationType>,
     legalMoves: MaterialMove<PlayerRole, MaterialType, LocationType>[]
   ) {
+    const { rules, index, screen } = context
     const selected = getSelectedDie(rules.game)
     if (selected?.index !== index || !isPlacing(item, rules.game.rule?.id)) return
     const canPlace = legalMoves.some(
@@ -99,18 +101,23 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     const canChoose = (value: number) => value >= 1 && value <= 6 && coffees > 0 && Math.abs(value - item.location.rotation!) <= coffees
     const { value } = selected
     const isPortrait = screen?.orientation === 'portrait'
+    const isUnderPanel = hasDiceUnderPanel(item, context)
+    const offset = isUnderPanel ? getButtonsOffset(item, selectedScale) : 0
     // Under the corners of the die on a vertical screen: beside it, the edge of the screen would cut them
-    const [valueX, valueY] = isPortrait ? [0.85, 0.85] : [1.2, 0]
+    // Under the die when the others are close to it
+    const [valueX, valueY] = isPortrait ? [0.85, 0.85] : isUnderPanel ? [0.68, 1.35] : [1.2, 0]
+    // Only the die at the very edge needs it
+    const valueOffset = Math.sign(offset) * Math.max(0, Math.abs(offset) - 2)
     return (
       <>
-        <AbilityButtons index={index} legalMoves={legalMoves} portraitSlot={isPortrait ? item.location.x : undefined} />
+        <AbilityButtons index={index} legalMoves={legalMoves} portraitSlot={isPortrait ? item.location.x : undefined} offset={isUnderPanel ? offset : undefined} />
         {canChoose(value - 1) && (
-          <ItemMenuButton x={-valueX} y={valueY} move={selectDie(index, value - 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+          <ItemMenuButton x={valueOffset - valueX} y={valueY} move={selectDie(index, value - 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
             <CoffeeMedallion change={-1} />
           </ItemMenuButton>
         )}
         {canChoose(value + 1) && (
-          <ItemMenuButton x={valueX} y={valueY} move={selectDie(index, value + 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+          <ItemMenuButton x={valueOffset + valueX} y={valueY} move={selectDie(index, value + 1)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
             <CoffeeMedallion change={1} />
           </ItemMenuButton>
         )}
@@ -118,6 +125,17 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     )
   }
 }
+
+const selectedScale = 1.18
+
+/** Up to the next die, and higher than the die */
+const touchCss = css`
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.35em -0.06em -0.55em;
+  }
+`
 
 const asideCss = css`
   opacity: 0.4;

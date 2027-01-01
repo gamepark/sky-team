@@ -14,18 +14,20 @@ type Props = {
   legalMoves: MaterialMove[]
   /** On a vertical screen, the place of the die among the dice of the player */
   portraitSlot?: number
+  /** When the dice are under the panel of the player, from the die to the place where no label leaves the screen */
+  offset?: number
 }
 
 type ButtonPlace = { x: number; y: number; labelPosition: 'left' | 'right' }
 
 /** In a single line, under the last spaces of the control panel: the flights have two abilities at most */
-const getPlaces = (count: number, portraitSlot?: number): ButtonPlace[] => {
+const getPlaces = (count: number, portraitSlot?: number, offset = 0): ButtonPlace[] => {
   if (portraitSlot === undefined) {
     const y = -1.2
     if (count === 1) return [{ x: 0, y, labelPosition: 'right' }]
     return [
-      { x: -0.55, y, labelPosition: 'left' },
-      { x: 0.55, y, labelPosition: 'right' }
+      { x: offset - 0.55, y, labelPosition: 'left' },
+      { x: offset + 0.55, y, labelPosition: 'right' }
     ]
   }
   // On the top corners of the die, opposite to the coffees. The labels never leave the screen.
@@ -40,7 +42,7 @@ const getPlaces = (count: number, portraitSlot?: number): ButtonPlace[] => {
 }
 
 /** What the abilities allow with the selected die */
-export const AbilityButtons: FC<Props> = ({ index, legalMoves, portraitSlot }) => {
+export const AbilityButtons: FC<Props> = ({ index, legalMoves, portraitSlot, offset }) => {
   const moveTo = (type: LocationType) =>
     legalMoves.find((move) => isMoveItemType(MaterialType.Die)(move) && move.itemIndex === index && move.location.type === type)
   const anticipate = legalMoves.find((move) => isCustomMoveType(CustomMoveType.Anticipate)(move) && move.data === index)
@@ -52,7 +54,7 @@ export const AbilityButtons: FC<Props> = ({ index, legalMoves, portraitSlot }) =
     adapt && { move: adapt, icon: <TurnDieMedallion value={adaptedValue && 7 - adaptedValue} />, label: <Trans i18nKey="ability.2.use" defaults="Turn it to {value}" values={{ value: adaptedValue }} /> },
     swap && { move: swap, icon: <SwapDiceMedallion />, label: <Trans i18nKey="ability.5.use" defaults="Exchange it" /> }
   ].filter((button) => !!button)
-  const places = getPlaces(buttons.length, portraitSlot)
+  const places = getPlaces(buttons.length, portraitSlot, offset)
   return buttons.map(({ move, icon, label }, place) => (
     <ItemMenuButton key={place} {...places[place]} move={move} label={label} css={[medallionCss, portraitSlot === undefined ? buttonCss : portraitButtonCss]}>
       {icon}
