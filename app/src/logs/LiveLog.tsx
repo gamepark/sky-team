@@ -39,14 +39,14 @@ const placeCss = css`
 const landscapeCss = css`
   bottom: 0.4em;
   left: 0.4em;
-  width: 11em;
+  width: 15em;
   height: 6em;
 `
 
 const portraitCss = css`
   bottom: 0.2em;
   left: 0.2em;
-  width: 9em;
+  width: 14em;
   height: 3em;
 `
 
