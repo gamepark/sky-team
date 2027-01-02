@@ -41,8 +41,12 @@ const trackSpace = (track: Track, { flight }: LandingHelper, isPortrait: boolean
   return { ...position, ...trackSpaceSize, on: 'panel' }
 }
 
-const getMissingDice = ({ flight }: LandingHelper) =>
-  [PanelAction.Axis, PanelAction.Engines].flatMap((action) => getActionSpaces(action)).filter((space) => !flight.isOccupied(space))
+/** The spaces of the player without enough dice left, or all the empty ones when the time is up */
+const getMissingDice = ({ flight }: LandingHelper) => {
+  const players = flight.game.players.filter((player) => flight.getMissingMandatorySpaces(player).length > 0)
+  const short = players.filter((player) => flight.getMissingMandatorySpaces(player).length > flight.getDiceToPlay(player))
+  return (short.length ? short : players).flatMap((player) => flight.getMissingMandatorySpaces(player))
+}
 
 /** What decided the end of the flight */
 const getAreas = (result: GameResult, landing: LandingHelper, isPortrait: boolean): Area[] => {

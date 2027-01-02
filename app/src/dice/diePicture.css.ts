@@ -17,3 +17,11 @@ export const dieFrameCss = css`
 export const playedDownCss = css`
   filter: brightness(0.5);
 `
+
+export const stillCss = css`
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+`

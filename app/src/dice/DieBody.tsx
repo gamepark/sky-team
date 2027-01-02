@@ -7,9 +7,8 @@ import { PlayerRole } from '@gamepark/sky-team/PlayerRole'
 import { FC, useState } from 'react'
 import { getDiceTogether } from '../animations/diceTogether'
 import { getDisplayedValue } from './diceSelection'
-import { DiePicture } from './DiePicture'
 import { DieShine } from './DieShine'
-import { dieFrameCss, playedDownCss } from './diePicture.css'
+import { dieFrameCss, playedDownCss, stillCss } from './diePicture.css'
 import { getRollMotion, getRollMotionCss } from './rollMotion'
 import { flipFrames, getFlipRender, getRollEndRender, getRollStartRender, getStillRender, rollEndFrames, rollStartFrames } from './dieRenders'
 
@@ -32,41 +31,54 @@ export const DieBody: FC<{ id: PlayerRole; index: number; isHighlighted?: boolea
   const roll = getRollMotion(item.location.type === LocationType.PlayerDice ? index : undefined)
   const rollStart = roll.start * (animation?.duration ?? 0)
   const rollDuration = (roll.end - roll.start) * (animation?.duration ?? 0)
+  const rollEndDuration = (rollDuration * 2) / 3
+  const flipStep = !isRolling && shownValue !== undefined && value !== undefined ? Math.sign(value - shownValue) : 0
+  const isStill = !isRolling && !flipStep
+  const canBeModified = item.location.type === LocationType.PlayerDice
+  const sequences: SequenceProps[] = isRolling
+    ? [
+        { image: getRollStartRender(id, value), motion: { frames: rollStartFrames, delay: rollStart, duration: rollDuration / 3, isFirst: true } },
+        { image: getRollEndRender(id, nextValue), motion: { frames: rollEndFrames, delay: rollStart + rollDuration / 3, duration: rollEndDuration, isBeforeStill: true } }
+      ]
+    : getNextRenders(id, value, canBeModified).map((image) => ({ image }))
+  if (flipStep) {
+    const image = getFlipRender(id, Math.min(shownValue!, shownValue! + flipStep))
+    const motion = { frames: flipFrames, duration: 0.24, isReversed: flipStep < 0, isLast: true, onEnd: () => finishFlip(shownValue! + flipStep) }
+    sequences.splice(0, sequences.length, ...sequences.filter((sequence) => sequence.image !== image), { image, motion })
+  }
+  const restValue = isRolling ? nextValue : value
   return (
     <>
       <div data-outline css={outlineCss} />
-      {isRolling ? (
-        <div css={[dieFrameCss, isPlayedDown && playedDownCss, getRollMotionCss(roll, animation!.duration)]}>
-          <Sequence key="start" image={getRollStartRender(id, value)} frames={rollStartFrames} delay={rollStart} duration={rollDuration / 3} isFirst />
-          <Sequence
-            key="end"
-            image={getRollEndRender(id, nextValue)}
-            frames={rollEndFrames}
-            delay={rollStart + rollDuration / 3}
-            duration={(rollDuration * 2) / 3}
-            isLast
-          />
-        </div>
-      ) : shownValue !== undefined && value !== undefined && shownValue !== value ? (
-        <div css={[dieFrameCss, isPlayedDown && playedDownCss]}>
-          <Sequence
-            key={`${shownValue}-${value > shownValue}`}
-            image={getFlipRender(id, Math.min(shownValue, shownValue + Math.sign(value - shownValue)))}
-            frames={flipFrames}
-            duration={0.24}
-            isReversed={value < shownValue}
-            isLast
-            onEnd={() => finishFlip(shownValue + Math.sign(value - shownValue))}
-          />
-        </div>
-      ) : (
-        <>
-          <DiePicture id={id} value={value} isPlayedDown={isPlayedDown} />
-          {isHighlighted && <DieShine image={getStillRender(id, value)} />}
-        </>
-      )}
+      <div css={[dieFrameCss, isPlayedDown && playedDownCss, isRolling && getRollMotionCss(roll, animation!.duration)]}>
+        {sequences.map((sequence) => (
+          <Sequence key={sequence.image} {...sequence} />
+        ))}
+        {/* Always the same element, already drawn when the die stops: a new one would leave the die without any picture for an instant */}
+        <img
+          src={getStillRender(id, restValue)}
+          alt=""
+          decoding="sync"
+          draggable={false}
+          css={[
+            stillCss,
+            isRolling && hiddenUntilCss(rollStart + rollDuration / 3 + (rollEndDuration * (rollEndFrames - 1)) / rollEndFrames),
+            !!flipStep && hiddenCss
+          ]}
+        />
+      </div>
+      {isStill && isHighlighted && <DieShine image={getStillRender(id, value)} />}
     </>
   )
+}
+
+/** What the die can do next. Already in the page, out of the frame: created when it starts to move, these pictures would leave it without any for an instant. */
+const getNextRenders = (id: number, value: number | undefined, canBeModified: boolean) => {
+  const renders = [getRollStartRender(id, value)]
+  if (!canBeModified || value === undefined) return renders
+  if (value > 1) renders.push(getFlipRender(id, value - 1))
+  if (value < 6) renders.push(getFlipRender(id, value))
+  return renders
 }
 
 /** When the player modifies the value of a die, it turns from one value to the next one, until the one they want */
@@ -77,25 +89,28 @@ const useShownValue = (value: number | undefined, rolledValue: number | undefine
   return [mustReset ? value : shown.value, (value: number) => setShown({ value, rolledValue })] as const
 }
 
-type SequenceProps = { image: string; frames: number; duration: number; delay?: number; isFirst?: boolean; isLast?: boolean; isReversed?: boolean; onEnd?: () => void }
+type SequenceMotion = { frames: number; duration: number; delay?: number; isFirst?: boolean; isLast?: boolean; isBeforeStill?: boolean; isReversed?: boolean; onEnd?: () => void }
 
-/** Images side by side, shown one after the other. The first sequence shows its first image until it starts. The last sequence stays on its last image, the others make room for the next one. */
-const Sequence: FC<SequenceProps> = ({ image, frames, duration, delay = 0, isFirst, isLast, isReversed, onEnd }) => (
-  <img
-    src={image}
-    alt=""
-    decoding="sync"
-    draggable={false}
-    onAnimationEnd={onEnd}
-    css={[
-      sequenceCss,
-      css`
+type SequenceProps = { image: string; motion?: SequenceMotion }
+
+/**
+ * Images side by side, shown one after the other, or out of the frame without a motion.
+ * The first sequence shows its first image until it starts. The last sequence stays on its last image, the others make room for the next one.
+ * Before the picture of the die at rest, which is sharper, the last image is left out: the die must not change once it is stopped.
+ */
+const Sequence: FC<SequenceProps> = ({ image, motion }) => (
+  <img src={image} alt="" decoding="sync" draggable={false} onAnimationEnd={motion?.onEnd} css={[sequenceCss, motion && getSequenceMotionCss(motion)]} />
+)
+
+const getSequenceMotionCss = ({ frames, duration, delay = 0, isFirst, isLast, isBeforeStill, isReversed }: SequenceMotion) =>
+  isBeforeStill
+    ? css`
+        animation: ${slideToLast(frames)} ${(duration * (frames - 1)) / frames}s steps(${frames - 1}, end) ${delay}s;
+      `
+    : css`
         animation: ${isLast ? slideToLast(frames) : slideOut} ${duration}s steps(${frames}, ${isLast ? 'jump-none' : 'end'}) ${delay}s
           ${isReversed ? 'reverse' : 'normal'} ${isFirst ? 'both' : 'forwards'};
       `
-    ]}
-  />
-)
 
 const slideOut = keyframes`
   from { transform: translateX(0); }
@@ -105,6 +120,19 @@ const slideOut = keyframes`
 const slideToLast = (frames: number) => keyframes`
   from { transform: translateX(0); }
   to { transform: translateX(${(100 / frames - 100).toFixed(4)}%); }
+`
+
+const hidden = keyframes`
+  from, to { opacity: 0; }
+`
+
+/** A few milliseconds early: the die would blink if both pictures were missing at once */
+const hiddenUntilCss = (time: number) => css`
+  animation: ${hidden} ${Math.max(0, time - 0.004)}s;
+`
+
+const hiddenCss = css`
+  opacity: 0;
 `
 
 /** Out of the frame until its animation starts */

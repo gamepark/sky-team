@@ -1,5 +1,6 @@
 import { isCustomMoveType, isEndPlayerTurn } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
+import { GameResult } from '../GameResult'
 import { Ability } from '../material/Ability'
 import { trafficDie } from '../material/constants'
 import { DiceSpace } from '../material/DiceSpace'
@@ -129,6 +130,16 @@ describe('Synchronization', () => {
     expect(placements(rules, Pilot, S.PilotAxis)).toHaveLength(0)
     place(rules, S.LandingGear2, 3)
     expect(rules.game.rule?.id).toBe(RuleId.PlaceDice)
+  })
+
+  it('can still save a round with a die too few, until its die is placed elsewhere', () => {
+    const rules = start(Ability.Synchronization, [1, 3, 3, 3], [1, 3, 3, 3])
+    placeAll(rules, [S.PilotRadio, 3], [S.CopilotAxis, 3], [S.Concentration1, 3], [S.CopilotEngine, 3], [S.LandingGear1, 1])
+    expect(rules.result).toBeUndefined()
+    place(rules, S.Flaps1, 1)
+    expect(rules.game.rule?.id).toBe(RuleId.PlaceTrafficDie)
+    play(rules, placements(rules, Copilot, S.CopilotRadio1)[0])
+    expect(rules.result).toBe(GameResult.MissingMandatoryDice)
   })
 
   it('brings the traffic die back at the end of the round', () => {

@@ -8,7 +8,7 @@ import { CustomMoveType } from '../rules/CustomMoveType'
 import { LandingCondition, LandingHelper } from '../rules/helpers/LandingHelper'
 import { RuleId } from '../rules/RuleId'
 import { SkyTeamRules } from '../SkyTeamRules'
-import { Copilot, flightOf, newGame, Pilot, place, placements, play, setCoffee, startRound } from './testUtils'
+import { Copilot, flightOf, newGame, Pilot, place, placeAll, placements, play, setCoffee, startRound } from './testUtils'
 
 let rules: SkyTeamRules
 const S = DiceSpace
@@ -237,12 +237,20 @@ describe('End of the round', () => {
       [S.CopilotRadio1, 1],
       [S.LandingGear1, 1],
       [S.Flaps1, 1],
-      [S.Concentration1, 1],
-      [S.Concentration2, 1]
+      [S.Concentration1, 1]
     ]) {
       place(rules, space, value)
     }
     expect(rules.result).toBe(GameResult.MissingMandatoryDice)
+  })
+
+  it('loses as soon as a player has fewer dice than mandatory spaces', () => {
+    startRound(rules, [1, 1, 1, 1], [1, 1, 1, 1])
+    placeAll(rules, [S.PilotRadio, 1], [S.CopilotAxis, 1], [S.LandingGear1, 1], [S.CopilotEngine, 1])
+    expect(rules.result).toBeUndefined()
+    place(rules, S.Concentration1, 1)
+    expect(rules.result).toBe(GameResult.MissingMandatoryDice)
+    expect(flightOf(rules).getPlayerDice(Pilot).length).toBe(1)
   })
 
   it('crashes when the ground comes before the airport', () => {

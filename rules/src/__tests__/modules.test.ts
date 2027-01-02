@@ -369,6 +369,15 @@ describe('Rules of a single airport', () => {
     expect([flightOf(rules).position, flightOf(rules).altitude]).toEqual([1, 1])
   })
 
+  it('only needs the axis, with the die left in hand not counted', () => {
+    const rules = start(Scenario.TurbulenceTerYellow, [3, 1, 1, 1], [3, 1, 1, 1])
+    removePlanes(rules)
+    placeAll(rules, [S.PilotRadio, 1], [S.CopilotAxis, 3], [S.LandingGear1, 1], [S.Flaps1, 1])
+    expect(rules.result).toBeUndefined()
+    place(rules, S.Concentration1, 1)
+    expect(rules.result).toBe(GameResult.MissingMandatoryDice)
+  })
+
   it('misses the turn when the plane does not tilt', () => {
     const rules = start(Scenario.TurbulenceTerYellow, [3, 1, 1, 1], [3, 1, 1, 1])
     removePlanes(rules)

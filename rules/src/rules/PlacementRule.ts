@@ -1,4 +1,5 @@
 import { isMoveItemType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api'
+import { GameResult } from '../GameResult'
 import { Ability } from '../material/Ability'
 import { trafficDie } from '../material/constants'
 import { DiceSpace, DiceSpaces, PanelAction } from '../material/DiceSpace'
@@ -102,6 +103,7 @@ export abstract class PlacementRule extends PlayerTurnRule<PlayerRole, MaterialT
       this.memorize<Ability[]>(Memory.UsedAbilities, (used = []) => [...used, Ability.Synchronization])
       return [this.flight.trafficDie.rollItem(), this.startPlayerTurn(RuleId.PlaceTrafficDie, PlayerRole.Copilot)]
     }
+    if (this.flight.isRoundLost) return this.resolver.events.end(GameResult.MissingMandatoryDice)
     const last = this.remind<PlayerRole>(Memory.LastPlayer)
     const other = this.game.players.find((player) => player !== last)!
     const next = [other, last].find((player) => this.flight.getDiceToPlay(player) > 0)

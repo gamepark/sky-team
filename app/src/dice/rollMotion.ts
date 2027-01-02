@@ -38,7 +38,7 @@ const aloneMotion: RollMotion = { start: 0, end: 1, motion: fly(0.2, 0.6, -20) }
 export const getRollMotion = (order: number | undefined) => (order === undefined ? aloneMotion : handMotions[order % handMotions.length])
 
 export const getRollMotionCss = ({ start, end, motion }: RollMotion, duration: number) => css`
-  animation: ${motion} ${(end - start) * duration}s ${start * duration}s both;
+  animation: ${motion} ${(end - start) * duration}s ${start * duration}s;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

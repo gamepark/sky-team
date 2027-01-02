@@ -1,4 +1,5 @@
 import { MaterialRulesPart } from '@gamepark/rules-api'
+import { sumBy } from 'es-toolkit'
 import { Ability } from '../../material/Ability'
 import { Alarm, Alarms } from '../../material/Alarm'
 import { AltitudeTrack, AltitudeTracks } from '../../material/AltitudeTrack'
@@ -214,6 +215,23 @@ export class FlightHelper extends MaterialRulesPart<PlayerRole, MaterialType, Lo
   /** Dice the player still has to place during this round. Without engines, everyone keeps one die. */
   getDiceToPlay(player: PlayerRole) {
     return this.getPlayerDice(player).length + this.getAsideDice(player).length - (this.hasModule(Module.Gliding) ? 1 : 0)
+  }
+
+  /** The axis and the engines: each player must place a die there every round */
+  getMissingMandatorySpaces(player: PlayerRole): DiceSpace[] {
+    const actions = this.hasModule(Module.Gliding) ? [PanelAction.Axis] : [PanelAction.Axis, PanelAction.Engines]
+    return actions.flatMap(getActionSpaces).filter((space) => DiceSpaces[space].player === player && !this.isOccupied(space))
+  }
+
+  get isMandatoryDieMissing() {
+    return this.game.players.some((player) => this.getMissingMandatorySpaces(player).length > 0)
+  }
+
+  /** The players do not have enough dice left for the mandatory spaces. The traffic die of Synchronization can still fill one of them. */
+  get isRoundLost() {
+    const unfillable = sumBy(this.game.players, (player) => Math.max(0, this.getMissingMandatorySpaces(player).length - this.getDiceToPlay(player)))
+    const extraDice = this.hasAbility(Ability.Synchronization) && !this.isUsed(Ability.Synchronization) ? 1 : 0
+    return unfillable > extraDice
   }
 
   get hasKerosene() {

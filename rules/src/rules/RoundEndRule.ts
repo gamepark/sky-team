@@ -1,7 +1,7 @@
 import { isMoveItemType, ItemMove, Location, MaterialMove, MaterialRulesPart } from '@gamepark/rules-api'
 import { GameResult } from '../GameResult'
 import { keroseneWithoutDie, trafficDie } from '../material/constants'
-import { DiceSpace, PanelAction } from '../material/DiceSpace'
+import { DiceSpace } from '../material/DiceSpace'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { Module } from '../material/Module'
@@ -19,7 +19,7 @@ export class RoundEndRule extends MaterialRulesPart<PlayerRole, MaterialType, Lo
   events = new FlightEvents(this.game)
 
   onRuleStart(): MaterialMove[] {
-    if (this.isMandatoryDieMissing) return this.events.end(GameResult.MissingMandatoryDice)
+    if (this.flight.isMandatoryDieMissing) return this.events.end(GameResult.MissingMandatoryDice)
     const moves: MaterialMove[] = []
     if (this.flight.hasModule(Module.Kerosene) && !this.flight.isOccupied(DiceSpace.Kerosene)) {
       moves.push(...this.events.useKerosene(keroseneWithoutDie))
@@ -29,11 +29,6 @@ export class RoundEndRule extends MaterialRulesPart<PlayerRole, MaterialType, Lo
     if (!this.events.hasEnded && this.flight.hasModule(Module.Gliding)) moves.push(...this.events.advance(1))
     if (this.events.hasEnded) return moves
     return [...moves, ...this.events.stopChronometers(), this.flight.altitudeTrack.moveItem({ type: LocationType.AltitudeSlot, x: this.flight.altitude + 1 })]
-  }
-
-  get isMandatoryDieMissing() {
-    const mandatory = this.flight.hasModule(Module.Gliding) ? [PanelAction.Axis] : [PanelAction.Axis, PanelAction.Engines]
-    return mandatory.some((action) => this.flight.getActionValues(action).length < this.game.players.length)
   }
 
   get landing() {
