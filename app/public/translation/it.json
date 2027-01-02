@@ -335,6 +335,7 @@
   "help.wind.title": "Vento",
   "help.wind.turn": "Ogni volta che entrambi i dadi dell’<axis>assetto</axis> sono piazzati, il piccolo aereo gira di tante tacche quante l'inclinazione dell'assetto, nello stesso senso.",
   "intro.start": "Prepara il volo",
+  "scenario.show": "Scenario",
   "landing.1": "L'aereo è all'aeroporto",
   "landing.2": "La pista è libera",
   "landing.3": "Carrello estratto: {count} di {total}",

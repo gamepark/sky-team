@@ -335,6 +335,7 @@
   "help.wind.title": "Wind",
   "help.wind.turn": "Each time both <axis>axis</axis> dice are placed, the small plane turns by as many notches as the tilt of the axis, in the same direction.",
   "intro.start": "Prepare the flight",
+  "scenario.show": "Scenario",
   "landing.1": "The plane is at the airport",
   "landing.2": "The runway is clear",
   "landing.3": "Landing gear deployed: {count} of {total}",

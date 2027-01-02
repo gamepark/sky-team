@@ -1,6 +1,7 @@
 import { css } from '@emotion/react'
 import { PlayMoveButton } from '@gamepark/react-game'
 import { FC, ReactNode } from 'react'
+import { Trans } from 'react-i18next'
 import { getTrackHeight, trackSize } from '../locators/TableLayout'
 import { usePortraitLayout } from '../portrait/usePortraitLayout'
 import { black, lit, numerals, screen, shine, white } from '../theme/colors'
@@ -17,7 +18,7 @@ import { useFlight } from './useFlight'
 const TracksSheet: FC = () => {
   const flight = useFlight()
   const height = Math.max(getTrackHeight(flight.airport + 1), getTrackHeight(flight.altitudes.length))
-  const fontSize = `min(${84 / (2 * trackSize.width + 1.6)}dvw, calc((100dvh - 16em) / ${height}))`
+  const fontSize = `min(${84 / (2 * trackSize.width + 1.6)}dvw, calc((100dvh - 20.5em) / ${height}))`
   return (
     <div css={[sheetCss, sheetSpaceCss]} className={fullScreenClass}>
       <h2 css={titleCss}>
@@ -50,6 +51,9 @@ const TracksSheet: FC = () => {
           )}
         </Fact>
       </div>
+      <PlayMoveButton move={linkedTopicHelp(HelpTopic.Scenario)} transient css={[keyCss, scenarioKeyCss]}>
+        <Trans i18nKey="scenario.show" defaults="Scenario" />
+      </PlayMoveButton>
     </div>
   )
 }
@@ -107,6 +111,12 @@ const keyCss = css`
     align-self: stretch;
     margin: 0 0.16em;
     padding: 0.5em 0.4em;
+  }
+`
+
+const scenarioKeyCss = css`
+  && {
+    margin: 0.7em 0.3em 0.3em;
   }
 `
 

@@ -335,6 +335,7 @@
   "help.wind.title": "Wind",
   "help.wind.turn": "Jedes Mal, wenn beide Würfel der <axis>Achse</axis> liegen, dreht sich das kleine Flugzeug um so viele Stufen, wie die Achse geneigt ist, in dieselbe Richtung.",
   "intro.start": "Flug vorbereiten",
+  "scenario.show": "Szenario",
   "landing.1": "Das Flugzeug ist am Flughafen",
   "landing.2": "Die Landebahn ist frei",
   "landing.3": "Ausgefahrenes Fahrwerk: {count} von {total}",

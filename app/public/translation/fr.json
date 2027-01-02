@@ -335,6 +335,7 @@
   "help.wind.title": "Vent",
   "help.wind.turn": "Chaque fois que les deux dés de l’<axis>axe</axis> sont posés, le petit avion tourne d'autant de crans que l'inclinaison de l'axe, dans le même sens.",
   "intro.start": "Préparer le vol",
+  "scenario.show": "Scénario",
   "landing.1": "L'avion est à l'aéroport",
   "landing.2": "La piste est dégagée",
   "landing.3": "Trains sortis : {count} sur {total}",

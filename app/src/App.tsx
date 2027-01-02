@@ -13,6 +13,7 @@ import { getExtensionBoxes } from './extensionBoxes'
 import { GameDisplay } from './GameDisplay'
 import { Headers } from './headers/Headers'
 import { FlightIntro } from './intro/FlightIntro'
+import { ScenarioButton } from './intro/ScenarioButton'
 
 /** The table is shown even when an image cannot be loaded: in milliseconds */
 const maxLoadingTime = 30000
@@ -45,6 +46,7 @@ export function App() {
           <AbilitiesChoice />
         </FlightIntro>
       )}
+      {!loading && !end.isVictory && <ScenarioButton />}
       <MaterialLoadingScreen extensionBoxes={getExtensionBoxes(game)} display={loading} onImagesLoad={onImagesLoad} />
       <MaterialHeader rulesStepsHeaders={Headers} loading={loading} css={leavingCss(end.isVictory, '-110%')} />
       <MaterialGameSounds />

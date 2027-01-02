@@ -4,7 +4,6 @@ import { MaterialType } from '@gamepark/sky-team/material/MaterialType'
 import { internTokens, realTime, trafficDie } from '@gamepark/sky-team/material/constants'
 import { Scenario } from '@gamepark/sky-team/material/Scenario'
 import { Module } from '@gamepark/sky-team/material/Module'
-import PilotPanel from '../images/panels/Pilot.jpg'
 import { DieView } from '../dice/DieView'
 import { Attention, Defeat, Goal, HelpSheet, Now, Rules, Victory } from './HelpSheet'
 import { formatWind } from './formatWind'
@@ -12,6 +11,7 @@ import { FlightAltitude, FlightApproach } from './FlightTracks'
 import { HelpText } from './HelpText'
 import { AlarmsPicture, InternPicture, KerosenePicture, WindPicture } from './ModulePictures'
 import { Instrument } from './Instrument'
+import { getAirportImage } from '../intro/airportImage'
 import { ScenarioStory } from '../intro/ScenarioStory'
 import { DifficultyLabel, FlightRules } from './ScenarioRules'
 import { RunwayText } from './RunwayText'
@@ -20,6 +20,7 @@ import { useFlight } from './useFlight'
 export const ScenarioHelp = () => {
   const flight = useFlight()
   const { airport, difficulty } = flight.scenario
+  const scenario = flight.approachTrack.getItem<Scenario>()!.id
   return (
     <HelpSheet
       title={
@@ -27,9 +28,9 @@ export const ScenarioHelp = () => {
           {Airport[airport]} {airportNames[airport]}
         </>
       }
-      picture={<div css={flightPictureCss} />}
+      picture={<img src={getAirportImage(scenario)} css={flightPictureCss} alt="" />}
     >
-      <ScenarioStory scenario={flight.approachTrack.getItem<Scenario>()!.id} />
+      <ScenarioStory scenario={scenario} />
       <DifficultyLabel difficulty={difficulty} />
       <FlightRules />
     </HelpSheet>
@@ -379,13 +380,12 @@ export const WeatherHelp = () => {
 }
 
 const flightPictureCss = css`
-  width: 15em;
-  height: 11em;
+  display: block;
+  width: 20em;
+  aspect-ratio: 500 / 222;
   border-radius: 0.3em;
-  background: url(${PilotPanel}) center / cover;
 
   @media (max-aspect-ratio: 1/1) {
     width: 100%;
-    height: 8em;
   }
 `

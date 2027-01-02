@@ -15,13 +15,14 @@ export const FlightIntro: FC<{ children: ReactNode }> = ({ children }) => {
   const { altitude, firstAltitude } = useFlight()
   const ruleId = rules.game.rule?.id
   const isBeforeFlight = ruleId === RuleId.ChooseAbilities || (ruleId === RuleId.Briefing && altitude === firstAltitude)
-  // Once the flight has begun, it never opens: the page of the scenario tells the same
-  const [isClosed, setClosed] = useState(!isBeforeFlight)
+  // Once the flight has begun, it never opens: the scenario button shows the same page
+  const [isClosed, setClosed] = useState(false)
   const isOpen = !isClosed && isBeforeFlight && player !== undefined && !rules.game.tutorial
   const close = () => setClosed(true)
   return (
     <>
-      <RulesDialog open={isOpen} close={close}>
+      {/* A click beside the window does not close it: it opens under the finger of an impatient player, who would never see it */}
+      <RulesDialog open={isOpen} close={close} onBackdropClick={stayOpen}>
         <div css={contentCss}>
           <ScenarioHelp />
           <ThemeButton onClick={close} css={buttonCss}>
@@ -33,6 +34,8 @@ export const FlightIntro: FC<{ children: ReactNode }> = ({ children }) => {
     </>
   )
 }
+
+const stayOpen = () => {}
 
 /** Only the page scrolls: the button stays in sight, on the metal */
 const contentCss = css`

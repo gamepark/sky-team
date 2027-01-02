@@ -335,6 +335,7 @@
   "help.wind.title": "Viento",
   "help.wind.turn": "Cada vez que se colocan los dos dados del <axis>eje</axis>, el avioncito gira tantas muescas como la inclinación del eje, en el mismo sentido.",
   "intro.start": "Preparar el vuelo",
+  "scenario.show": "Escenario",
   "landing.1": "El avión está en el aeropuerto",
   "landing.2": "La pista está despejada",
   "landing.3": "Tren desplegado: {count} de {total}",

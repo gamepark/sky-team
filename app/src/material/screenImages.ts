@@ -1,6 +1,8 @@
 import { Module } from '@gamepark/sky-team/material/Module'
+import { Scenario } from '@gamepark/sky-team/material/Scenario'
 import { FlightHelper } from '@gamepark/sky-team/rules/helpers/FlightHelper'
 import { MaterialGame } from '@gamepark/rules-api'
+import { getAirportImage } from '../intro/airportImage'
 import IceBrakesUnder from '../images/modules/IceBrakesUnder.jpg'
 import InternTokenBack from '../images/modules/InternTokenBack.png'
 import Copilot from '../images/panels/Copilot.jpg'
@@ -20,5 +22,6 @@ const themeImages = [Copilot, Pilot, Runway, BlackMetal, BlueKey, LightOn, Metal
 export const getScreenImages = (game?: MaterialGame) => {
   if (!game) return themeImages
   const flight = new FlightHelper(game)
-  return [...themeImages, ...(flight.visibleClosedSpaces.length ? [InternTokenBack] : []), ...(flight.hasModule(Module.IceBrakes) ? [IceBrakesUnder] : [])]
+  const airportImage = getAirportImage(flight.approachTrack.getItem<Scenario>()!.id)
+  return [...themeImages, airportImage, ...(flight.visibleClosedSpaces.length ? [InternTokenBack] : []), ...(flight.hasModule(Module.IceBrakes) ? [IceBrakesUnder] : [])]
 }
