@@ -26,6 +26,8 @@ export const keroseneMarkerPosition = (units: number) => onBoard(keroseneBoard, 
 export const windBoard: Board = { x: 19.8, y: -3.2, width: 8.05, height: 7.97 }
 /** 20 modifiers around the ring */
 export const windAngle = 18
+/** The value of the wind over the bottom right corner of its board, on a phone */
+export const windValueArea: Board = { x: windBoard.x + 2.33, y: windBoard.y + 2.7, width: 4.2, height: 3.2 }
 
 /** Under the control panel */
 export const internBoard: Board = { x: 0, y: 11.6, width: 18.48, height: 2.78 }

@@ -21,8 +21,11 @@ import {
   spentDicePosition,
   trafficDiePosition,
   windAngle,
-  windBoard
+  windBoard,
+  windValueArea
 } from './ModuleLayout'
+import { WindValue } from './WindValue'
+import { isShortScreen } from '../views/shortScreen'
 import { deepShade, shine } from '../theme/colors'
 
 const flightOf = (context: MaterialContext) => new FlightHelper(context.rules.game)
@@ -74,6 +77,20 @@ class KeroseneGaugeLocator extends ModuleLocator {
   getPiecePosition = keroseneMarkerPosition
 }
 
+class WindValueDescription extends LocationDescription {
+  width = windValueArea.width
+  height = windValueArea.height
+  content = WindValue
+
+  displayHelp() {
+    return topicHelp(HelpTopic.Wind)
+  }
+}
+
+const windValueDescription = new WindValueDescription()
+/** The location.id of the value, which the board does not have */
+const windValue = 1
+
 class WindGaugeLocator extends ModuleLocator {
   type = LocationType.WindGauge
   board = windBoard
@@ -82,8 +99,23 @@ class WindGaugeLocator extends ModuleLocator {
 
   getPiecePosition = () => windBoard
 
+  getLocations(context: MaterialContext) {
+    const board = super.getLocations(context)
+    const isOnPhone = context.screen?.orientation === 'portrait' || isShortScreen()
+    return board.length && isOnPhone ? [...board, { type: this.type, id: windValue }] : board
+  }
+
+  getLocationDescription(location: Location, context: MaterialContext | ItemContext) {
+    return location.id === windValue ? windValueDescription : super.getLocationDescription(location, context)
+  }
+
+  getCoordinates(location: Location) {
+    return location.id === windValue ? { x: windValueArea.x, y: windValueArea.y, z: 0.5 } : super.getCoordinates(location)
+  }
+
   /** Upside down, the same board gives a headwind */
-  getRotateZ({ x }: Location, context: MaterialContext) {
+  getRotateZ({ x, id }: Location, context: MaterialContext) {
+    if (id === windValue) return 0
     if (x === undefined) return flightOf(context).hasModule(Module.Headwind) ? 180 : 0
     return x * windAngle
   }
