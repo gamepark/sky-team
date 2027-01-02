@@ -402,7 +402,7 @@
   "module.turns": "Virages",
   "module.weather": "Turbulences et mauvaise visibilité",
   "reroll": "Relancer",
-  "reroll.confirm": "Votre coéquipier et vous choisissez ensuite lesquels de vos dés restants vous relancez. Le jeton ne peut pas être repris.",
+  "reroll.confirm": "Votre coéquipier et vous choisissez ensuite lesquels de vos dés restants vous relancez.",
   "reroll.spend": "Dépenser le jeton",
   "reroll.title": "Relancer des dés ?",
   "result.1": "Victoire ! L'avion s'est posé sans encombre",

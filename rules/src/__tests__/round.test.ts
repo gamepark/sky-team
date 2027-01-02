@@ -1,4 +1,4 @@
-import { isCustomMoveType } from '@gamepark/rules-api'
+import { isCustomMoveType, isDeleteItemType, isEndPlayerTurn, MaterialMove } from '@gamepark/rules-api'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { GameResult } from '../GameResult'
 import { DiceSpace } from '../material/DiceSpace'
@@ -167,6 +167,26 @@ describe('Placing dice', () => {
 })
 
 describe('Reroll', () => {
+  it('can be taken back until a player chooses dice', () => {
+    startRound(rules, [1, 1, 1, 1], [2, 2, 2, 2])
+    const act = (playerId: number, move: MaterialMove) => {
+      const action = { playerId, move, consequences: [] as MaterialMove[] }
+      const queue = rules.play(move)
+      while (queue.length) {
+        const consequence = rules.randomize(queue.shift()!) as MaterialMove
+        action.consequences.push(consequence)
+        queue.unshift(...rules.play(consequence))
+      }
+      return action
+    }
+    // Out of turn too
+    const spend = act(Copilot, rules.getLegalMoves(Copilot).find(isDeleteItemType(MaterialType.RerollToken))!)
+    expect(rules.game.rule?.id).toBe(RuleId.Reroll)
+    expect(rules.canUndo(spend, [])).toBe(true)
+    const keep = act(Pilot, rules.getLegalMoves(Pilot).find(isEndPlayerTurn)!)
+    expect(rules.canUndo(spend, [keep])).toBe(false)
+  })
+
   it('can be spent by the player who is not active, and gives the turn back', () => {
     startRound(rules, [1, 2, 3, 4], [1, 2, 3, 4])
     const token = rules.getLegalMoves(Copilot)

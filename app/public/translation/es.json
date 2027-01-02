@@ -402,7 +402,7 @@
   "module.turns": "Virajes",
   "module.weather": "Turbulencias y mala visibilidad",
   "reroll": "Relanzar",
-  "reroll.confirm": "Después, ambos jugadores eligen cuáles de sus dados restantes relanzan. La ficha no se puede recuperar.",
+  "reroll.confirm": "Después, ambos jugadores eligen cuáles de sus dados restantes relanzan.",
   "reroll.spend": "Gastar la ficha",
   "reroll.title": "¿Relanzar dados?",
   "result.1": "¡Victoria! El avión ha aterrizado sin problemas",

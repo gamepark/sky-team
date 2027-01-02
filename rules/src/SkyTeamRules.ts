@@ -1,5 +1,7 @@
 import {
+  Action,
   HidingSecretsStrategy,
+  isDeleteItemType,
   isMoveItemType,
   isRollItemType,
   MaterialGame,
@@ -101,6 +103,12 @@ export class SkyTeamRules
   /** After an exchange, the player who chose last must not keep the value of the other die on their screen */
   isUnpredictableMove(move: MaterialMove<PlayerRole, MaterialType, LocationType>, player: PlayerRole): boolean {
     return super.isUnpredictableMove(move, player) || (this.givesHiddenValue(move, player) && move.location.rotation !== undefined)
+  }
+
+  /** A reroll token makes both players choose dice, but nothing is rolled yet: it can be taken back until one of them does something */
+  canUndo(action: Action<MaterialMove<PlayerRole, MaterialType, LocationType>, PlayerRole>, consecutiveActions: Action<MaterialMove<PlayerRole, MaterialType, LocationType>, PlayerRole>[]): boolean {
+    if (isDeleteItemType(MaterialType.RerollToken)(action.move)) return !consecutiveActions.length
+    return super.canUndo(action, consecutiveActions)
   }
 
   get result() {

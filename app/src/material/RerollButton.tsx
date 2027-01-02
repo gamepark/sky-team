@@ -19,7 +19,7 @@ export const RerollButton: FC<{ move: MaterialMove; y: number; buttonCss: Interp
       </ItemMenuButton>
       <MessageDialog open={isOpen} close={close} onBackdropClick={close} title={<Trans i18nKey="reroll.title" defaults="Reroll dice?" />}>
         <p>
-          <Trans i18nKey="reroll.confirm" defaults="You and your teammate then choose which of your remaining dice you roll again. The token cannot be taken back." />
+          <Trans i18nKey="reroll.confirm" defaults="You and your teammate then choose which of your remaining dice you roll again." />
         </p>
         <div css={buttonsCss}>
           <ThemeButton css={[inDialogCss, secondaryButtonCss]} onClick={close}>

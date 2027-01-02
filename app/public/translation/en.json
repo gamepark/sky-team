@@ -402,7 +402,7 @@
   "module.turns": "Turns",
   "module.weather": "Turbulence and bad visibility",
   "reroll": "Reroll",
-  "reroll.confirm": "You and your teammate then choose which of your remaining dice you roll again. The token cannot be taken back.",
+  "reroll.confirm": "You and your teammate then choose which of your remaining dice you roll again.",
   "reroll.spend": "Spend the token",
   "reroll.title": "Reroll dice?",
   "result.1": "Victory! The plane has landed safely",

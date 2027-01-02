@@ -402,7 +402,7 @@
   "module.turns": "Kurven",
   "module.weather": "Turbulenzen und schlechte Sicht",
   "reroll": "Neu werfen",
-  "reroll.confirm": "Danach wählen beide, welche ihrer verbleibenden Würfel sie neu werfen. Das Plättchen kann nicht zurückgenommen werden.",
+  "reroll.confirm": "Danach wählen beide, welche ihrer verbleibenden Würfel sie neu werfen.",
   "reroll.spend": "Plättchen ausgeben",
   "reroll.title": "Würfel neu werfen?",
   "result.1": "Sieg! Das Flugzeug ist sicher gelandet",
