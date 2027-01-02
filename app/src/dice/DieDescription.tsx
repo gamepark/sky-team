@@ -59,10 +59,10 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
     return isMoveWithChosenValue(move, context.index, context.rules.game)
   }
 
-  /** Once an ability is chosen on its card, a click on a die uses it */
+  /** Once an ability is chosen on its card, a click on a die uses it. Otherwise, it selects the dice to reroll */
   canShortClick(move: MaterialMove<PlayerRole, MaterialType, LocationType>, context: ItemContext<PlayerRole, MaterialType, LocationType>) {
     const ability = this.getAbilityInUse(context)
-    return ability !== undefined && getAbilityDie(ability, move) === context.index
+    return ability === undefined ? super.canShortClick(move, context) : getAbilityDie(ability, move) === context.index
   }
 
   private getAbilityInUse({ rules, player }: ItemContext<PlayerRole, MaterialType, LocationType>) {
