@@ -5,7 +5,7 @@ import { FC, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { medallionCss } from '../medallions/medallion.css'
 import { RerollMedallion } from '../medallions/Medallions'
-import { secondaryButtonCss, touchAreaCss } from '../theme/buttons'
+import { dialogFooterCss, keyTouchAreaCss, secondaryButtonCss, touchAreaCss } from '../theme/buttons'
 
 /** A reroll cannot be taken back: the players confirm it */
 export const RerollButton: FC<{ move: MaterialMove; y: number; buttonCss: Interpolation<Theme> }> = ({ move, y, buttonCss }) => {
@@ -14,7 +14,7 @@ export const RerollButton: FC<{ move: MaterialMove; y: number; buttonCss: Interp
   const close = () => setOpen(false)
   return (
     <>
-      <ItemMenuButton x={0} y={y} onClick={() => setOpen(true)} labelPosition="right" label={<Trans i18nKey="reroll" defaults="Reroll" />} css={[medallionCss, buttonCss]}>
+      <ItemMenuButton x={0} y={y} onClick={() => setOpen(true)} labelPosition="right" label={<Trans i18nKey="reroll" defaults="Reroll" />} css={[medallionCss, buttonCss, keyTouchAreaCss('-0.45em -0.35em -0.75em')]}>
         <RerollMedallion />
       </ItemMenuButton>
       <MessageDialog open={isOpen} close={close} onBackdropClick={close} title={<Trans i18nKey="reroll.title" defaults="Reroll dice?" />}>
@@ -35,27 +35,13 @@ export const RerollButton: FC<{ move: MaterialMove; y: number; buttonCss: Interp
 }
 
 const buttonsCss = css`
+  ${dialogFooterCss};
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   gap: 0.6em 0.9em;
   margin: 0.9em 0 0.5em;
-
-  @media (max-aspect-ratio: 1/1) {
-    flex-wrap: wrap-reverse;
-  }
 `
 
-/** On a vertical screen, equal parts of the line, like the buttons of the other windows */
 const inDialogCss = css`
   ${touchAreaCss};
-  margin: 0;
   padding: 0.45em 0.9em;
-
-  @media (max-aspect-ratio: 1/1) {
-    flex: 1 1 0;
-    min-width: fit-content;
-    min-height: 2.6em;
-    font-size: 1.05em;
-  }
 `

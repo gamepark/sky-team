@@ -1,5 +1,5 @@
 import { css } from '@emotion/react'
-import { keyRimCss } from './buttons'
+import { keyRimCss, shortTouchScreen } from './buttons'
 import { disabledKey, disabledText, lit, white } from './colors'
 import { blueKeyCss } from './textures'
 
@@ -17,6 +17,16 @@ export const zoomButtonsCss = css`
     border-radius: 0.35em;
     color: ${white};
     filter: none;
+
+    ${shortTouchScreen} {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -0.75em -0.5em;
+      }
+    }
 
     &:focus-visible {
       outline: 0.1em solid ${lit};

@@ -9,6 +9,7 @@ import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import { medallionCss } from '../medallions/medallion.css'
 import { RerollDieMedallion, SwapDiceMedallion, TurnDieMedallion } from '../medallions/Medallions'
+import { keyTouchAreaCss } from '../theme/buttons'
 
 type Props = {
   index: number
@@ -70,7 +71,7 @@ export const AbilityButtons: FC<Props> = ({ index, legalMoves, portraitSlot, off
   ].filter((button) => !!button)
   const places = getPlaces(buttons.length, portraitSlot, offset)
   return buttons.map(({ move, icon, label }, place) => (
-    <ItemMenuButton key={place} {...places[place]} move={move} label={label} css={[medallionCss, portraitSlot === undefined ? buttonCss : portraitButtonCss]}>
+    <ItemMenuButton key={place} {...places[place]} move={move} label={label} css={[medallionCss, portraitSlot === undefined ? [buttonCss, keyTouchAreaCss('-0.5em -0.15em -0.05em')] : portraitButtonCss]}>
       {icon}
     </ItemMenuButton>
   ))

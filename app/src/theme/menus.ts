@@ -18,6 +18,15 @@ export const mainButtonCss = css`
     color: ${white};
     fill: ${white};
   }
+
+  /* The corner keys are as high as the header: the finger can go below */
+  ${shortTouchScreen} {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 -0.8em;
+    }
+  }
 `
 
 /** The menu and the journal: a sheet of the control panel */

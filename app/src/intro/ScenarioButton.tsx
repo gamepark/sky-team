@@ -4,7 +4,7 @@ import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import { HelpTopic, topicHelp } from '../help/HelpTopic'
 import { usePortraitLayout } from '../portrait/usePortraitLayout'
-import { secondaryButtonCss, touchAreaCss } from '../theme/buttons'
+import { keyTouchAreaCss, secondaryButtonCss } from '../theme/buttons'
 
 /** Opens the presentation of the flight again, beside the zoom buttons. On a vertical screen, it is in the window of the tracks: no corner is free. */
 export const ScenarioButton: FC = () => {
@@ -12,7 +12,7 @@ export const ScenarioButton: FC = () => {
   if (isPortrait) return null
   return (
     <div css={placeCss}>
-      <PlayMoveButton move={topicHelp(HelpTopic.Scenario)} transient css={[touchAreaCss, secondaryButtonCss, keyCss]}>
+      <PlayMoveButton move={topicHelp(HelpTopic.Scenario)} transient css={[keyTouchAreaCss('-1em -0.2em'), secondaryButtonCss, keyCss]}>
         <Trans i18nKey="scenario.show" defaults="Scenario" />
       </PlayMoveButton>
     </div>
@@ -29,6 +29,7 @@ const placeCss = css`
 /** As high as the two zoom buttons on its right */
 const keyCss = css`
   && {
+    position: relative;
     height: 2.4em;
     margin: 0;
     padding: 0 0.8em;

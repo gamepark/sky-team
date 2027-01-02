@@ -19,6 +19,17 @@ export const touchAreaCss = css`
   }
 `
 
+/** The same for a round or small key of the table: how far the area goes beyond it, on each side */
+export const keyTouchAreaCss = (inset: string) => css`
+  ${shortTouchScreen} {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: ${inset};
+    }
+  }
+`
+
 /** The black rim of every key of the cockpit */
 export const keyRimCss = css`
   border: 0;
@@ -77,12 +88,46 @@ export const dialogButtonCss = css`
   text-align: center;
 `
 
-/** In the middle of the window, like its picture and its text: the framework sends them to the edges, and a button alone to the right */
+/** In the middle of the window, like its picture and its text, all as high as the highest. On a vertical screen, two by two, each pair fills the line and the longest text has more of it. When one is left, it has the first line. */
 export const dialogFooterCss = css`
-  justify-content: center;
+  &&& {
+    align-items: stretch;
+    justify-content: center;
+  }
 
-  > button:only-child {
-    margin: 0 auto;
+  &&& > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    margin: 0;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    &&& {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: stretch;
+      gap: 0.6em;
+    }
+
+    &&& > button {
+      min-width: 0;
+      min-height: 2.6em;
+      padding-inline: 0.4em;
+      text-align: center;
+    }
+
+    &&& > button:last-of-type:nth-of-type(odd) {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+
+    /* The offer of a rematch is over the buttons */
+    &&& > div {
+      grid-column: 1 / -1;
+      order: -2;
+    }
   }
 `
 

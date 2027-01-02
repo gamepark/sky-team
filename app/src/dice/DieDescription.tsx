@@ -16,6 +16,7 @@ import { DiePicture } from './DiePicture'
 import { dieSize } from './diePicture.css'
 import { dieRenders } from './dieRenders'
 import { getSelectedDie, isMoveWithChosenValue, isPlacing, selectDie, unselectDie } from './diceSelection'
+import { keyTouchAreaCss } from '../theme/buttons'
 import { litSoft } from '../theme/colors'
 
 class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, LocationType, PlayerRole> {
@@ -128,12 +129,12 @@ class DieDescription extends CubicDiceDescription<PlayerRole, MaterialType, Loca
       <>
         <AbilityButtons index={index} legalMoves={legalMoves} portraitSlot={isPortrait ? item.location.x : undefined} offset={isUnderPanel ? offset : undefined} />
         {canChoose(value - 1) && (
-          <ItemMenuButton x={valueOffset - valueX} y={valueY} move={selectDie(index, value - 1, rules.game)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+          <ItemMenuButton x={valueOffset - valueX} y={valueY} move={selectDie(index, value - 1, rules.game)} options={{ local: true }} css={[medallionCss, valueButtonCss, keyTouchAreaCss('-0.1em -0.17em -0.75em -0.7em')]}>
             <CoffeeMedallion change={-1} />
           </ItemMenuButton>
         )}
         {canChoose(value + 1) && (
-          <ItemMenuButton x={valueOffset + valueX} y={valueY} move={selectDie(index, value + 1, rules.game)} options={{ local: true }} css={[medallionCss, valueButtonCss]}>
+          <ItemMenuButton x={valueOffset + valueX} y={valueY} move={selectDie(index, value + 1, rules.game)} options={{ local: true }} css={[medallionCss, valueButtonCss, keyTouchAreaCss('-0.1em -0.7em -0.75em -0.17em')]}>
             <CoffeeMedallion change={1} />
           </ItemMenuButton>
         )}

@@ -37,13 +37,17 @@ const buttonCss = css`
 const phoneCss = css`
   font-size: 1.15em;
 
-  ${shortScreen} {
-    font-size: 1.4em;
-  }
-
   &::before {
     content: '';
     position: absolute;
     inset: -0.85em -0.9em -0.3em;
+  }
+
+  ${shortScreen} {
+    font-size: 1.4em;
+
+    &::before {
+      inset: -1.3em -0.9em -0.9em;
+    }
   }
 `

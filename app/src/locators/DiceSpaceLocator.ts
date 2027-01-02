@@ -11,6 +11,7 @@ import Closed from '../images/modules/InternTokenBack.png'
 import { ownShineCss, playableCss } from './playable.css'
 import { SpaceShine } from './SpaceShine'
 import { diceSpacePosition, internTokenLift, internTokenSize, isAlarmShown, isAlarmSpace, onInternSpot } from './ModuleLayout'
+import { shortTouchScreen } from '../theme/buttons'
 import { alarm, alarmGlow, deepShade, redShade } from '../theme/colors'
 
 /** Click a die, then a space: only the spaces that take its value are highlighted */
@@ -34,7 +35,7 @@ class DiceSpaceDescription extends DropAreaDescription {
   }
 
   getExtraCss(location: Location, context: LocationContext) {
-    return [isAlarmSpace(location.id) ? alarmTouchCss : touchCss, this.getStateCss(location, context)]
+    return [isAlarmSpace(location.id) ? alarmTouchCss : [touchCss, shortTouchCss(getTouchMargins(location.id, context))], this.getStateCss(location, context)]
   }
 
   private getStateCss(location: Location, context: LocationContext) {
@@ -56,6 +57,35 @@ const touchCss = css`
     content: '';
     position: absolute;
     inset: -0.4em;
+  }
+`
+
+const spaceSize = 1.75
+/** About 44 px on a phone held horizontally, where the spaces are small */
+const fingerMargin = 0.66
+
+/** Up to half the way to the next spaces */
+const getTouchMargins = (space: DiceSpace, { rules }: MaterialContext) => {
+  const flight = new FlightHelper(rules.game)
+  const { x, y } = diceSpacePosition(space, flight)
+  const margins = { x: fingerMargin, y: fingerMargin }
+  for (const other of flight.spaces) {
+    if (other === space || isAlarmSpace(other)) continue
+    const position = diceSpacePosition(other, flight)
+    const gapX = Math.abs(position.x - x) - spaceSize
+    const gapY = Math.abs(position.y - y) - spaceSize
+    if (gapX >= 2 * fingerMargin || gapY >= 2 * fingerMargin) continue
+    if (gapX > gapY) margins.x = Math.min(margins.x, gapX / 2)
+    else margins.y = Math.min(margins.y, gapY / 2)
+  }
+  return margins
+}
+
+const shortTouchCss = ({ x, y }: { x: number; y: number }) => css`
+  ${shortTouchScreen} {
+    &::before {
+      inset: ${-y}em ${-x}em;
+    }
   }
 `
 
@@ -90,7 +120,7 @@ const alarmedCss = css`
 `
 
 class DiceSpaceLocator extends Locator {
-  locationDescription = new DiceSpaceDescription({ width: 1.75, height: 1.75, borderRadius: 0.3 })
+  locationDescription = new DiceSpaceDescription({ width: spaceSize, height: spaceSize, borderRadius: 0.3 })
 
   getLocations({ rules }: MaterialContext) {
     const flight = new FlightHelper(rules.game)
